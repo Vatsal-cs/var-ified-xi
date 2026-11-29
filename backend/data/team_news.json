@@ -1,6 +1,6 @@
 {
- "gameweek": 12,
- "fetched_at": "2026-11-27T16:37:49.825283+00:00",
+ "gameweek": 13,
+ "fetched_at": "2026-11-29T23:09:18.791115+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -13,7 +13,6 @@
   "Man City",
   "Newcastle",
   "Nott'm Forest",
-  "Spurs",
   "Sunderland"
  ],
  "items": [
@@ -21,12 +20,12 @@
    "player_id": 1,
    "name": "David Raya Mart\u00edn",
    "club": "Arsenal",
-   "status": "doubtful",
-   "start_chance": 50,
-   "reason": "Returned to training but Mikel Arteta is tight-lipped over whether he will be fit.",
-   "source_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSnFQekNHTllrRmR0a3dWM2ozMWZzeWsxaWFSYmVCSHRSc0dybXhtUzRLb3EybDRvYXdNWG1zeldNUFJ6NFBzUVRORXhXUmhhQ0ZEdTY4bVV6d2ZLa0dXLWV5Y184NWdwa3RaTDRibHZleVpCdnRZaWRWZWV3RmViQ1FkZDJLWVNMMFBBR0hPLUl4bmN5N3hidlRoOVBVR2lxUFgzYlMxbWVTVGZ5cWpSZzUyQQ?oc=5",
-   "source_date": "2026-11-27",
-   "source_title": "Mikel Arteta tight-lipped over whether David Raya will be fit for Man City clash - The Independent"
+   "status": "expected_to_start",
+   "start_chance": 100,
+   "reason": "Raya back in goal for Arsenal against City after shoulder injury",
+   "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZE5TdUt5bzBFNVpqbzlrRTNjUlV5SnFmWDMwdkE2Wlo0V3ZBNHZQOXVVcW11QXJQYWd3Nl9BUDJjY2Y2WXgtdXFkRGRESGdYUTZseElndEpUQ3NYc3Y0V080bUdRdmo2Nl9pSnI4SXlyeVR6WFRqbWFvZUNTTm9tRHIzVTVxWE9ua0s2azRsSzBtSGJkVUx6S3RubFRZVTlkRkE?oc=5",
+   "source_date": "2026-11-29",
+   "source_title": "Raya back in goal for Arsenal against City after shoulder injury - Tu Futbolero"
   },
   {
    "player_id": 4,
@@ -62,6 +61,17 @@
    "source_title": null
   },
   {
+   "player_id": 79,
+   "name": "Francisco Evanilson de Lima Barbosa",
+   "club": "Bournemouth",
+   "status": "no_news",
+   "start_chance": 100,
+   "reason": "",
+   "source_url": null,
+   "source_date": null,
+   "source_title": null
+  },
+  {
    "player_id": 106,
    "name": "Igor Thiago Nascimento Rodrigues",
    "club": "Brentford",
@@ -73,12 +83,23 @@
    "source_title": null
   },
   {
+   "player_id": null,
+   "name": "Justin Kluivert",
+   "club": "Bournemouth",
+   "status": "out",
+   "start_chance": 0,
+   "reason": "Sent off for demanding a booking after scoring against Fulham",
+   "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYlNPbnlaNTdYS2dyWXhIRHk5RWhSb3I5SWZPMVZQSUJoRVZlV3hoUUQ4Tzh1V2g4NEpYNV9EMlltb1hPc1dDSEdFOTJkU3UxSGM5UnlCUWduYmUwTlBncmNmWmhPSnMtMk1zZlJqMF9iZUdUWDVlTS1tejQ2ajE3YkRCdWFQNktYQ3RhNWpn?oc=5",
+   "source_date": "2026-11-29",
+   "source_title": "Bournemouth make it 11 wins in a row as super-sub Justin Kluivert scores winner at Fulham before being sent off for demanding a booking - Ya"
+  },
+  {
    "player_id": 109,
    "name": "Bart Verbruggen",
    "club": "Brighton",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in the headlines.",
+   "start_chance": 50,
+   "reason": "No news found in recent headlines for this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -88,8 +109,8 @@
    "name": "Pascal Gro\u00df",
    "club": "Brighton",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in the headlines.",
+   "start_chance": 50,
+   "reason": "No news found in recent headlines for this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -99,8 +120,8 @@
    "name": "Morgan Rogers",
    "club": "Chelsea",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in the headlines.",
+   "start_chance": 50,
+   "reason": "No news found in recent headlines for this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -110,8 +131,8 @@
    "name": "Thierno Barry",
    "club": "Everton",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in the headlines.",
+   "start_chance": 50,
+   "reason": "No news found in recent headlines for this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -121,8 +142,8 @@
    "name": "Erling Haaland",
    "club": "Man City",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No relevant news found in headlines",
+   "start_chance": 100,
+   "reason": "No news in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -132,8 +153,8 @@
    "name": "Harvey Barnes",
    "club": "Newcastle",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No relevant news found in headlines",
+   "start_chance": 100,
+   "reason": "No news in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -143,8 +164,8 @@
    "name": "Sven Botman",
    "club": "Newcastle",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No injury or fitness news mentioned in headlines",
+   "start_chance": 100,
+   "reason": "No news in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -154,6 +175,17 @@
    "name": "Murillo Costa dos Santos",
    "club": "Nott'm Forest",
    "status": "no_news",
+   "start_chance": 100,
+   "reason": "No news in the provided headlines.",
+   "source_url": null,
+   "source_date": null,
+   "source_title": null
+  },
+  {
+   "player_id": 544,
+   "name": "Granit Xhaka",
+   "club": "Sunderland",
+   "status": "no_news",
    "start_chance": null,
    "reason": "No relevant news found in headlines",
    "source_url": null,
@@ -161,34 +193,12 @@
    "source_title": null
   },
   {
-   "player_id": 403,
-   "name": "S\u00e1vio Moreira de Oliveira",
-   "club": "Spurs",
-   "status": "out",
-   "start_chance": 0,
-   "reason": "Out for several weeks with a hamstring injury.",
-   "source_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSjBPamtMbWozUlFDcDBCMHllSjIzTkVPRHhmYi0ycGNKTV95V05OcnBfQWxubnZpc0FTOFdBNmJNZk5CU214MjQ1eFVNWGp6RXN1cFpray1oZXRHa0VIQXhTTG1rbktyZFQ1NU5TWEpCQ2NYWWhaVVFoTS15TkROMndvSWdidUM4dC12b0wwcThrN3ZvWGtTSW1mSEpsel8ybTQxSDJlMmhPMGk1RmtXcjUwWTVneEt4eTNz?oc=5",
-   "source_date": "2026-11-27",
-   "source_title": "Spurs' Savio to miss Christmas period with hamstring injury, says De Zerbi - Reuters"
-  },
-  {
-   "player_id": 544,
-   "name": "Granit Xhaka",
-   "club": "Sunderland",
-   "status": "out",
-   "start_chance": 0,
-   "reason": "Ruled out for Sunderland.",
-   "source_url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1UZThPM2YzT0loeldpdWJLNy1jM3JGNHc3aVh0T20xcFRNM2NkbUFydjZxaVUxNWpmWEJaSWloenVsbFFpQk5ndnBWOHFCTmJ6ZW1kaFVsV2VyaklZNzlfajBIR2Y2ZmZXV3FoRmxLdktVY05ZU3EyZEJTN0lrZw?oc=5",
-   "source_date": "2026-11-27",
-   "source_title": "Sunderland News Today: Europa Draw, Xhaka Out, Danso Ineligible (27 November) - thefalse9.com"
-  },
-  {
    "player_id": 533,
    "name": "Nordi Mukiele",
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "",
+   "reason": "No relevant news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null

@@ -5915,5 +5915,199 @@
     "source_title": null
    }
   ]
+ },
+ {
+  "gameweek": 13,
+  "fetched_at": "2026-11-29T23:09:18.791115+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "items": [
+   {
+    "player_id": 1,
+    "name": "David Raya Mart\u00edn",
+    "club": "Arsenal",
+    "status": "expected_to_start",
+    "start_chance": 100,
+    "reason": "Raya back in goal for Arsenal against City after shoulder injury",
+    "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZE5TdUt5bzBFNVpqbzlrRTNjUlV5SnFmWDMwdkE2Wlo0V3ZBNHZQOXVVcW11QXJQYWd3Nl9BUDJjY2Y2WXgtdXFkRGRESGdYUTZseElndEpUQ3NYc3Y0V080bUdRdmo2Nl9pSnI4SXlyeVR6WFRqbWFvZUNTTm9tRHIzVTVxWE9ua0s2azRsSzBtSGJkVUx6S3RubFRZVTlkRkE?oc=5",
+    "source_date": "2026-11-29",
+    "source_title": "Raya back in goal for Arsenal against City after shoulder injury - Tu Futbolero"
+   },
+   {
+    "player_id": 4,
+    "name": "Gabriel dos Santos Magalh\u00e3es",
+    "club": "Arsenal",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 31,
+    "name": "Ezri Konsa Ngoyo",
+    "club": "Arsenal",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 67,
+    "name": "Rayan Vitor Simpl\u00edcio Rocha",
+    "club": "Bournemouth",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 79,
+    "name": "Francisco Evanilson de Lima Barbosa",
+    "club": "Bournemouth",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 106,
+    "name": "Igor Thiago Nascimento Rodrigues",
+    "club": "Brentford",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": null,
+    "name": "Justin Kluivert",
+    "club": "Bournemouth",
+    "status": "out",
+    "start_chance": 0,
+    "reason": "Sent off for demanding a booking after scoring against Fulham",
+    "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYlNPbnlaNTdYS2dyWXhIRHk5RWhSb3I5SWZPMVZQSUJoRVZlV3hoUUQ4Tzh1V2g4NEpYNV9EMlltb1hPc1dDSEdFOTJkU3UxSGM5UnlCUWduYmUwTlBncmNmWmhPSnMtMk1zZlJqMF9iZUdUWDVlTS1tejQ2ajE3YkRCdWFQNktYQ3RhNWpn?oc=5",
+    "source_date": "2026-11-29",
+    "source_title": "Bournemouth make it 11 wins in a row as super-sub Justin Kluivert scores winner at Fulham before being sent off for demanding a booking - Ya"
+   },
+   {
+    "player_id": 109,
+    "name": "Bart Verbruggen",
+    "club": "Brighton",
+    "status": "no_news",
+    "start_chance": 50,
+    "reason": "No news found in recent headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 124,
+    "name": "Pascal Gro\u00df",
+    "club": "Brighton",
+    "status": "no_news",
+    "start_chance": 50,
+    "reason": "No news found in recent headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 40,
+    "name": "Morgan Rogers",
+    "club": "Chelsea",
+    "status": "no_news",
+    "start_chance": 50,
+    "reason": "No news found in recent headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 249,
+    "name": "Thierno Barry",
+    "club": "Everton",
+    "status": "no_news",
+    "start_chance": 50,
+    "reason": "No news found in recent headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 411,
+    "name": "Erling Haaland",
+    "club": "Man City",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news in the provided headlines.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 453,
+    "name": "Harvey Barnes",
+    "club": "Newcastle",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news in the provided headlines.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 447,
+    "name": "Sven Botman",
+    "club": "Newcastle",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news in the provided headlines.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 472,
+    "name": "Murillo Costa dos Santos",
+    "club": "Nott'm Forest",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news in the provided headlines.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 544,
+    "name": "Granit Xhaka",
+    "club": "Sunderland",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No relevant news found in headlines",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 533,
+    "name": "Nordi Mukiele",
+    "club": "Sunderland",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No relevant news found in headlines",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   }
+  ]
  }
 ]
