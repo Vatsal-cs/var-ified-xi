@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-01T03:48:15.700448+00:00",
+  "generated_at": "2026-12-01T16:36:56.357932+00:00",
   "gameweek": 13,
   "deadline": "2026-12-01T18:30:00Z",
   "horizon_gws": 6,
   "mode": "transfer_plan",
   "budget_used_m": 100.2,
   "budget_total_m": 100.0,
-  "predicted_total_points": 52.1,
+  "predicted_total_points": 52.13,
   "starting_xi": [
     {
       "player_id": 1,
@@ -441,51 +441,51 @@
       "position": "MID",
       "team": "Newcastle",
       "now_cost_m": 6.1,
-      "predicted_points": 3.95,
-      "horizon_points": 16.28,
+      "predicted_points": 3.98,
+      "horizon_points": 16.45,
       "xp_by_gw": {
-        "13": 3.95,
-        "14": 4.29,
-        "15": 4.06,
-        "16": 3.55,
-        "17": 3.22,
-        "18": 4.25
+        "13": 3.98,
+        "14": 4.34,
+        "15": 4.12,
+        "16": 3.59,
+        "17": 3.25,
+        "18": 4.29
       },
       "start_probability": 0.91,
       "is_captain": false,
       "is_vice_captain": false,
       "dist": {
-        "mean": 3.84,
+        "mean": 3.86,
         "p10": 1,
         "p90": 9,
-        "p_blank": 0.489,
-        "p_return": 0.218,
+        "p_blank": 0.487,
+        "p_return": 0.219,
         "p_haul": 0.08,
         "pmf": [
-          0.0455,
-          0.108,
-          0.3355,
-          0.164,
-          0.0624,
-          0.0664,
-          0.0489,
-          0.027,
-          0.0319,
-          0.0309,
-          0.0253,
-          0.0173,
-          0.0094,
-          0.008,
-          0.0061,
+          0.0426,
+          0.1084,
+          0.3359,
+          0.1631,
+          0.0637,
+          0.0672,
+          0.049,
+          0.0268,
+          0.0324,
+          0.0307,
+          0.025,
+          0.0176,
+          0.0095,
+          0.0081,
+          0.0063,
           0.0056,
-          0.0032,
+          0.0035,
+          0.0008,
           0.001,
-          0.0009,
           0.0,
           0.0014,
           0.0,
-          0.0005,
-          0.0009,
+          0.0004,
+          0.001,
           0.0,
           0.0,
           0.0,
@@ -625,10 +625,10 @@
       "team": "Everton",
       "now_cost_m": 5.7,
       "predicted_points": 3.44,
-      "horizon_points": 14.99,
+      "horizon_points": 14.98,
       "xp_by_gw": {
         "13": 3.44,
-        "14": 3.9,
+        "14": 3.89,
         "15": 3.55,
         "16": 3.6,
         "17": 3.9,
@@ -1294,16 +1294,16 @@
           {
             "chip": "bboost",
             "gameweek": 19,
-            "value": 14.3,
+            "value": 14.4,
             "player": null,
             "firm": false,
             "now": false
           },
           {
             "chip": "3xc",
-            "gameweek": 18,
-            "value": 6.8,
-            "player": "B.Fernandes",
+            "gameweek": 17,
+            "value": 6.7,
+            "player": "Wirtz",
             "firm": true,
             "now": false
           }
@@ -1342,7 +1342,7 @@
             "3xc_player": "Wirtz",
             "bboost": 9.2,
             "freehit": null,
-            "xi_points": 50.0,
+            "xi_points": 50.1,
             "firm": true,
             "fixtures": {
               "doubles": 0,
@@ -1366,7 +1366,7 @@
             "gameweek": 17,
             "3xc": 6.7,
             "3xc_player": "Wirtz",
-            "bboost": 9.8,
+            "bboost": 9.9,
             "freehit": null,
             "xi_points": 57.1,
             "firm": true,
@@ -1377,7 +1377,7 @@
           },
           {
             "gameweek": 18,
-            "3xc": 6.8,
+            "3xc": 6.7,
             "3xc_player": "B.Fernandes",
             "bboost": 13.7,
             "freehit": null,
@@ -1392,9 +1392,9 @@
             "gameweek": 19,
             "3xc": 7.0,
             "3xc_player": "Wirtz",
-            "bboost": 14.3,
+            "bboost": 14.4,
             "freehit": null,
-            "xi_points": 60.1,
+            "xi_points": 60.0,
             "firm": false,
             "fixtures": {
               "doubles": 0,
@@ -1409,27 +1409,16 @@
   },
   "team_news": {
     "enabled": true,
-    "fetched_at": "2026-12-01T03:48:04.295544+00:00",
+    "fetched_at": "2026-12-01T16:36:44.659411+00:00",
     "model": "gemini-3.5-flash-lite",
     "items": [
-      {
-        "player_id": 544,
-        "name": "Granit Xhaka",
-        "club": "Sunderland",
-        "status": "out",
-        "start_chance": 0,
-        "reason": "Ruled out for the Liverpool clash.",
-        "source_url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPLXpaVWVybGNWZUdMUUpWYWxOTjY3enZodnlOcldqUTBXR3NOOVJNaGdpcFZIM1RJRHYwMjg5WmRHVFI0cDhlMmFhMi1xR2oyQkFPTWJyUjhhTU5pZUZaWGtmZGh0TzBudVpkOUdIbG9ROTdOTDdHdTc3R25xYl96OUFidXhkSzllVHJTNHMtanJXYWUzTnhIOENzMnFOUzhXMzk2QTF5c1VCV3ZTMVBOWDZFaHNKMjVPT3NOblVRYURhdkMzSWpxRVI0N2JxUmJSMWU4QnB4UTU4ZVhKRl9vUG5zLXc1aFJFTDRR?oc=5",
-        "source_date": "2026-11-30",
-        "source_title": "Sunderland without Granit Xhaka and its best player vs Liverpool amid eight-man injury crisis - NewsBreak: Local News & Alerts"
-      },
       {
         "player_id": 109,
         "name": "Bart Verbruggen",
         "club": "Brighton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No relevant news found in headlines",
+        "reason": "No news in the headlines.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1439,8 +1428,8 @@
         "name": "David Raya Mart\u00edn",
         "club": "Arsenal",
         "status": "no_news",
-        "start_chance": null,
-        "reason": "None",
+        "start_chance": 100,
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1451,7 +1440,7 @@
         "club": "Man City",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines regarding injury or status.",
+        "reason": "No relevant news found in the headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1461,8 +1450,8 @@
         "name": "Ezri Konsa Ngoyo",
         "club": "Arsenal",
         "status": "no_news",
-        "start_chance": null,
-        "reason": "None",
+        "start_chance": 100,
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1472,8 +1461,8 @@
         "name": "Francisco Evanilson de Lima Barbosa",
         "club": "Bournemouth",
         "status": "no_news",
-        "start_chance": null,
-        "reason": "None",
+        "start_chance": 100,
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1483,8 +1472,19 @@
         "name": "Gabriel dos Santos Magalh\u00e3es",
         "club": "Arsenal",
         "status": "no_news",
+        "start_chance": 100,
+        "reason": "No news found in headlines",
+        "source_url": null,
+        "source_date": null,
+        "source_title": null
+      },
+      {
+        "player_id": 544,
+        "name": "Granit Xhaka",
+        "club": "Sunderland",
+        "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No relevant news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1495,7 +1495,7 @@
         "club": "Newcastle",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines regarding injury or status.",
+        "reason": "No relevant news found in the headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1505,8 +1505,8 @@
         "name": "Igor Thiago Nascimento Rodrigues",
         "club": "Brentford",
         "status": "no_news",
-        "start_chance": null,
-        "reason": "None",
+        "start_chance": 100,
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1517,7 +1517,7 @@
         "club": "Chelsea",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No relevant news found in headlines",
+        "reason": "No news in the headlines.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1528,7 +1528,7 @@
         "club": "Nott'm Forest",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines regarding injury or status.",
+        "reason": "No relevant news found in the headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1539,7 +1539,7 @@
         "club": "Sunderland",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No specific news found in headlines.",
+        "reason": "No relevant news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1550,7 +1550,7 @@
         "club": "Brighton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No relevant news found in headlines",
+        "reason": "No news in the headlines.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1560,8 +1560,8 @@
         "name": "Rayan Vitor Simpl\u00edcio Rocha",
         "club": "Bournemouth",
         "status": "no_news",
-        "start_chance": null,
-        "reason": "None",
+        "start_chance": 100,
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1572,7 +1572,7 @@
         "club": "Newcastle",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines regarding injury or status.",
+        "reason": "No relevant news found in the headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1583,7 +1583,7 @@
         "club": "Everton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No relevant news found in headlines",
+        "reason": "No news in the headlines.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1727,7 +1727,7 @@
     }
   },
   "other_matches": {
-    "from": "2026-12-01T03:48:15.651335",
+    "from": "2026-12-01T16:36:56.312120",
     "to": "2027-01-01T18:30:00",
     "clubs": [
       {
@@ -1906,18 +1906,18 @@
       "position": "MID",
       "team": "Man Utd",
       "cost_m": 11.6,
-      "next": 4.86,
-      "six_weeks": 22.94,
+      "next": 4.85,
+      "six_weeks": 22.89,
       "start_probability": 0.88,
-      "if_he_plays": 5.45,
+      "if_he_plays": 5.44,
       "why": {
         "defending": -0.08,
         "minutes and rotation": 0.13,
         "other": -0.08,
-        "price and ownership": 1.35,
+        "price and ownership": 1.34,
         "recent form": 0.62,
         "season form": 0.36,
-        "team and fixture": -0.45
+        "team and fixture": -0.44
       }
     },
     {
@@ -1946,17 +1946,17 @@
       "position": "MID",
       "team": "Liverpool",
       "cost_m": 7.7,
-      "next": 5.44,
-      "six_weeks": 21.48,
+      "next": 5.41,
+      "six_weeks": 21.38,
       "start_probability": 0.9,
-      "if_he_plays": 5.98,
+      "if_he_plays": 5.95,
       "why": {
-        "defending": -0.07,
-        "minutes and rotation": 0.06,
+        "defending": -0.08,
+        "minutes and rotation": 0.05,
         "other": -0.07,
-        "price and ownership": 0.54,
+        "price and ownership": 0.53,
         "recent form": 1.12,
-        "season form": 0.23,
+        "season form": 0.22,
         "team and fixture": 0.58
       }
     },
@@ -2167,7 +2167,7 @@
       "team": "Arsenal",
       "cost_m": 7.4,
       "next": 3.88,
-      "six_weeks": 17.16,
+      "six_weeks": 17.18,
       "start_probability": 0.75,
       "if_he_plays": 4.89,
       "why": {
@@ -2177,7 +2177,7 @@
         "price and ownership": 0.48,
         "recent form": 0.21,
         "season form": 0.25,
-        "team and fixture": 0.21
+        "team and fixture": 0.2
       }
     },
     {
@@ -2186,18 +2186,18 @@
       "position": "FWD",
       "team": "Liverpool",
       "cost_m": 9.5,
-      "next": 4.29,
-      "six_weeks": 17.09,
+      "next": 4.3,
+      "six_weeks": 17.14,
       "start_probability": 0.87,
-      "if_he_plays": 5.65,
+      "if_he_plays": 5.68,
       "why": {
         "defending": -0.03,
-        "minutes and rotation": 0.11,
+        "minutes and rotation": 0.12,
         "other": -0.09,
-        "price and ownership": 1.17,
+        "price and ownership": 1.2,
         "recent form": 0.04,
         "season form": 0.21,
-        "team and fixture": 0.63
+        "team and fixture": 0.64
       }
     },
     {
@@ -2214,7 +2214,7 @@
         "defending": -0.1,
         "minutes and rotation": -0.01,
         "other": 0.01,
-        "price and ownership": 0.22,
+        "price and ownership": 0.23,
         "recent form": 0.75,
         "season form": 0.21,
         "team and fixture": 0.18
@@ -2226,18 +2226,18 @@
       "position": "DEF",
       "team": "Liverpool",
       "cost_m": 5.2,
-      "next": 4.59,
-      "six_weeks": 16.87,
+      "next": 4.62,
+      "six_weeks": 16.94,
       "start_probability": 0.91,
-      "if_he_plays": 5.0,
+      "if_he_plays": 5.03,
       "why": {
         "defending": 0.13,
         "minutes and rotation": 0.07,
         "other": -0.06,
-        "price and ownership": 0.04,
+        "price and ownership": 0.05,
         "recent form": 0.09,
-        "season form": 0.37,
-        "team and fixture": 0.77
+        "season form": 0.38,
+        "team and fixture": 0.78
       }
     },
     {
@@ -2301,6 +2301,26 @@
       }
     },
     {
+      "player_id": 453,
+      "name": "Barnes",
+      "position": "MID",
+      "team": "Newcastle",
+      "cost_m": 6.1,
+      "next": 3.98,
+      "six_weeks": 16.45,
+      "start_probability": 0.91,
+      "if_he_plays": 4.28,
+      "why": {
+        "defending": -0.01,
+        "minutes and rotation": 0.03,
+        "other": 0.04,
+        "price and ownership": 0.29,
+        "recent form": 0.06,
+        "season form": 0.34,
+        "team and fixture": -0.07
+      }
+    },
+    {
       "player_id": 236,
       "name": "Dewsbury-Hall",
       "position": "MID",
@@ -2318,26 +2338,6 @@
         "recent form": 0.01,
         "season form": 0.48,
         "team and fixture": -0.27
-      }
-    },
-    {
-      "player_id": 453,
-      "name": "Barnes",
-      "position": "MID",
-      "team": "Newcastle",
-      "cost_m": 6.1,
-      "next": 3.95,
-      "six_weeks": 16.28,
-      "start_probability": 0.91,
-      "if_he_plays": 4.26,
-      "why": {
-        "defending": -0.0,
-        "minutes and rotation": 0.03,
-        "other": 0.04,
-        "price and ownership": 0.27,
-        "recent form": 0.06,
-        "season form": 0.34,
-        "team and fixture": -0.06
       }
     },
     {
@@ -2367,9 +2367,9 @@
       "team": "Liverpool",
       "cost_m": 6.8,
       "next": 4.17,
-      "six_weeks": 16.21,
+      "six_weeks": 16.23,
       "start_probability": 0.78,
-      "if_he_plays": 6.01,
+      "if_he_plays": 6.02,
       "why": {
         "defending": -0.06,
         "minutes and rotation": 0.11,
@@ -2386,8 +2386,8 @@
       "position": "DEF",
       "team": "Bournemouth",
       "cost_m": 5.7,
-      "next": 3.72,
-      "six_weeks": 15.95,
+      "next": 3.73,
+      "six_weeks": 15.97,
       "start_probability": 0.9,
       "if_he_plays": 4.06,
       "why": {
@@ -2406,10 +2406,10 @@
       "position": "MID",
       "team": "Chelsea",
       "cost_m": 9.7,
-      "next": 4.05,
-      "six_weeks": 15.87,
+      "next": 4.06,
+      "six_weeks": 15.91,
       "start_probability": 0.91,
-      "if_he_plays": 5.15,
+      "if_he_plays": 5.16,
       "why": {
         "defending": -0.13,
         "minutes and rotation": 0.04,
@@ -2426,8 +2426,8 @@
       "position": "MID",
       "team": "Liverpool",
       "cost_m": 8.1,
-      "next": 4.03,
-      "six_weeks": 15.81,
+      "next": 4.02,
+      "six_weeks": 15.76,
       "start_probability": 0.72,
       "if_he_plays": 5.27,
       "why": {
@@ -2438,26 +2438,6 @@
         "recent form": 0.06,
         "season form": 0.4,
         "team and fixture": 0.57
-      }
-    },
-    {
-      "player_id": 356,
-      "name": "Virgil",
-      "position": "DEF",
-      "team": "Liverpool",
-      "cost_m": 6.4,
-      "next": 4.29,
-      "six_weeks": 15.75,
-      "start_probability": 0.94,
-      "if_he_plays": 5.35,
-      "why": {
-        "defending": 0.09,
-        "minutes and rotation": 0.08,
-        "other": 0.01,
-        "price and ownership": 0.36,
-        "recent form": 0.11,
-        "season form": 0.36,
-        "team and fixture": 0.75
       }
     },
     {
@@ -2478,6 +2458,26 @@
         "recent form": 0.04,
         "season form": 0.41,
         "team and fixture": 0.32
+      }
+    },
+    {
+      "player_id": 356,
+      "name": "Virgil",
+      "position": "DEF",
+      "team": "Liverpool",
+      "cost_m": 6.4,
+      "next": 4.29,
+      "six_weeks": 15.74,
+      "start_probability": 0.94,
+      "if_he_plays": 5.35,
+      "why": {
+        "defending": 0.09,
+        "minutes and rotation": 0.08,
+        "other": 0.01,
+        "price and ownership": 0.36,
+        "recent form": 0.11,
+        "season form": 0.36,
+        "team and fixture": 0.75
       }
     },
     {
@@ -2546,15 +2546,15 @@
       "position": "MID",
       "team": "Brighton",
       "cost_m": 5.1,
-      "next": 3.23,
-      "six_weeks": 15.01,
+      "next": 3.22,
+      "six_weeks": 15.0,
       "start_probability": 0.81,
-      "if_he_plays": 3.79,
+      "if_he_plays": 3.78,
       "why": {
         "defending": 0.07,
         "minutes and rotation": 0.12,
         "other": -0.05,
-        "price and ownership": -0.0,
+        "price and ownership": -0.01,
         "recent form": -0.09,
         "season form": 0.51,
         "team and fixture": -0.36
@@ -2567,7 +2567,7 @@
       "team": "Everton",
       "cost_m": 5.7,
       "next": 3.44,
-      "six_weeks": 14.99,
+      "six_weeks": 14.98,
       "start_probability": 0.88,
       "if_he_plays": 3.78,
       "why": {
@@ -2635,9 +2635,29 @@
         "minutes and rotation": 0.08,
         "other": -0.02,
         "price and ownership": 0.07,
-        "recent form": -0.12,
+        "recent form": -0.11,
         "season form": -0.24,
         "team and fixture": 0.25
+      }
+    },
+    {
+      "player_id": 480,
+      "name": "Gibbs-White",
+      "position": "MID",
+      "team": "Nott'm Forest",
+      "cost_m": 7.8,
+      "next": 3.98,
+      "six_weeks": 14.78,
+      "start_probability": 0.94,
+      "if_he_plays": 4.95,
+      "why": {
+        "defending": -0.21,
+        "minutes and rotation": -0.04,
+        "other": 0.02,
+        "price and ownership": 0.82,
+        "recent form": -0.05,
+        "season form": 0.46,
+        "team and fixture": 0.37
       }
     },
     {
@@ -2678,26 +2698,6 @@
         "recent form": -0.21,
         "season form": 0.3,
         "team and fixture": 0.88
-      }
-    },
-    {
-      "player_id": 480,
-      "name": "Gibbs-White",
-      "position": "MID",
-      "team": "Nott'm Forest",
-      "cost_m": 7.8,
-      "next": 3.97,
-      "six_weeks": 14.74,
-      "start_probability": 0.93,
-      "if_he_plays": 4.95,
-      "why": {
-        "defending": -0.21,
-        "minutes and rotation": -0.04,
-        "other": 0.02,
-        "price and ownership": 0.82,
-        "recent form": -0.05,
-        "season form": 0.46,
-        "team and fixture": 0.37
       }
     },
     {
@@ -2789,7 +2789,7 @@
       "next": 3.8,
       "six_weeks": 14.36,
       "start_probability": 0.92,
-      "if_he_plays": 4.07,
+      "if_he_plays": 4.08,
       "why": {
         "defending": -0.13,
         "minutes and rotation": -0.05,
@@ -2927,15 +2927,15 @@
       "team": "Arsenal",
       "cost_m": 6.5,
       "next": 3.3,
-      "six_weeks": 14.0,
+      "six_weeks": 14.01,
       "start_probability": 0.77,
       "if_he_plays": 4.89,
       "why": {
         "defending": 0.01,
         "minutes and rotation": 0.08,
-        "other": -0.02,
-        "price and ownership": 0.17,
-        "recent form": 0.33,
+        "other": -0.03,
+        "price and ownership": 0.18,
+        "recent form": 0.32,
         "season form": 0.1,
         "team and fixture": 0.64
       }
@@ -3006,9 +3006,9 @@
       "position": "MID",
       "team": "Man City",
       "cost_m": 7.5,
-      "next": 3.4,
-      "six_weeks": 13.76,
-      "start_probability": 0.71,
+      "next": 3.39,
+      "six_weeks": 13.72,
+      "start_probability": 0.7,
       "if_he_plays": 5.28,
       "why": {
         "defending": 0.02,
@@ -3027,17 +3027,17 @@
       "team": "Leeds",
       "cost_m": 4.8,
       "next": 2.69,
-      "six_weeks": 13.69,
+      "six_weeks": 13.7,
       "start_probability": 0.77,
       "if_he_plays": 3.19,
       "why": {
         "defending": 0.16,
         "minutes and rotation": 0.02,
         "other": 0.08,
-        "price and ownership": -0.2,
+        "price and ownership": -0.19,
         "recent form": 0.24,
         "season form": 0.21,
-        "team and fixture": -0.9
+        "team and fixture": -0.91
       }
     },
     {
@@ -3121,26 +3121,6 @@
       }
     },
     {
-      "player_id": 449,
-      "name": "Hall",
-      "position": "DEF",
-      "team": "Newcastle",
-      "cost_m": 5.1,
-      "next": 2.95,
-      "six_weeks": 13.43,
-      "start_probability": 0.93,
-      "if_he_plays": 3.69,
-      "why": {
-        "defending": 0.06,
-        "minutes and rotation": 0.05,
-        "other": -0.08,
-        "price and ownership": 0.03,
-        "recent form": 0.07,
-        "season form": 0.21,
-        "team and fixture": -0.23
-      }
-    },
-    {
       "player_id": 579,
       "name": "Araujo",
       "position": "DEF",
@@ -3158,6 +3138,26 @@
         "recent form": 0.07,
         "season form": 0.12,
         "team and fixture": 0.69
+      }
+    },
+    {
+      "player_id": 449,
+      "name": "Hall",
+      "position": "DEF",
+      "team": "Newcastle",
+      "cost_m": 5.1,
+      "next": 2.94,
+      "six_weeks": 13.41,
+      "start_probability": 0.93,
+      "if_he_plays": 3.69,
+      "why": {
+        "defending": 0.06,
+        "minutes and rotation": 0.05,
+        "other": -0.08,
+        "price and ownership": 0.03,
+        "recent form": 0.07,
+        "season form": 0.2,
+        "team and fixture": -0.23
       }
     },
     {
@@ -3281,26 +3281,6 @@
       }
     },
     {
-      "player_id": 112,
-      "name": "Van Hecke",
-      "position": "DEF",
-      "team": "Spurs",
-      "cost_m": 5.3,
-      "next": 3.53,
-      "six_weeks": 13.19,
-      "start_probability": 0.95,
-      "if_he_plays": 4.36,
-      "why": {
-        "defending": -0.12,
-        "minutes and rotation": -0.03,
-        "other": -0.05,
-        "price and ownership": 0.1,
-        "recent form": 0.09,
-        "season form": 0.65,
-        "team and fixture": 0.13
-      }
-    },
-    {
       "player_id": 156,
       "name": "Neto",
       "position": "MID",
@@ -3341,6 +3321,26 @@
       }
     },
     {
+      "player_id": 112,
+      "name": "Van Hecke",
+      "position": "DEF",
+      "team": "Spurs",
+      "cost_m": 5.3,
+      "next": 3.52,
+      "six_weeks": 13.17,
+      "start_probability": 0.95,
+      "if_he_plays": 4.35,
+      "why": {
+        "defending": -0.13,
+        "minutes and rotation": -0.03,
+        "other": -0.05,
+        "price and ownership": 0.1,
+        "recent form": 0.09,
+        "season form": 0.64,
+        "team and fixture": 0.13
+      }
+    },
+    {
       "player_id": 161,
       "name": "Lavia",
       "position": "MID",
@@ -3367,8 +3367,8 @@
       "team": "Man Utd",
       "cost_m": 4.7,
       "next": 2.94,
-      "six_weeks": 13.13,
-      "start_probability": 0.91,
+      "six_weeks": 13.12,
+      "start_probability": 0.9,
       "if_he_plays": 3.24,
       "why": {
         "defending": 0.1,
@@ -3534,7 +3534,7 @@
         "defending": 0.01,
         "minutes and rotation": 0.07,
         "other": -0.05,
-        "price and ownership": 0.64,
+        "price and ownership": 0.63,
         "recent form": 0.12,
         "season form": 0.46,
         "team and fixture": -0.31
@@ -3781,26 +3781,6 @@
       }
     },
     {
-      "player_id": 390,
-      "name": "R\u00faben",
-      "position": "DEF",
-      "team": "Man City",
-      "cost_m": 5.5,
-      "next": 2.94,
-      "six_weeks": 12.08,
-      "start_probability": 0.7,
-      "if_he_plays": 4.1,
-      "why": {
-        "defending": 0.04,
-        "minutes and rotation": 0.06,
-        "other": -0.06,
-        "price and ownership": 0.12,
-        "recent form": 0.11,
-        "season form": 0.01,
-        "team and fixture": 0.23
-      }
-    },
-    {
       "player_id": 239,
       "name": "Garner",
       "position": "MID",
@@ -3818,6 +3798,26 @@
         "recent form": 0.02,
         "season form": 0.22,
         "team and fixture": -0.2
+      }
+    },
+    {
+      "player_id": 390,
+      "name": "R\u00faben",
+      "position": "DEF",
+      "team": "Man City",
+      "cost_m": 5.5,
+      "next": 2.94,
+      "six_weeks": 12.05,
+      "start_probability": 0.7,
+      "if_he_plays": 4.1,
+      "why": {
+        "defending": 0.04,
+        "minutes and rotation": 0.06,
+        "other": -0.06,
+        "price and ownership": 0.12,
+        "recent form": 0.11,
+        "season form": 0.01,
+        "team and fixture": 0.23
       }
     },
     {
@@ -4001,26 +4001,6 @@
       }
     },
     {
-      "player_id": 650,
-      "name": "Affengruber",
-      "position": "DEF",
-      "team": "Fulham",
-      "cost_m": 4.5,
-      "next": 2.85,
-      "six_weeks": 11.47,
-      "start_probability": 0.88,
-      "if_he_plays": 3.77,
-      "why": {
-        "defending": 0.11,
-        "minutes and rotation": -0.05,
-        "other": -0.04,
-        "price and ownership": -0.36,
-        "recent form": 0.09,
-        "season form": 0.35,
-        "team and fixture": 0.09
-      }
-    },
-    {
       "player_id": 138,
       "name": "Kostoulas",
       "position": "FWD",
@@ -4038,6 +4018,26 @@
         "recent form": 0.02,
         "season form": 0.37,
         "team and fixture": -0.38
+      }
+    },
+    {
+      "player_id": 650,
+      "name": "Affengruber",
+      "position": "DEF",
+      "team": "Fulham",
+      "cost_m": 4.5,
+      "next": 2.84,
+      "six_weeks": 11.41,
+      "start_probability": 0.88,
+      "if_he_plays": 3.76,
+      "why": {
+        "defending": 0.11,
+        "minutes and rotation": -0.05,
+        "other": -0.04,
+        "price and ownership": -0.37,
+        "recent form": 0.08,
+        "season form": 0.34,
+        "team and fixture": 0.09
       }
     },
     {
@@ -4109,7 +4109,7 @@
       "next": 2.88,
       "six_weeks": 11.29,
       "start_probability": 0.48,
-      "if_he_plays": 5.03,
+      "if_he_plays": 5.02,
       "why": {
         "defending": -0.01,
         "minutes and rotation": 0.09,
@@ -4267,7 +4267,7 @@
       "team": "Aston Villa",
       "cost_m": 4.9,
       "next": 2.73,
-      "six_weeks": 10.93,
+      "six_weeks": 10.92,
       "start_probability": 0.69,
       "if_he_plays": 4.21,
       "why": {
@@ -4367,7 +4367,7 @@
       "team": "Fulham",
       "cost_m": 5.3,
       "next": 2.66,
-      "six_weeks": 10.81,
+      "six_weeks": 10.82,
       "start_probability": 0.72,
       "if_he_plays": 4.04,
       "why": {
@@ -4487,7 +4487,7 @@
       "team": "Spurs",
       "cost_m": 4.5,
       "next": 2.87,
-      "six_weeks": 10.6,
+      "six_weeks": 10.61,
       "start_probability": 0.97,
       "if_he_plays": 2.95,
       "why": {
@@ -4497,7 +4497,7 @@
         "price and ownership": -0.05,
         "recent form": -0.37,
         "season form": -0.3,
-        "team and fixture": 0.14
+        "team and fixture": 0.13
       }
     },
     {
@@ -4849,12 +4849,12 @@
       "next": 2.33,
       "six_weeks": 9.65,
       "start_probability": 0.7,
-      "if_he_plays": 3.45,
+      "if_he_plays": 3.46,
       "why": {
         "defending": -0.05,
         "minutes and rotation": 0.03,
         "other": 0.05,
-        "price and ownership": 0.06,
+        "price and ownership": 0.07,
         "recent form": -0.17,
         "season form": 0.0,
         "team and fixture": -0.06
@@ -5361,6 +5361,26 @@
       }
     },
     {
+      "player_id": 28,
+      "name": "Martinez",
+      "position": "GK",
+      "team": "Chelsea",
+      "cost_m": 4.9,
+      "next": 2.38,
+      "six_weeks": 8.95,
+      "start_probability": 0.77,
+      "if_he_plays": 3.65,
+      "why": {
+        "defending": 0.14,
+        "minutes and rotation": -0.01,
+        "other": 0.02,
+        "price and ownership": -0.11,
+        "recent form": 0.0,
+        "season form": -0.32,
+        "team and fixture": 0.33
+      }
+    },
+    {
       "player_id": 440,
       "name": "Zirkzee",
       "position": "FWD",
@@ -5421,26 +5441,6 @@
       }
     },
     {
-      "player_id": 28,
-      "name": "Martinez",
-      "position": "GK",
-      "team": "Chelsea",
-      "cost_m": 4.9,
-      "next": 2.37,
-      "six_weeks": 8.91,
-      "start_probability": 0.76,
-      "if_he_plays": 3.65,
-      "why": {
-        "defending": 0.14,
-        "minutes and rotation": -0.01,
-        "other": 0.02,
-        "price and ownership": -0.11,
-        "recent form": 0.0,
-        "season form": -0.32,
-        "team and fixture": 0.33
-      }
-    },
-    {
       "player_id": 232,
       "name": "O'Brien",
       "position": "DEF",
@@ -5496,7 +5496,7 @@
         "other": -0.05,
         "price and ownership": 0.1,
         "recent form": -0.1,
-        "season form": 0.34,
+        "season form": 0.33,
         "team and fixture": -0.28
       }
     },
@@ -5701,6 +5701,26 @@
       }
     },
     {
+      "player_id": 515,
+      "name": "Maddison",
+      "position": "MID",
+      "team": "Spurs",
+      "cost_m": 6.2,
+      "next": 2.2,
+      "six_weeks": 8.54,
+      "start_probability": 0.5,
+      "if_he_plays": 4.35,
+      "why": {
+        "defending": 0.14,
+        "minutes and rotation": 0.06,
+        "other": 0.02,
+        "price and ownership": 0.16,
+        "recent form": 0.18,
+        "season form": 0.1,
+        "team and fixture": 0.1
+      }
+    },
+    {
       "player_id": 188,
       "name": "Torp",
       "position": "MID",
@@ -5718,26 +5738,6 @@
         "recent form": 0.08,
         "season form": 0.05,
         "team and fixture": 0.31
-      }
-    },
-    {
-      "player_id": 515,
-      "name": "Maddison",
-      "position": "MID",
-      "team": "Spurs",
-      "cost_m": 6.2,
-      "next": 2.2,
-      "six_weeks": 8.51,
-      "start_probability": 0.5,
-      "if_he_plays": 4.35,
-      "why": {
-        "defending": 0.14,
-        "minutes and rotation": 0.06,
-        "other": 0.02,
-        "price and ownership": 0.16,
-        "recent form": 0.18,
-        "season form": 0.1,
-        "team and fixture": 0.1
       }
     },
     {
@@ -5881,35 +5881,15 @@
       }
     },
     {
-      "player_id": 108,
-      "name": "Wilson",
-      "position": "FWD",
-      "team": "Brentford",
-      "cost_m": 5.3,
-      "next": 1.51,
-      "six_weeks": 8.36,
-      "start_probability": 0.6,
-      "if_he_plays": 3.18,
-      "why": {
-        "defending": -0.06,
-        "minutes and rotation": 0.04,
-        "other": 0.11,
-        "price and ownership": -0.16,
-        "recent form": -0.02,
-        "season form": 0.09,
-        "team and fixture": -0.42
-      }
-    },
-    {
       "player_id": 565,
       "name": "M.Sangar\u00e9",
       "position": "MID",
       "team": "Brentford",
       "cost_m": 5.3,
       "next": 1.9,
-      "six_weeks": 8.36,
+      "six_weeks": 8.37,
       "start_probability": 0.49,
-      "if_he_plays": 3.17,
+      "if_he_plays": 3.18,
       "why": {
         "defending": 0.09,
         "minutes and rotation": 0.02,
@@ -5938,26 +5918,6 @@
         "recent form": 0.0,
         "season form": -0.01,
         "team and fixture": -1.03
-      }
-    },
-    {
-      "player_id": 116,
-      "name": "Dunk",
-      "position": "DEF",
-      "team": "Brighton",
-      "cost_m": 4.5,
-      "next": 1.31,
-      "six_weeks": 8.29,
-      "start_probability": 0.6,
-      "if_he_plays": 3.29,
-      "why": {
-        "defending": 0.09,
-        "minutes and rotation": 0.04,
-        "other": -0.01,
-        "price and ownership": -0.14,
-        "recent form": -0.09,
-        "season form": 0.08,
-        "team and fixture": -0.26
       }
     },
     {
@@ -6047,7 +6007,7 @@
       "team": "Ipswich Town",
       "cost_m": 4.0,
       "next": 2.22,
-      "six_weeks": 8.02,
+      "six_weeks": 8.03,
       "start_probability": 0.66,
       "if_he_plays": 3.11,
       "why": {
@@ -6141,26 +6101,6 @@
       }
     },
     {
-      "player_id": 254,
-      "name": "Robinson",
-      "position": "DEF",
-      "team": "Fulham",
-      "cost_m": 4.4,
-      "next": 2.0,
-      "six_weeks": 7.92,
-      "start_probability": 0.63,
-      "if_he_plays": 3.52,
-      "why": {
-        "defending": 0.1,
-        "minutes and rotation": -0.04,
-        "other": -0.06,
-        "price and ownership": -0.13,
-        "recent form": -0.21,
-        "season form": 0.15,
-        "team and fixture": 0.1
-      }
-    },
-    {
       "player_id": 499,
       "name": "Pedro Porro",
       "position": "DEF",
@@ -6201,15 +6141,35 @@
       }
     },
     {
+      "player_id": 254,
+      "name": "Robinson",
+      "position": "DEF",
+      "team": "Fulham",
+      "cost_m": 4.4,
+      "next": 1.98,
+      "six_weeks": 7.84,
+      "start_probability": 0.63,
+      "if_he_plays": 3.52,
+      "why": {
+        "defending": 0.1,
+        "minutes and rotation": -0.04,
+        "other": -0.06,
+        "price and ownership": -0.13,
+        "recent form": -0.21,
+        "season form": 0.15,
+        "team and fixture": 0.1
+      }
+    },
+    {
       "player_id": 25,
       "name": "Gy\u00f6keres",
       "position": "FWD",
       "team": "Arsenal",
       "cost_m": 7.0,
-      "next": 1.93,
-      "six_weeks": 7.73,
+      "next": 1.92,
+      "six_weeks": 7.7,
       "start_probability": 0.22,
-      "if_he_plays": 4.74,
+      "if_he_plays": 4.75,
       "why": {
         "defending": 0.11,
         "minutes and rotation": 0.17,
@@ -6341,6 +6301,26 @@
       }
     },
     {
+      "player_id": 170,
+      "name": "Emegha",
+      "position": "FWD",
+      "team": "Chelsea",
+      "cost_m": 4.9,
+      "next": 1.9,
+      "six_weeks": 7.45,
+      "start_probability": 0.45,
+      "if_he_plays": 3.5,
+      "why": {
+        "defending": -0.13,
+        "minutes and rotation": 0.08,
+        "other": 0.08,
+        "price and ownership": -0.13,
+        "recent form": -0.07,
+        "season form": -0.23,
+        "team and fixture": 0.32
+      }
+    },
+    {
       "player_id": 184,
       "name": "Grimes",
       "position": "MID",
@@ -6409,12 +6389,12 @@
       "next": 1.94,
       "six_weeks": 7.37,
       "start_probability": 0.48,
-      "if_he_plays": 3.7,
+      "if_he_plays": 3.71,
       "why": {
         "defending": 0.12,
         "minutes and rotation": 0.11,
         "other": -0.01,
-        "price and ownership": 0.19,
+        "price and ownership": 0.2,
         "recent form": -0.32,
         "season form": -0.07,
         "team and fixture": 0.08
@@ -6458,26 +6438,6 @@
         "recent form": -0.03,
         "season form": 0.01,
         "team and fixture": -0.16
-      }
-    },
-    {
-      "player_id": 170,
-      "name": "Emegha",
-      "position": "FWD",
-      "team": "Chelsea",
-      "cost_m": 4.9,
-      "next": 1.87,
-      "six_weeks": 7.34,
-      "start_probability": 0.44,
-      "if_he_plays": 3.46,
-      "why": {
-        "defending": -0.13,
-        "minutes and rotation": 0.08,
-        "other": 0.08,
-        "price and ownership": -0.17,
-        "recent form": -0.07,
-        "season form": -0.22,
-        "team and fixture": 0.31
       }
     },
     {
@@ -6761,26 +6721,6 @@
       }
     },
     {
-      "player_id": 347,
-      "name": "Nmecha",
-      "position": "FWD",
-      "team": "Leeds",
-      "cost_m": 5.2,
-      "next": 1.47,
-      "six_weeks": 6.8,
-      "start_probability": 0.27,
-      "if_he_plays": 2.89,
-      "why": {
-        "defending": 0.05,
-        "minutes and rotation": 0.03,
-        "other": 0.15,
-        "price and ownership": -0.15,
-        "recent form": 0.08,
-        "season form": -0.03,
-        "team and fixture": -0.83
-      }
-    },
-    {
       "player_id": 584,
       "name": "Hamer",
       "position": "MID",
@@ -6798,6 +6738,26 @@
         "recent form": -0.23,
         "season form": -0.06,
         "team and fixture": 0.31
+      }
+    },
+    {
+      "player_id": 347,
+      "name": "Nmecha",
+      "position": "FWD",
+      "team": "Leeds",
+      "cost_m": 5.2,
+      "next": 1.45,
+      "six_weeks": 6.69,
+      "start_probability": 0.26,
+      "if_he_plays": 2.89,
+      "why": {
+        "defending": 0.04,
+        "minutes and rotation": 0.03,
+        "other": 0.15,
+        "price and ownership": -0.15,
+        "recent form": 0.08,
+        "season form": -0.03,
+        "team and fixture": -0.83
       }
     },
     {
@@ -7181,6 +7141,26 @@
       }
     },
     {
+      "player_id": 151,
+      "name": "Acheampong",
+      "position": "DEF",
+      "team": "Chelsea",
+      "cost_m": 4.5,
+      "next": 1.52,
+      "six_weeks": 5.66,
+      "start_probability": 0.45,
+      "if_he_plays": 3.71,
+      "why": {
+        "defending": 0.11,
+        "minutes and rotation": -0.02,
+        "other": -0.01,
+        "price and ownership": -0.19,
+        "recent form": -0.27,
+        "season form": 0.09,
+        "team and fixture": 0.41
+      }
+    },
+    {
       "player_id": 551,
       "name": "N.Angulo",
       "position": "MID",
@@ -7218,26 +7198,6 @@
         "recent form": -0.25,
         "season form": 0.04,
         "team and fixture": -0.15
-      }
-    },
-    {
-      "player_id": 151,
-      "name": "Acheampong",
-      "position": "DEF",
-      "team": "Chelsea",
-      "cost_m": 4.5,
-      "next": 1.48,
-      "six_weeks": 5.58,
-      "start_probability": 0.44,
-      "if_he_plays": 3.61,
-      "why": {
-        "defending": 0.11,
-        "minutes and rotation": -0.01,
-        "other": -0.01,
-        "price and ownership": -0.28,
-        "recent form": -0.27,
-        "season form": 0.11,
-        "team and fixture": 0.38
       }
     },
     {
@@ -7461,26 +7421,6 @@
       }
     },
     {
-      "player_id": 593,
-      "name": "Dedi\u0107",
-      "position": "DEF",
-      "team": "Newcastle",
-      "cost_m": 4.4,
-      "next": 1.24,
-      "six_weeks": 5.27,
-      "start_probability": 0.41,
-      "if_he_plays": 3.04,
-      "why": {
-        "defending": 0.05,
-        "minutes and rotation": 0.03,
-        "other": -0.07,
-        "price and ownership": -0.2,
-        "recent form": -0.26,
-        "season form": 0.05,
-        "team and fixture": -0.15
-      }
-    },
-    {
       "player_id": 144,
       "name": "Gusto",
       "position": "DEF",
@@ -7498,6 +7438,26 @@
         "recent form": 0.03,
         "season form": -0.06,
         "team and fixture": 0.37
+      }
+    },
+    {
+      "player_id": 593,
+      "name": "Dedi\u0107",
+      "position": "DEF",
+      "team": "Newcastle",
+      "cost_m": 4.4,
+      "next": 1.23,
+      "six_weeks": 5.26,
+      "start_probability": 0.41,
+      "if_he_plays": 3.04,
+      "why": {
+        "defending": 0.05,
+        "minutes and rotation": 0.03,
+        "other": -0.07,
+        "price and ownership": -0.2,
+        "recent form": -0.26,
+        "season form": 0.05,
+        "team and fixture": -0.15
       }
     },
     {
@@ -7821,6 +7781,26 @@
       }
     },
     {
+      "player_id": 280,
+      "name": "Coyle",
+      "position": "DEF",
+      "team": "Hull City",
+      "cost_m": 4.0,
+      "next": 1.25,
+      "six_weeks": 4.44,
+      "start_probability": 0.45,
+      "if_he_plays": 2.96,
+      "why": {
+        "defending": 0.0,
+        "minutes and rotation": 0.02,
+        "other": -0.04,
+        "price and ownership": -0.31,
+        "recent form": -0.19,
+        "season form": 0.04,
+        "team and fixture": -0.15
+      }
+    },
+    {
       "player_id": 473,
       "name": "Aina",
       "position": "DEF",
@@ -7878,46 +7858,6 @@
         "recent form": 0.15,
         "season form": 0.02,
         "team and fixture": -0.09
-      }
-    },
-    {
-      "player_id": 634,
-      "name": "Fernandez-Pardo",
-      "position": "FWD",
-      "team": "Newcastle",
-      "cost_m": 5.8,
-      "next": 0.8,
-      "six_weeks": 4.22,
-      "start_probability": 0.16,
-      "if_he_plays": 3.72,
-      "why": {
-        "defending": 0.01,
-        "minutes and rotation": 0.41,
-        "other": 0.09,
-        "price and ownership": 0.02,
-        "recent form": -0.13,
-        "season form": -0.16,
-        "team and fixture": -0.12
-      }
-    },
-    {
-      "player_id": 280,
-      "name": "Coyle",
-      "position": "DEF",
-      "team": "Hull City",
-      "cost_m": 4.0,
-      "next": 0.94,
-      "six_weeks": 4.13,
-      "start_probability": 0.45,
-      "if_he_plays": 2.96,
-      "why": {
-        "defending": 0.0,
-        "minutes and rotation": 0.02,
-        "other": -0.04,
-        "price and ownership": -0.31,
-        "recent form": -0.19,
-        "season form": 0.04,
-        "team and fixture": -0.15
       }
     },
     {
@@ -8941,26 +8881,6 @@
       }
     },
     {
-      "player_id": 371,
-      "name": "Gravenberch",
-      "position": "MID",
-      "team": "Liverpool",
-      "cost_m": 5.8,
-      "next": 0.12,
-      "six_weeks": 1.65,
-      "start_probability": 0.07,
-      "if_he_plays": 5.22,
-      "why": {
-        "defending": 0.17,
-        "minutes and rotation": 0.63,
-        "other": -0.01,
-        "price and ownership": 0.12,
-        "recent form": -0.02,
-        "season form": 0.07,
-        "team and fixture": 0.66
-      }
-    },
-    {
       "player_id": 550,
       "name": "Jocelin.T",
       "position": "MID",
@@ -9118,26 +9038,6 @@
         "recent form": -0.18,
         "season form": -0.24,
         "team and fixture": 0.66
-      }
-    },
-    {
-      "player_id": 21,
-      "name": "N\u00f8rgaard",
-      "position": "MID",
-      "team": "Everton",
-      "cost_m": 4.8,
-      "next": 0.36,
-      "six_weeks": 1.47,
-      "start_probability": 0.01,
-      "if_he_plays": 3.44,
-      "why": {
-        "defending": -0.06,
-        "minutes and rotation": 0.31,
-        "other": 0.0,
-        "price and ownership": -0.18,
-        "recent form": -0.07,
-        "season form": 0.04,
-        "team and fixture": -0.19
       }
     },
     {
@@ -9470,7 +9370,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 1.3,
-        "predicted_points": 52.1,
+        "predicted_points": 52.13,
         "captain_id": 411
       },
       {
@@ -9500,7 +9400,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 1.8,
-        "predicted_points": 54.77,
+        "predicted_points": 54.81,
         "captain_id": 4
       },
       {
@@ -9510,7 +9410,7 @@
             "player_id": 366,
             "name": "Wirtz",
             "cost_m": 7.7,
-            "predicted_points": 5.14,
+            "predicted_points": 5.12,
             "position": "MID",
             "team": "Liverpool"
           }
@@ -9530,7 +9430,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 0.4,
-        "predicted_points": 50.04,
+        "predicted_points": 50.06,
         "captain_id": 366
       },
       {
@@ -9560,7 +9460,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 0.1,
-        "predicted_points": 61.58,
+        "predicted_points": 61.56,
         "captain_id": 411
       },
       {
@@ -9590,7 +9490,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 8.4,
-        "predicted_points": 57.12,
+        "predicted_points": 57.06,
         "captain_id": 366
       },
       {
@@ -9600,7 +9500,7 @@
             "player_id": 426,
             "name": "B.Fernandes",
             "cost_m": 11.6,
-            "predicted_points": 6.75,
+            "predicted_points": 6.74,
             "position": "MID",
             "team": "Man Utd"
           }
