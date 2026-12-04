@@ -1,6 +1,6 @@
 {
- "gameweek": 13,
- "fetched_at": "2026-12-01T16:36:44.659411+00:00",
+ "gameweek": 14,
+ "fetched_at": "2026-12-04T01:59:45.183929+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -21,8 +21,8 @@
    "name": "David Raya Mart\u00edn",
    "club": "Arsenal",
    "status": "no_news",
-   "start_chance": 100,
-   "reason": "No news found in headlines",
+   "start_chance": null,
+   "reason": "No news in headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -32,8 +32,8 @@
    "name": "Gabriel dos Santos Magalh\u00e3es",
    "club": "Arsenal",
    "status": "no_news",
-   "start_chance": 100,
-   "reason": "No news found in headlines",
+   "start_chance": null,
+   "reason": "No news in headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -42,20 +42,20 @@
    "player_id": 31,
    "name": "Ezri Konsa Ngoyo",
    "club": "Arsenal",
-   "status": "no_news",
-   "start_chance": 100,
-   "reason": "No news found in headlines",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
+   "status": "rotation_risk",
+   "start_chance": 50,
+   "reason": "Mikel Arteta explains decision to drop Ezri Konsa",
+   "source_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNd3pRenN4Y3d5akItc2E2XzR3MmpSZVZBc0hhU0oxZU5CWVlLOGxjMk5zWHo2TjBaY3dWOGp1MVR3cHVnd3BWbG1XQlRsNzcxaEJOUWhPWlZobXJvdEVHZWwySy1QS25pS1FDQ1JIaS1meE02NlRqalF3cjR2V18zMXdVWWQyUHpyZEpvMVlSTkltNVdJd0RzUEo3OGNjWk1TbTVCMGJndlpCN3FC0gGyAUFVX3lxTFBjUDlBVDlPbmZ6MVoxQnRnY2N0RG1BVlF1ZV9OTE12UHdHWUVzdVAwQlJ5cHEwb0Y2NW1kd0NIeWFKTG9fYzYwcGtlNnRHbGR2dVhUajZhQ3NyRW82VW9iQTFXaE95X3ItMFNqMHBzdUdyb2kzUmRvajdFb0o2WFMxRTlpVHVPRl92ZGpSNldsdS1KZWlOeDdLN1BvV01VWmhRTEQzNTgtblMzY0tTSXJZaFE?oc=5",
+   "source_date": "2026-12-02",
+   "source_title": "Mikel Arteta explains decision to drop Ezri Konsa and start William Saliba - Metro.co.uk"
   },
   {
    "player_id": 67,
    "name": "Rayan Vitor Simpl\u00edcio Rocha",
    "club": "Bournemouth",
    "status": "no_news",
-   "start_chance": 100,
-   "reason": "No news found in headlines",
+   "start_chance": null,
+   "reason": "No news in headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -65,19 +65,19 @@
    "name": "Francisco Evanilson de Lima Barbosa",
    "club": "Bournemouth",
    "status": "no_news",
-   "start_chance": 100,
-   "reason": "No news found in headlines",
+   "start_chance": null,
+   "reason": "No news in headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
   },
   {
-   "player_id": 106,
-   "name": "Igor Thiago Nascimento Rodrigues",
+   "player_id": 87,
+   "name": "Kristoffer Ajer",
    "club": "Brentford",
    "status": "no_news",
-   "start_chance": 100,
-   "reason": "No news found in headlines",
+   "start_chance": null,
+   "reason": "No news in headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -88,7 +88,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "No relevant news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -99,7 +99,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "No relevant news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -110,7 +110,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "No relevant news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -121,7 +121,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "No relevant news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -132,7 +132,7 @@
    "club": "Man City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the headlines",
+   "reason": "No news regarding Erling Haaland in the headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -143,7 +143,7 @@
    "club": "Newcastle",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the headlines",
+   "reason": "No news regarding Harvey Barnes in the headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -154,7 +154,7 @@
    "club": "Newcastle",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the headlines",
+   "reason": "No news regarding Sven Botman in the headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -165,7 +165,7 @@
    "club": "Nott'm Forest",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the headlines",
+   "reason": "No news regarding Murillo Costa dos Santos in the headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
