@@ -1,6 +1,6 @@
 {
  "gameweek": 14,
- "fetched_at": "2026-12-04T14:05:41.831973+00:00",
+ "fetched_at": "2026-12-04T23:48:27.773339+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -109,7 +109,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -120,7 +120,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -131,7 +131,7 @@
    "club": "Man City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -141,8 +141,8 @@
    "name": "Harvey Barnes",
    "club": "Newcastle",
    "status": "no_news",
-   "start_chance": 50,
-   "reason": "No news found in recent headlines.",
+   "start_chance": null,
+   "reason": "null",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -152,8 +152,8 @@
    "name": "Sven Botman",
    "club": "Newcastle",
    "status": "no_news",
-   "start_chance": 50,
-   "reason": "No news found in recent headlines.",
+   "start_chance": null,
+   "reason": "null",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -163,8 +163,8 @@
    "name": "Murillo Costa dos Santos",
    "club": "Nott'm Forest",
    "status": "no_news",
-   "start_chance": 50,
-   "reason": "No news found in recent headlines.",
+   "start_chance": null,
+   "reason": "null",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -175,10 +175,10 @@
    "club": "Sunderland",
    "status": "out",
    "start_chance": 0,
-   "reason": "Granit Xhaka is out for the derby clash against Newcastle.",
-   "source_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPeFNmdWxWbk16Rm50MlQ1c1dGUlZHYmg3Q2tiMGstQzRRVUEzLWNkNVJicllKQjVJZmlpYnN0OGh6SHpQU2Zac1gtblUtX0pFMEtwNEFabDE1SlEtamVxeUowb1FmODNZWm1tcm1pamZLbEhoUXI0dC1La25waUdHQjNXdEFkeUNpTVNmUFpEVXB4Yllwb204ZjdfckN5aTVNQjN3bFE3T0tmSVY1Q0RTRzdURlJJQQ?oc=5",
-   "source_date": "2026-12-03",
-   "source_title": "R\u00e9gis Le Bris issues final Sunderland team news update for Tyne-Wear derby with big Granit Xhaka blow - Sunderland Echo"
+   "reason": "Granit Xhaka misses the derby",
+   "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4tdWxGUWhCeTc1ZnRnRmNSV0lvTFNDVWdkS1M3V09iQmZ1cWFKdTNxMVM5YWQzbUtQLXpjdTg3bWg4OXVTc1pOLXQwS2k1cHBNNXlwWHY2R2d1OE1pZEt5M0JUOEZJdw?oc=5",
+   "source_date": "2026-12-04",
+   "source_title": "Newcastle vs Sunderland team news: Jaissle waits on Joelinton as Xhaka misses the derby - Dave.Sport"
   },
   {
    "player_id": 533,
@@ -186,10 +186,10 @@
    "club": "Sunderland",
    "status": "doubtful",
    "start_chance": 50,
-   "reason": "Mentioned regarding return dates and injury updates ahead of Newcastle.",
-   "source_url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPSUNyTmlmZXdGYVRlTFp0S0pWT3U5dW1sLVVMbU9fYWFrQXk5QTF1cTY1STRJNmVyU1VpdkJHdDJoMl94SUJmQVJrLV9zVWpUYlRlN0RjWk5JZXluUHNpcDRzQXR4MkhGeHczbnkyV3NjekJUUktsVWRkUldKVU1obVdYZnRqX2x6WEEzazVTazBsYXhTd2FnNmtwRDdocE5RZzQ4UkVWQXJPRDhVd3ZoQklfeU9OLXdBU182YkJzbTZoX045bVB4RlAtRlhMN0VyZmdlVjA1TWxqYi1FSTNtMkRHbmYtVHRuUXRXSlFEcUZuT2s4SmZ1MzVacXdVd1kySzBJZ0JLVlg4cVMxcUMzN3dvdnZhU1NPbTJFM0ZmOUZiQktfTVRHclVZcFF6UQ?oc=5",
+   "reason": "Le Bris waits on Mukiele ahead of Newcastle",
+   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1oMllPdURmNFVuTGV4TU50cXJ2TEpLMUdoZVhkODZROW10TTFLOG40MFdQOUt6ZUhnek15Vi01VFBwMVdsUkdJd0E2ZUx3eEk?oc=5",
    "source_date": "2026-12-04",
-   "source_title": "Sunderland injury news: Mukiele, Xhaka & Brobbey return dates before Newcastle United - Sunderland Echo"
+   "source_title": "Xhaka out of Sunderland's Newcastle derby as Le Bris waits on Mukiele, Brobbey and Diarra - \u61c2\u7403\u5e1d"
   }
  ],
  "errors": [],
