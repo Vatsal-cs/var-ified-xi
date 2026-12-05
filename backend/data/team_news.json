@@ -1,6 +1,6 @@
 {
  "gameweek": 14,
- "fetched_at": "2026-12-05T08:59:31.763635+00:00",
+ "fetched_at": "2026-12-05T09:05:49.046860+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -21,7 +21,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "No news in headlines regarding injury or status.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -32,7 +32,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "No news in headlines regarding injury or status.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -43,7 +43,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "No news in headlines regarding injury or status.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -54,7 +54,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "No news in headlines regarding injury or status.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -65,7 +65,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "No news in headlines regarding injury or status.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -76,7 +76,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "No news in headlines regarding injury or status.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -87,7 +87,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "No news in headlines regarding injury or status.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -98,7 +98,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines",
+   "reason": "No news in headlines regarding injury or status.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -109,7 +109,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -120,7 +120,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -131,7 +131,7 @@
    "club": "Man City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -175,7 +175,7 @@
    "club": "Sunderland",
    "status": "out",
    "start_chance": 0,
-   "reason": "Misses the derby",
+   "reason": "Xhaka misses the derby.",
    "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4tdWxGUWhCeTc1ZnRnRmNSV0lvTFNDVWdkS1M3V09iQmZ1cWFKdTNxMVM5YWQzbUtQLXpjdTg3bWg4OXVTc1pOLXQwS2k1cHBNNXlwWHY2R2d1OE1pZEt5M0JUOEZJdw?oc=5",
    "source_date": "2026-12-04",
    "source_title": "Newcastle vs Sunderland team news: Jaissle waits on Joelinton as Xhaka misses the derby - Dave.Sport"
@@ -184,12 +184,12 @@
    "player_id": 533,
    "name": "Nordi Mukiele",
    "club": "Sunderland",
-   "status": "no_news",
-   "start_chance": null,
-   "reason": "No news in the headlines regarding current status.",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
+   "status": "doubtful",
+   "start_chance": 50,
+   "reason": "Le Bris waits on Mukiele.",
+   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1oMllPdURmNFVuTGV4TU50cXJ2TEpLMUdoZVhkODZROW10TTFLOG40MFdQOUt6ZUhnek15Vi01VFBwMVdsUkdJd0E2ZUx3eEk?oc=5",
+   "source_date": "2026-12-04",
+   "source_title": "Xhaka out of Sunderland's Newcastle derby as Le Bris waits on Mukiele, Brobbey and Diarra - \u61c2\u7403\u5e1d"
   }
  ],
  "errors": [],

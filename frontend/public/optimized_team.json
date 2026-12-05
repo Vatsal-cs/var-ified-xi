@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T08:59:40.115665+00:00",
+  "generated_at": "2026-12-05T09:06:25.557307+00:00",
   "gameweek": 14,
   "deadline": "2026-12-05T11:00:00Z",
   "horizon_gws": 6,
@@ -743,67 +743,6 @@
       }
     },
     {
-      "player_id": 533,
-      "name": "Mukiele",
-      "position": "DEF",
-      "team": "Sunderland",
-      "now_cost_m": 5.3,
-      "predicted_points": 2.25,
-      "horizon_points": 12.38,
-      "xp_by_gw": {
-        "14": 2.25,
-        "15": 3.41,
-        "16": 3.26,
-        "17": 3.18,
-        "18": 2.46,
-        "19": 3.7
-      },
-      "start_probability": 0.86,
-      "is_captain": false,
-      "is_vice_captain": false,
-      "dist": {
-        "mean": 2.24,
-        "p10": 0,
-        "p90": 7,
-        "p_blank": 0.724,
-        "p_return": 0.187,
-        "p_haul": 0.037,
-        "pmf": [
-          0.4419,
-          0.1569,
-          0.1251,
-          0.0301,
-          0.0374,
-          0.022,
-          0.0767,
-          0.0284,
-          0.0255,
-          0.0187,
-          0.0111,
-          0.0102,
-          0.0025,
-          0.0018,
-          0.0044,
-          0.0054,
-          0.0006,
-          0.0009,
-          0.0,
-          0.0,
-          0.0,
-          0.0005,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0,
-          0.0
-        ]
-      }
-    },
-    {
       "player_id": 31,
       "name": "Konsa",
       "position": "DEF",
@@ -852,6 +791,67 @@
           0.0,
           0.0,
           0.0027,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "player_id": 533,
+      "name": "Mukiele",
+      "position": "DEF",
+      "team": "Sunderland",
+      "now_cost_m": 5.3,
+      "predicted_points": 1.5,
+      "horizon_points": 11.63,
+      "xp_by_gw": {
+        "14": 1.5,
+        "15": 3.41,
+        "16": 3.26,
+        "17": 3.18,
+        "18": 2.46,
+        "19": 3.7
+      },
+      "start_probability": 0.86,
+      "is_captain": false,
+      "is_vice_captain": false,
+      "dist": {
+        "mean": 1.47,
+        "p10": 0,
+        "p90": 6,
+        "p_blank": 0.819,
+        "p_return": 0.123,
+        "p_haul": 0.025,
+        "pmf": [
+          0.6337,
+          0.103,
+          0.0821,
+          0.0198,
+          0.0245,
+          0.0144,
+          0.0503,
+          0.0186,
+          0.0167,
+          0.0123,
+          0.0073,
+          0.0067,
+          0.0016,
+          0.0012,
+          0.0029,
+          0.0035,
+          0.0004,
+          0.0006,
+          0.0,
+          0.0,
+          0.0,
+          0.0003,
           0.0,
           0.0,
           0.0,
@@ -1309,7 +1309,7 @@
             "gameweek": 14,
             "3xc": 5.7,
             "3xc_player": "Gabriel",
-            "bboost": 8.2,
+            "bboost": 7.5,
             "freehit": null,
             "xi_points": 55.1,
             "firm": true,
@@ -1391,7 +1391,7 @@
   },
   "team_news": {
     "enabled": true,
-    "fetched_at": "2026-12-05T08:59:31.763635+00:00",
+    "fetched_at": "2026-12-05T09:05:49.046860+00:00",
     "model": "gemini-3.5-flash-lite",
     "items": [
       {
@@ -1400,10 +1400,21 @@
         "club": "Sunderland",
         "status": "out",
         "start_chance": 0,
-        "reason": "Misses the derby",
+        "reason": "Xhaka misses the derby.",
         "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4tdWxGUWhCeTc1ZnRnRmNSV0lvTFNDVWdkS1M3V09iQmZ1cWFKdTNxMVM5YWQzbUtQLXpjdTg3bWg4OXVTc1pOLXQwS2k1cHBNNXlwWHY2R2d1OE1pZEt5M0JUOEZJdw?oc=5",
         "source_date": "2026-12-04",
         "source_title": "Newcastle vs Sunderland team news: Jaissle waits on Joelinton as Xhaka misses the derby - Dave.Sport"
+      },
+      {
+        "player_id": 533,
+        "name": "Nordi Mukiele",
+        "club": "Sunderland",
+        "status": "doubtful",
+        "start_chance": 50,
+        "reason": "Le Bris waits on Mukiele.",
+        "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1oMllPdURmNFVuTGV4TU50cXJ2TEpLMUdoZVhkODZROW10TTFLOG40MFdQOUt6ZUhnek15Vi01VFBwMVdsUkdJd0E2ZUx3eEk?oc=5",
+        "source_date": "2026-12-04",
+        "source_title": "Xhaka out of Sunderland's Newcastle derby as Le Bris waits on Mukiele, Brobbey and Diarra - \u61c2\u7403\u5e1d"
       },
       {
         "player_id": 566,
@@ -1411,7 +1422,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines",
+        "reason": "No news in headlines regarding injury or status.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1422,7 +1433,7 @@
         "club": "Brighton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines",
+        "reason": "No news in headlines regarding injury or status.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1433,7 +1444,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines",
+        "reason": "No news in headlines regarding injury or status.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1444,7 +1455,7 @@
         "club": "Man City",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1455,7 +1466,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines",
+        "reason": "No news in headlines regarding injury or status.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1466,7 +1477,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines",
+        "reason": "No news in headlines regarding injury or status.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1477,7 +1488,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines",
+        "reason": "No news in headlines regarding injury or status.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1499,7 +1510,7 @@
         "club": "Chelsea",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1516,23 +1527,12 @@
         "source_title": null
       },
       {
-        "player_id": 533,
-        "name": "Nordi Mukiele",
-        "club": "Sunderland",
-        "status": "no_news",
-        "start_chance": null,
-        "reason": "No news in the headlines regarding current status.",
-        "source_url": null,
-        "source_date": null,
-        "source_title": null
-      },
-      {
         "player_id": 124,
         "name": "Pascal Gro\u00df",
         "club": "Brighton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines",
+        "reason": "No news in headlines regarding injury or status.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1543,7 +1543,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines",
+        "reason": "No news in headlines regarding injury or status.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1565,13 +1565,20 @@
         "club": "Everton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
       }
     ],
-    "applied": [],
+    "applied": [
+      {
+        "player_id": 533,
+        "status": "doubtful",
+        "chance": 50,
+        "fpl_chance": 75
+      }
+    ],
     "errors": 0,
     "record": {
       "gameweeks": [
@@ -1710,7 +1717,7 @@
     }
   },
   "other_matches": {
-    "from": "2026-12-05T08:59:40.083374",
+    "from": "2026-12-05T09:06:25.510529",
     "to": "2027-01-05T18:00:00",
     "clubs": [
       {
@@ -3582,26 +3589,6 @@
       }
     },
     {
-      "player_id": 533,
-      "name": "Mukiele",
-      "position": "DEF",
-      "team": "Sunderland",
-      "cost_m": 5.3,
-      "next": 2.25,
-      "six_weeks": 12.38,
-      "start_probability": 0.86,
-      "if_he_plays": 4.03,
-      "why": {
-        "defending": 0.16,
-        "minutes and rotation": 0.03,
-        "other": -0.01,
-        "price and ownership": -0.02,
-        "recent form": 0.06,
-        "season form": 0.36,
-        "team and fixture": -0.14
-      }
-    },
-    {
       "player_id": 43,
       "name": "Tielemans",
       "position": "MID",
@@ -3939,6 +3926,26 @@
         "recent form": 0.05,
         "season form": 0.14,
         "team and fixture": -0.11
+      }
+    },
+    {
+      "player_id": 533,
+      "name": "Mukiele",
+      "position": "DEF",
+      "team": "Sunderland",
+      "cost_m": 5.3,
+      "next": 1.5,
+      "six_weeks": 11.63,
+      "start_probability": 0.86,
+      "if_he_plays": 4.03,
+      "why": {
+        "defending": 0.16,
+        "minutes and rotation": 0.03,
+        "other": -0.01,
+        "price and ownership": -0.02,
+        "recent form": 0.06,
+        "season form": 0.36,
+        "team and fixture": -0.14
       }
     },
     {
