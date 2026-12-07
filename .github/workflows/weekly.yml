@@ -90,6 +90,16 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python main.py
 
+      # The odds shadow (research/2026-12-odds-shadow): a second projection
+      # that re-shares each team's goals and assists by bookmakers' player
+      # odds, saved next to the deadline data and judged once after GW25.
+      # It changes no pick, and a failure here never blocks the commit.
+      - name: Save the odds shadow
+        if: steps.gate.outputs.should_run == 'true'
+        continue-on-error: true
+        working-directory: backend
+        run: python -m data_engine.odds_shadow
+
       - name: Commit the refreshed squad
         if: steps.gate.outputs.should_run == 'true'
         run: |
