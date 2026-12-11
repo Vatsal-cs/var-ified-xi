@@ -1,6 +1,6 @@
 {
- "gameweek": 14,
- "fetched_at": "2026-12-05T09:05:49.046860+00:00",
+ "gameweek": 15,
+ "fetched_at": "2026-12-11T06:35:40.309746+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -9,6 +9,7 @@
   "Brighton",
   "Chelsea",
   "Everton",
+  "Hull City",
   "Man City",
   "Newcastle",
   "Nott'm Forest",
@@ -21,7 +22,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding injury or status.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -32,7 +33,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding injury or status.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -43,7 +44,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding injury or status.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -54,7 +55,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding injury or status.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -65,7 +66,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding injury or status.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -76,7 +77,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding injury or status.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -87,7 +88,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding injury or status.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -98,7 +99,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding injury or status.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -109,7 +110,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines",
+   "reason": "no news in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -120,7 +121,18 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines",
+   "reason": "no news in headlines",
+   "source_url": null,
+   "source_date": null,
+   "source_title": null
+  },
+  {
+   "player_id": 290,
+   "name": "Regan Slater",
+   "club": "Hull City",
+   "status": "no_news",
+   "start_chance": null,
+   "reason": "no news in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -131,7 +143,7 @@
    "club": "Man City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines",
+   "reason": "No relevant news found in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -142,18 +154,7 @@
    "club": "Newcastle",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
-  },
-  {
-   "player_id": 447,
-   "name": "Sven Botman",
-   "club": "Newcastle",
-   "status": "no_news",
-   "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "No relevant news found in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -164,7 +165,7 @@
    "club": "Nott'm Forest",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "No relevant news found in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -173,23 +174,23 @@
    "player_id": 544,
    "name": "Granit Xhaka",
    "club": "Sunderland",
-   "status": "out",
-   "start_chance": 0,
-   "reason": "Xhaka misses the derby.",
-   "source_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4tdWxGUWhCeTc1ZnRnRmNSV0lvTFNDVWdkS1M3V09iQmZ1cWFKdTNxMVM5YWQzbUtQLXpjdTg3bWg4OXVTc1pOLXQwS2k1cHBNNXlwWHY2R2d1OE1pZEt5M0JUOEZJdw?oc=5",
-   "source_date": "2026-12-04",
-   "source_title": "Newcastle vs Sunderland team news: Jaissle waits on Joelinton as Xhaka misses the derby - Dave.Sport"
+   "status": "no_news",
+   "start_chance": null,
+   "reason": "No relevant news or updates found in the provided headlines.",
+   "source_url": null,
+   "source_date": null,
+   "source_title": null
   },
   {
    "player_id": 533,
    "name": "Nordi Mukiele",
    "club": "Sunderland",
-   "status": "doubtful",
-   "start_chance": 50,
-   "reason": "Le Bris waits on Mukiele.",
-   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1oMllPdURmNFVuTGV4TU50cXJ2TEpLMUdoZVhkODZROW10TTFLOG40MFdQOUt6ZUhnek15Vi01VFBwMVdsUkdJd0E2ZUx3eEk?oc=5",
-   "source_date": "2026-12-04",
-   "source_title": "Xhaka out of Sunderland's Newcastle derby as Le Bris waits on Mukiele, Brobbey and Diarra - \u61c2\u7403\u5e1d"
+   "status": "no_news",
+   "start_chance": null,
+   "reason": "No relevant news or updates found in the provided headlines.",
+   "source_url": null,
+   "source_date": null,
+   "source_title": null
   }
  ],
  "errors": [],
