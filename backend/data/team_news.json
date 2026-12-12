@@ -1,6 +1,6 @@
 {
  "gameweek": 15,
- "fetched_at": "2026-12-12T02:35:45.174619+00:00",
+ "fetched_at": "2026-12-12T11:36:58.739354+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -22,7 +22,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found for David Raya Mart\u00edn in the provided headlines.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -33,7 +33,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found for Gabriel dos Santos Magalh\u00e3es in the provided headlines.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -44,7 +44,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "Mentioned in talks, but no injury or status update provided.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -55,7 +55,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found for Rayan Vitor Simpl\u00edcio Rocha in the provided headlines.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -66,7 +66,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found for Francisco Evanilson de Lima Barbosa in the provided headlines.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -77,7 +77,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found for Ant\u00f3nio Jo\u00e3o Pereira de Albuquerque Tavares da Silva in the provided headlines.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -88,7 +88,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found for Bart Verbruggen in the provided headlines.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -99,7 +99,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found for Pascal Gro\u00df in the provided headlines.",
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -110,7 +110,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news mentions Morgan Rogers.",
+   "reason": "No news in headlines regarding Morgan Rogers.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -121,7 +121,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news mentions Thierno Barry injury or availability.",
+   "reason": "No news in headlines regarding Thierno Barry.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -132,7 +132,7 @@
    "club": "Hull City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news mentions Regan Slater.",
+   "reason": "No news in headlines regarding Regan Slater.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -142,8 +142,8 @@
    "name": "Erling Haaland",
    "club": "Man City",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No relevant news found in the headlines.",
+   "start_chance": 100,
+   "reason": "No specific news found in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -153,8 +153,8 @@
    "name": "Harvey Barnes",
    "club": "Newcastle",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No relevant news found in the headlines.",
+   "start_chance": 100,
+   "reason": "No specific news found in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -164,8 +164,8 @@
    "name": "Murillo Costa dos Santos",
    "club": "Nott'm Forest",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No relevant news found in the headlines.",
+   "start_chance": 100,
+   "reason": "No specific news found in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -176,7 +176,7 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "null",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -187,7 +187,7 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "null",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
