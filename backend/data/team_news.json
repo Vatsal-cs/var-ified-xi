@@ -1,6 +1,6 @@
 {
  "gameweek": 16,
- "fetched_at": "2026-12-18T00:32:32.806051+00:00",
+ "fetched_at": "2026-12-18T06:29:02.350821+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -23,7 +23,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -34,7 +34,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -45,7 +45,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -56,7 +56,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "Mentioned needing to get more consistent by Rose",
+   "reason": "Manager Rose explains what Rayan needs to improve.",
    "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQblNiSWRCaHM1WlRuRWhLeGFoMnVOMm5fOXE1R28xcmw2ZFkxZXgwdTJPY2RVTnZVdW5GSTZEYUk2allNclpXcGNxNDlhVXpyazlDRE5xVHBfRnlSa2lMNUJodC1OSzBPNDVPUGxTZjlaUjRHSU1WZ01abXpwSjVtUWNCNkljNGNJNjVteExQbTRDZlMxNHZyY2l4MVZrRm1rbXc?oc=5",
    "source_date": "2026-12-16",
    "source_title": "'He needs to get more consistent' - Rose explains what Rayan needs to improve - Bournemouth Echo"
@@ -67,7 +67,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -78,7 +78,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -89,7 +89,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -100,7 +100,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -111,7 +111,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news or mentions in the provided headlines.",
+   "reason": "No news in headlines regarding Morgan Rogers.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -122,7 +122,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No Premier League match fitness or availability news in the headlines.",
+   "reason": "No direct FPL injury or team news regarding Thierno Barry for the weekend match.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -133,7 +133,7 @@
    "club": "Hull City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news or mentions in the provided headlines.",
+   "reason": "No news in headlines regarding Regan Slater.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -177,10 +177,10 @@
    "club": "Nott'm Forest",
    "status": "out",
    "start_chance": 0,
-   "reason": "Suspended for Everton after fifth yellow card",
-   "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UdUFqQWNKbjJWN1cwYklUaW0tU1NTWGNiVVNOX0hUQ2hIQWFsa1FPZWtiN3lwdENGTnpQcTdtVlVpcGNCcVlPOW10NUZ1djh4REE?oc=5",
+   "reason": "Murillo banned for Everton after fifth yellow card.",
+   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1EUlVXMzJqc0dIMkkzQnRCaE1wNFdwUE5wZW5pSGU2Wmt0bVNtSnh4NXp1clVxTkpSblR0ZDM4N2JjSTVjdUd4dDdFRExEd1k?oc=5",
    "source_date": "2026-12-15",
-   "source_title": "Murillo banned for Nottingham Forest vs Everton after fifth yellow card - \u61c2\u7403\u5e1d"
+   "source_title": "Murillo banned for Everton after fifth yellow in Nottingham Forest's 2-2 draw with Sunderland - \u61c2\u7403\u5e1d"
   },
   {
    "player_id": 533,

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T00:32:47.061048+00:00",
+  "generated_at": "2026-12-18T06:29:59.848432+00:00",
   "gameweek": 16,
   "deadline": "2026-12-19T11:00:00Z",
   "horizon_gws": 6,
@@ -1351,7 +1351,7 @@
   },
   "team_news": {
     "enabled": true,
-    "fetched_at": "2026-12-18T00:32:32.806051+00:00",
+    "fetched_at": "2026-12-18T06:29:02.350821+00:00",
     "model": "gemini-3.5-flash-lite",
     "items": [
       {
@@ -1360,10 +1360,10 @@
         "club": "Nott'm Forest",
         "status": "out",
         "start_chance": 0,
-        "reason": "Suspended for Everton after fifth yellow card",
-        "source_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5UdUFqQWNKbjJWN1cwYklUaW0tU1NTWGNiVVNOX0hUQ2hIQWFsa1FPZWtiN3lwdENGTnpQcTdtVlVpcGNCcVlPOW10NUZ1djh4REE?oc=5",
+        "reason": "Murillo banned for Everton after fifth yellow card.",
+        "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1EUlVXMzJqc0dIMkkzQnRCaE1wNFdwUE5wZW5pSGU2Wmt0bVNtSnh4NXp1clVxTkpSblR0ZDM4N2JjSTVjdUd4dDdFRExEd1k?oc=5",
         "source_date": "2026-12-15",
-        "source_title": "Murillo banned for Nottingham Forest vs Everton after fifth yellow card - \u61c2\u7403\u5e1d"
+        "source_title": "Murillo banned for Everton after fifth yellow in Nottingham Forest's 2-2 draw with Sunderland - \u61c2\u7403\u5e1d"
       },
       {
         "player_id": 566,
@@ -1371,7 +1371,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1382,7 +1382,7 @@
         "club": "Brighton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1393,7 +1393,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1415,7 +1415,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1437,7 +1437,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1448,7 +1448,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1470,7 +1470,7 @@
         "club": "Chelsea",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news or mentions in the provided headlines.",
+        "reason": "No news in headlines regarding Morgan Rogers.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1492,7 +1492,7 @@
         "club": "Brighton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "None",
+        "reason": "No news in the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1503,7 +1503,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "Mentioned needing to get more consistent by Rose",
+        "reason": "Manager Rose explains what Rayan needs to improve.",
         "source_url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQblNiSWRCaHM1WlRuRWhLeGFoMnVOMm5fOXE1R28xcmw2ZFkxZXgwdTJPY2RVTnZVdW5GSTZEYUk2allNclpXcGNxNDlhVXpyazlDRE5xVHBfRnlSa2lMNUJodC1OSzBPNDVPUGxTZjlaUjRHSU1WZ01abXpwSjVtUWNCNkljNGNJNjVteExQbTRDZlMxNHZyY2l4MVZrRm1rbXc?oc=5",
         "source_date": "2026-12-16",
         "source_title": "'He needs to get more consistent' - Rose explains what Rayan needs to improve - Bournemouth Echo"
@@ -1514,7 +1514,7 @@
         "club": "Hull City",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news or mentions in the provided headlines.",
+        "reason": "No news in headlines regarding Regan Slater.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1525,7 +1525,7 @@
         "club": "Everton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No Premier League match fitness or availability news in the headlines.",
+        "reason": "No direct FPL injury or team news regarding Thierno Barry for the weekend match.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1672,7 +1672,7 @@
     }
   },
   "other_matches": {
-    "from": "2026-12-18T00:32:46.993185",
+    "from": "2026-12-18T06:29:59.773567",
     "to": "2027-01-23T13:30:00",
     "clubs": [
       {
@@ -4192,26 +4192,6 @@
       }
     },
     {
-      "player_id": 286,
-      "name": "Belloumi",
-      "position": "MID",
-      "team": "Hull City",
-      "cost_m": 5.1,
-      "next": 2.36,
-      "six_weeks": 10.83,
-      "start_probability": 0.61,
-      "if_he_plays": 3.34,
-      "why": {
-        "defending": 0.05,
-        "minutes and rotation": 0.04,
-        "other": 0.06,
-        "price and ownership": 0.04,
-        "recent form": 0.08,
-        "season form": 0.44,
-        "team and fixture": -0.97
-      }
-    },
-    {
       "player_id": 377,
       "name": "Munoz",
       "position": "MID",
@@ -4229,6 +4209,26 @@
         "recent form": 0.1,
         "season form": 0.32,
         "team and fixture": 0.35
+      }
+    },
+    {
+      "player_id": 286,
+      "name": "Belloumi",
+      "position": "MID",
+      "team": "Hull City",
+      "cost_m": 5.1,
+      "next": 2.35,
+      "six_weeks": 10.8,
+      "start_probability": 0.61,
+      "if_he_plays": 3.32,
+      "why": {
+        "defending": 0.06,
+        "minutes and rotation": 0.04,
+        "other": 0.06,
+        "price and ownership": 0.02,
+        "recent form": 0.08,
+        "season form": 0.44,
+        "team and fixture": -0.96
       }
     },
     {
