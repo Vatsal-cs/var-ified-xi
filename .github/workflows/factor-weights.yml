@@ -1,0 +1,68 @@
+name: Factor weights
+
+# Is each thing the model looks at weighted right? Replays the live model over
+# four seasons keeping how far every input moved each projection, and replays
+# 2026-27 with 2024-25 rescored under today's rules
+# (backend/research/2026-12-factor-weights). Research only: nothing
+# downstream depends on it.
+on:
+  push:
+    branches: ["audit/**"]
+    paths: [".github/workflows/factor-weights.yml"]
+  workflow_dispatch:
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: live, cmd: "collect.py live --last-gw 15"}
+          - {name: 2023-24, cmd: "collect.py 2023-24 --prior 2022-23"}
+          - {name: 2024-25, cmd: "collect.py 2024-25 --prior 2023-24"}
+          - {name: 2025-26, cmd: "collect.py 2025-26 --prior 2023-24 2024-25"}
+          - {name: live-s42, cmd: "live_replay.py 42"}
+          - {name: live-s7, cmd: "live_replay.py 7"}
+          - {name: live-s13, cmd: "live_replay.py 13"}
+          - {name: live-s101, cmd: "live_replay.py 101"}
+          - {name: live-s2024, cmd: "live_replay.py 2024"}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        working-directory: backend
+        run: pip install -r requirements.txt
+
+      - name: Restore historical data cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            backend/data/raw/historical_*
+            backend/data/raw/availability_*
+          key: fpl-historical-v2
+
+      - name: Replay
+        working-directory: backend
+        run: |
+          set -o pipefail
+          python -u research/2026-12-factor-weights/${{ matrix.cmd }} 2>&1 | tee replay.log
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: factors-${{ matrix.name }}
+          path: |
+            backend/research/2026-12-factor-weights/factors_*.csv.gz
+            backend/research/2026-12-factor-weights/directions_*.csv
+            backend/research/2026-12-factor-weights/live_s*.json
+            backend/replay.log
+          retention-days: 90

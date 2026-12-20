@@ -278,6 +278,17 @@ class _lagged_ratings_ctx:
         config.LAGGED_TEAM_RATINGS = self._old
 
 
+class _rescored_ctx:
+    """2024-25 TRAINING rows rescored with today's defensive-contribution
+    points (defensive_points.py). A replayed season keeps the scores it was
+    really played under, so its own replay is unchanged."""
+    def __enter__(self):
+        self._old = config.RESCORE_DEFENSIVE_SEASONS
+        config.RESCORE_DEFENSIVE_SEASONS = tuple(s for s in ("2024-25",) if s not in _REPLAYED)
+    def __exit__(self, *a):
+        config.RESCORE_DEFENSIVE_SEASONS = self._old
+
+
 class _point_in_time_ratings_ctx:
     """Past seasons rated with what FPL showed at each kickoff."""
     def __enter__(self):
@@ -672,6 +683,42 @@ VARIANTS = {
         fit=lambda df: train_model.train_models(df, save=False),
         predict=_haul_dampen_predict,
         context=_lagged_ratings_ctx,
+    ),
+    # research/2026-12-factor-weights: pre-registered together, each against
+    # lagged_ratings.
+    "dc_rescored": Variant(
+        name="dc_rescored",
+        description="lagged_ratings, but 2024-25 training rows carry the defensive-contribution "
+                    "counts and points today's rules would have given them "
+                    "(research/2026-12-factor-weights)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_bundle_predict,
+        context=lambda: _nested(_lagged_ratings_ctx(), _rescored_ctx()),
+    ),
+    "directions": Variant(
+        name="directions",
+        description="lagged_ratings, but an input may only move the points projection the way "
+                    "football says it can (config.KNOWN_DIRECTIONS, research/2026-12-factor-weights)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_bundle_predict,
+        context=lambda: _nested(_lagged_ratings_ctx(),
+                                _config_values(POINTS_DIRECTIONS=config.KNOWN_DIRECTIONS)),
+    ),
+    "shallow_trees": Variant(
+        name="shallow_trees",
+        description="lagged_ratings with trees three deep instead of four in the minutes and "
+                    "points models (research/2026-12-factor-weights)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_bundle_predict,
+        context=lambda: _nested(_lagged_ratings_ctx(), _config_values(TREE_MAX_DEPTH=3)),
+    ),
+    "linear_blend": Variant(
+        name="linear_blend",
+        description="lagged_ratings, with points-if-60+ averaged half and half with a per-position "
+                    "linear model on the same inputs (research/2026-12-factor-weights)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_bundle_predict,
+        context=lambda: _nested(_lagged_ratings_ctx(), _config_values(LINEAR_BLEND=0.5)),
     ),
     "pit_ratings": Variant(
         name="pit_ratings",

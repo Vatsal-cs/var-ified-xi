@@ -186,6 +186,10 @@ def fetch_season(season: str, season_index: int):
         "defensive_contribution": _numeric(gw_df, "defensive_contribution"),
     })
 
+    if season in config.RESCORE_DEFENSIVE_SEASONS:
+        from data_engine import defensive_points
+        defensive_points.rescore(out, season)
+
     # Real club identity, needed by the optimizer's max-3-per-club constraint
     # when backtesting on historical seasons. Offset into a private range so
     # a historical club id can never be confused with a live FPL team id

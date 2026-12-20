@@ -35,7 +35,10 @@ import logging
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.linear_model import RidgeCV
 from sklearn.metrics import mean_absolute_error, accuracy_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 import xgboost as xgb
 
 import config
@@ -142,8 +145,8 @@ def _predict_conditional_points(bundle: dict, X: pd.DataFrame, element_types: pd
                                           element_types), element_types), 0, None)
     by_pos = bundle.get("points_reg_by_pos")
     if not by_pos:
-        return np.clip(_calibrate(_shrink(bundle, bundle["points_reg"].predict(X), element_types),
-                                  element_types), 0, None)
+        raw = _blend_linear(bundle, bundle["points_reg"].predict(X), X, element_types)
+        return np.clip(_calibrate(_shrink(bundle, raw, element_types), element_types), 0, None)
 
     types = np.asarray(element_types)
     out = np.zeros(len(X), dtype=float)
@@ -226,7 +229,44 @@ def _points_regressor() -> "xgb.XGBRegressor":
         objective="reg:squarederror",
         random_state=config.MODEL_SEED,
         n_jobs=-1,
+        **_direction_rules(),
     )
+
+
+def _direction_rules() -> dict:
+    """config.POINTS_DIRECTIONS as XGBoost monotone constraints."""
+    rules = config.POINTS_DIRECTIONS
+    if not rules:
+        return {}
+    return {"monotone_constraints": {c: d for c, d in rules.items() if c in config.FEATURE_COLUMNS}}
+
+
+def _fit_linear(full_rows: pd.DataFrame, X_full: pd.DataFrame) -> dict:
+    """One ridge per position on the points model's rows and inputs
+    (config.LINEAR_BLEND). The penalty is chosen on the training rows by
+    leave-one-out error."""
+    types = full_rows["element_type"].astype(int).to_numpy()
+    y = full_rows[TARGET_COL].astype(float).to_numpy()
+    out = {}
+    for pos in np.unique(types):
+        m = types == pos
+        if m.sum() < 60:
+            continue        # too few rows this early; trees alone for now
+        reg = make_pipeline(StandardScaler(), RidgeCV(alphas=np.logspace(1, 5, 9)))
+        out[int(pos)] = reg.fit(X_full.loc[m].to_numpy(), y[m])
+    return out
+
+
+def _blend_linear(bundle: dict, raw: np.ndarray, X: pd.DataFrame, element_types) -> np.ndarray:
+    w, linear = config.LINEAR_BLEND, bundle.get("linear")
+    if not w or not linear:
+        return raw
+    types, out = np.asarray(element_types).astype(int), np.asarray(raw, dtype=float).copy()
+    for pos, reg in linear.items():
+        m = types == pos
+        if m.any():
+            out[m] = (1 - w) * out[m] + w * reg.predict(X.loc[m].to_numpy())
+    return out
 
 
 def _ceiling_regressor() -> "xgb.XGBRegressor":
@@ -350,6 +390,7 @@ def _fit_bundle(part: pd.DataFrame, per_position: bool = False,
     points_reg = _points_regressor()
     points_reg.fit(X_full, y_full, sample_weight=w_full, verbose=False)
     parts = _fit_parts(full_rows, X_full, w_full) if config.POINTS_BY_PART else None
+    linear = _fit_linear(full_rows, X_full) if config.LINEAR_BLEND else None
 
     # The ceiling (quantile) model is fussier about tiny/degenerate inputs;
     # only fit it when there's real data, otherwise the captain pick falls
@@ -389,6 +430,7 @@ def _fit_bundle(part: pd.DataFrame, per_position: bool = False,
         "ceiling_reg": ceiling_reg,
         "points_reg_by_pos": points_reg_by_pos,
         "parts": parts,
+        "linear": linear,
         "cameo_means": cameo_means,
         "cameo_global": cameo_global,
     }
