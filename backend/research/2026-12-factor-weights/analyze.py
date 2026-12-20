@@ -87,10 +87,11 @@ def main(folder):
     print("\nOne input raised by a standard deviation: how often the projection moves the wrong way")
     dirs = pd.concat([pd.read_csv(f).assign(season=os.path.basename(f)[11:-4]) for f in
                       glob.glob(os.path.join(folder, "**", "directions_*.csv"), recursive=True)])
-    dirs["w"] = dirs["n"]
-    agg = dirs.groupby("input").apply(lambda g: pd.Series({
-        "wrong": np.average(g["wrong_share"], weights=g["w"]), "move": np.average(g["mean_move"], weights=g["w"]),
-        **{s: np.average(h["wrong_share"], weights=h["w"]) for s, h in g.groupby("season")}}), include_groups=False)
+    dirs["wrong"], dirs["move"] = dirs["wrong_share"] * dirs["n"], dirs["mean_move"] * dirs["n"]
+    tot = dirs.groupby("input")[["wrong", "move", "n"]].sum()
+    agg = tot[["wrong", "move"]].div(tot["n"], axis=0)
+    by = dirs.groupby(["input", "season"])[["wrong", "n"]].sum()      # defensive counts don't exist before 2025-26
+    agg = agg.join((by["wrong"] / by["n"]).unstack())
     print(agg.sort_values("wrong", ascending=False).round(3).to_string())
 
 

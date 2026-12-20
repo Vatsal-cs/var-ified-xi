@@ -58,6 +58,7 @@ Usage:
 
 import argparse
 import contextlib
+import json
 import logging
 import sys
 import time
@@ -491,6 +492,39 @@ def _haul_dampen_predict(bundle, df):
     return pd.Series(np.where(hit, np.clip(base.to_numpy() - k, 0, None), base.to_numpy()), index=base.index)
 
 
+# How much each input group is over-weighted (research/2026-12-factor-weights),
+# measured on the OTHER past seasons, never the one being replayed.
+_factor_corrections = {}
+
+
+def _factor_reweight_predict(bundle, df):
+    """Each over-weighted input group's push on points-if-60+ scaled back,
+    measured from the gameweek's average likely starter so the overall level
+    of projections stays put."""
+    from main import _reason_group
+    out = train_model.predict_points(bundle, df)
+    base = out["predicted_points"]
+    if not _factor_corrections:
+        path = config.BACKEND_ROOT / "research" / "2026-12-factor-weights" / "corrections.json"
+        _factor_corrections.update(json.loads(path.read_text()))
+    fix = _factor_corrections.get(str(df["season"].iloc[0])) if "season" in df.columns else None
+    if not fix:
+        return base
+    X = train_model._prep_X(df)
+    contrib = np.mean([m["points_reg"].get_booster().predict(xgb.DMatrix(X), pred_contribs=True)
+                       for m in train_model._members(bundle)], axis=0)[:, :-1]
+    likely = (out["p_full"] * out["avail_factor"]).to_numpy() >= 0.5
+    if not likely.any():
+        return base
+    change = np.zeros(len(df))
+    for j, col in enumerate(X.columns):
+        k = fix.get(_reason_group(col))
+        if k:
+            change += k * (contrib[:, j] - contrib[likely, j].mean())
+    moved = base.to_numpy() + (out["p_full"] * out["avail_factor"]).to_numpy() * change
+    return pd.Series(np.clip(moved, 0, None), index=base.index)
+
+
 class _bag_ctx:
     """Temporarily sets the seed-averaging bag size used while fitting."""
     def __init__(self, size): self.size = size
@@ -719,6 +753,14 @@ VARIANTS = {
         fit=lambda df: train_model.train_models(df, save=False),
         predict=_bundle_predict,
         context=lambda: _nested(_lagged_ratings_ctx(), _config_values(LINEAR_BLEND=0.5)),
+    ),
+    "factor_reweight": Variant(
+        name="factor_reweight",
+        description="lagged_ratings, with the five over-weighted input groups scaled back by the "
+                    "amount measured on other seasons (research/2026-12-factor-weights, addendum)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_factor_reweight_predict,
+        context=_lagged_ratings_ctx,
     ),
     "pit_ratings": Variant(
         name="pit_ratings",

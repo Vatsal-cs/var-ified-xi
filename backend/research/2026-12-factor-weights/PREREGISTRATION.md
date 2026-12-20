@@ -74,3 +74,28 @@ Both: recommended to the user to ship. Either one behind: not used. This is
 a weaker bar than usual and is stated as such wherever it is reported.
 
 Accuracy (MAE, rank correlation) is descriptive. Points decide.
+
+## Addendum, 2026-12-20 — factor_reweight
+Written after reading part 1 (`weights.txt`) and the 2026-27 replay of
+dc_rescored (−38, behind on 5 of 5 seeds: not used). The backtest of the
+other variants had finished but had NOT been opened.
+
+Part 1: five of seven groups pass as wrongly weighted, all in the same
+direction, too strong: defending −0.71, minutes and rotation −0.85, recent
+form −0.40, season form −0.41, team and fixture −0.24. Price and ownership
+is right (+0.00).
+
+- **factor_reweight**: lagged_ratings, with each of those five groups' push
+  on points-if-60+ scaled back by its coefficient, measured only on the other
+  past seasons (`corrections.json`), around the gameweek's average likely
+  starter so the overall level doesn't move. Floored at −1 (ignore the
+  group).
+- Unlike the uniform pull toward the average tested in October (−1), this
+  changes the order of players: price and ownership keeps its full weight
+  and the rest lose some of theirs.
+- Declared leak: WHICH groups to correct was decided on all three seasons;
+  HOW MUCH was not.
+- Same run settings and the same rule as directions, shallow_trees and
+  linear_blend. It is the fifth try in this batch; the held-back check is
+  what guards against luck. 2023-24 was measured in part 1, so if it gets
+  that far 2022-23 is the deciding season and 2023-24 must not be behind.

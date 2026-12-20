@@ -87,5 +87,37 @@ class ModelSwitches(unittest.TestCase):
         np.testing.assert_allclose(mixed[inside], ((trees + line) / 2)[inside], rtol=1e-4)
 
 
+class FactorReweight(unittest.TestCase):
+    def test_moves_only_by_the_measured_amount(self):
+        df = _rows()
+        df["season"] = "2025-26"
+        bundle = train_model._fit_bundle(df)
+        base = backtest._bundle_predict(bundle, df)
+        old = dict(backtest._factor_corrections)
+        try:
+            backtest._factor_corrections.clear()
+            backtest._factor_corrections.update({"2025-26": {"recent form": 0.0}, "2024-25": {"recent form": -0.5}})
+            np.testing.assert_allclose(backtest._factor_reweight_predict(bundle, df), base)      # no correction
+            moved = backtest._factor_reweight_predict(bundle, df.assign(season="2024-25"))
+            # Scaling a group back narrows the spread it caused, not the average.
+            self.assertLess(moved.std(), base.std())
+            self.assertAlmostEqual(moved.mean(), base.mean(), delta=0.1)
+            np.testing.assert_allclose(backtest._factor_reweight_predict(bundle, df.assign(season="2019-20")), base)
+        finally:
+            backtest._factor_corrections.clear()
+            backtest._factor_corrections.update(old)
+
+
+    def test_corrections_file_loads_and_changes_every_tested_season(self):
+        df = _rows()
+        bundle = train_model._fit_bundle(df)
+        base = backtest._bundle_predict(bundle, df)
+        backtest._factor_corrections.clear()
+        for season in config.TUNING_SEASONS + config.CONFIRMATION_SEASONS:
+            moved = backtest._factor_reweight_predict(bundle, df.assign(season=season))
+            self.assertGreater((moved - base).abs().mean(), 0.01)
+            self.assertTrue(all(-1 <= k <= 0 for k in backtest._factor_corrections[season].values()))
+
+
 if __name__ == "__main__":
     unittest.main()
