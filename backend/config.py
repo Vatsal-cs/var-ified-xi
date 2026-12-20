@@ -184,8 +184,47 @@ LONG_FORM_WINDOWS = [10, "season"]  # long-run form; "season" = every earlier ga
 MIN_MINUTES_HISTORY = 1         # drop rows where player didn't play at all
 # Depth of every tree in the minutes and points models. TESTED 6 instead
 # (Nov 2026, research/2026-10-model-batch): −145 [−252, −39], worse — the
-# extra depth fits noise. Stays 4.
+# extra depth fits noise. 3 instead (Dec 2026, research/2026-12-factor-weights):
+# −19 [−95, +55], −26 and +6 by season. Stays 4.
 TREE_MAX_DEPTH = 4
+
+# Past seasons rescored under today's defensive-contribution rule
+# (data_engine/defensive_points.py). FPL added those points in 2025-26, so
+# the 2024-25 training rows undercount defenders and midfielders by today's
+# rules. Names the seasons to rescore; () is off.
+# TESTED (Dec 2026, research/2026-12-factor-weights): level in the 2025-26
+# backtest (0 [−72, +74]), −38 [−68, −2] and behind on all five seeds over
+# 2026-27 GW2-15. The mismatch is real; correcting it picked worse squads.
+# Stays off.
+RESCORE_DEFENSIVE_SEASONS = ()
+
+# Direction rules for the points model: an input may only push a projection
+# the way football says it can (more xG never lowers it, an easier fixture
+# never lowers it). {input: +1 or -1}; None is off.
+# TESTED (Dec 2026, research/2026-12-factor-weights): −29 [−172, +116],
+# behind in both seasons. Stays off.
+POINTS_DIRECTIONS = None
+# The inputs whose direction isn't in doubt. Left out on purpose: minutes,
+# starts, rest and age (no clear sign once he plays an hour), saves, goals
+# conceded, xGC and the opponent's attack (a team under pressure concedes
+# more but also earns saves and defensive-contribution points).
+KNOWN_DIRECTIONS = {
+    **{c: 1 for c in ["points_avg_3", "points_avg_5", "points_avg_10", "points_avg_season", "form",
+                      "xgi_avg_3", "xgi_avg_10", "xgi_avg_season", "xg_avg_3", "xg_avg_5", "xa_avg_3",
+                      "xa_avg_5", "threat_avg_3", "creativity_avg_3", "influence_avg_3",
+                      "ict_index_avg_3", "bps_avg_3", "bps_avg_5", "bps_avg_10", "bps_avg_season",
+                      "bonus_avg_5", "dc_avg_3", "dc_avg_5", "dc_avg_10", "dc_avg_season", "cs_avg_5",
+                      "team_strength_attack", "team_strength_defence", "was_home", "now_cost",
+                      "selected_by_percent"]},
+    "opp_strength_defence": -1, "fixture_difficulty": -1,
+}
+
+# Share of the points-if-60+ projection that comes from a per-position linear
+# (ridge) model on the same inputs, the rest from the trees. 0 is off.
+# TESTED at 0.5 (Dec 2026, research/2026-12-factor-weights): +48 [−72, +164],
+# +34 and +14, 7 of 10 runs. The closest of five, still no detectable effect.
+# Stays off.
+LINEAR_BLEND = 0.0
 
 # Early-season shrinkage: blend rolling averages toward the positional norm
 # in proportion to how few matches back them (n/(n+k) weight on the

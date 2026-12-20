@@ -1,0 +1,30 @@
+{
+ "2022-23": {
+  "defending": -0.708,
+  "minutes and rotation": -0.847,
+  "recent form": -0.4,
+  "season form": -0.406,
+  "team and fixture": -0.236
+ },
+ "2023-24": {
+  "defending": -0.668,
+  "minutes and rotation": -1.0,
+  "recent form": -0.597,
+  "season form": -0.287,
+  "team and fixture": -0.265
+ },
+ "2024-25": {
+  "defending": -0.754,
+  "minutes and rotation": -0.514,
+  "recent form": -0.171,
+  "season form": -0.583,
+  "team and fixture": -0.254
+ },
+ "2025-26": {
+  "defending": -0.759,
+  "minutes and rotation": -0.932,
+  "recent form": -0.445,
+  "season form": -0.395,
+  "team and fixture": -0.202
+ }
+}

@@ -58,6 +58,7 @@ Usage:
 
 import argparse
 import contextlib
+import json
 import logging
 import sys
 import time
@@ -278,6 +279,17 @@ class _lagged_ratings_ctx:
         config.LAGGED_TEAM_RATINGS = self._old
 
 
+class _rescored_ctx:
+    """2024-25 TRAINING rows rescored with today's defensive-contribution
+    points (defensive_points.py). A replayed season keeps the scores it was
+    really played under, so its own replay is unchanged."""
+    def __enter__(self):
+        self._old = config.RESCORE_DEFENSIVE_SEASONS
+        config.RESCORE_DEFENSIVE_SEASONS = tuple(s for s in ("2024-25",) if s not in _REPLAYED)
+    def __exit__(self, *a):
+        config.RESCORE_DEFENSIVE_SEASONS = self._old
+
+
 class _point_in_time_ratings_ctx:
     """Past seasons rated with what FPL showed at each kickoff."""
     def __enter__(self):
@@ -480,6 +492,39 @@ def _haul_dampen_predict(bundle, df):
     return pd.Series(np.where(hit, np.clip(base.to_numpy() - k, 0, None), base.to_numpy()), index=base.index)
 
 
+# How much each input group is over-weighted (research/2026-12-factor-weights),
+# measured on the OTHER past seasons, never the one being replayed.
+_factor_corrections = {}
+
+
+def _factor_reweight_predict(bundle, df):
+    """Each over-weighted input group's push on points-if-60+ scaled back,
+    measured from the gameweek's average likely starter so the overall level
+    of projections stays put."""
+    from main import _reason_group
+    out = train_model.predict_points(bundle, df)
+    base = out["predicted_points"]
+    if not _factor_corrections:
+        path = config.BACKEND_ROOT / "research" / "2026-12-factor-weights" / "corrections.json"
+        _factor_corrections.update(json.loads(path.read_text()))
+    fix = _factor_corrections.get(str(df["season"].iloc[0])) if "season" in df.columns else None
+    if not fix:
+        return base
+    X = train_model._prep_X(df)
+    contrib = np.mean([m["points_reg"].get_booster().predict(xgb.DMatrix(X), pred_contribs=True)
+                       for m in train_model._members(bundle)], axis=0)[:, :-1]
+    likely = (out["p_full"] * out["avail_factor"]).to_numpy() >= 0.5
+    if not likely.any():
+        return base
+    change = np.zeros(len(df))
+    for j, col in enumerate(X.columns):
+        k = fix.get(_reason_group(col))
+        if k:
+            change += k * (contrib[:, j] - contrib[likely, j].mean())
+    moved = base.to_numpy() + (out["p_full"] * out["avail_factor"]).to_numpy() * change
+    return pd.Series(np.clip(moved, 0, None), index=base.index)
+
+
 class _bag_ctx:
     """Temporarily sets the seed-averaging bag size used while fitting."""
     def __init__(self, size): self.size = size
@@ -671,6 +716,55 @@ VARIANTS = {
                     "(research/2026-11-haul-dampen)",
         fit=lambda df: train_model.train_models(df, save=False),
         predict=_haul_dampen_predict,
+        context=_lagged_ratings_ctx,
+    ),
+    # research/2026-12-factor-weights: pre-registered together, each against
+    # lagged_ratings.
+    "dc_rescored": Variant(
+        name="dc_rescored",
+        description="NOT USED (Dec 2026, 5 seeds): 0 [-72, +74] in 2025-26, -38 [-68, -2] over 2026-27 GW2-15. "
+                    "lagged_ratings, but 2024-25 training rows carry the defensive-contribution "
+                    "counts and points today's rules would have given them "
+                    "(research/2026-12-factor-weights)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_bundle_predict,
+        context=lambda: _nested(_lagged_ratings_ctx(), _rescored_ctx()),
+    ),
+    "directions": Variant(
+        name="directions",
+        description="NO DETECTABLE EFFECT (Dec 2026, 5 seeds): -29 [-172, +116]. "
+                    "lagged_ratings, but an input may only move the points projection the way "
+                    "football says it can (config.KNOWN_DIRECTIONS, research/2026-12-factor-weights)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_bundle_predict,
+        context=lambda: _nested(_lagged_ratings_ctx(),
+                                _config_values(POINTS_DIRECTIONS=config.KNOWN_DIRECTIONS)),
+    ),
+    "shallow_trees": Variant(
+        name="shallow_trees",
+        description="NO DETECTABLE EFFECT (Dec 2026, 5 seeds): -19 [-95, +55]. "
+                    "lagged_ratings with trees three deep instead of four in the minutes and "
+                    "points models (research/2026-12-factor-weights)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_bundle_predict,
+        context=lambda: _nested(_lagged_ratings_ctx(), _config_values(TREE_MAX_DEPTH=3)),
+    ),
+    "linear_blend": Variant(
+        name="linear_blend",
+        description="NO DETECTABLE EFFECT (Dec 2026, 5 seeds): +48 [-72, +164]. "
+                    "lagged_ratings, with points-if-60+ averaged half and half with a per-position "
+                    "linear model on the same inputs (research/2026-12-factor-weights)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_bundle_predict,
+        context=lambda: _nested(_lagged_ratings_ctx(), _config_values(LINEAR_BLEND=0.5)),
+    ),
+    "factor_reweight": Variant(
+        name="factor_reweight",
+        description="NO DETECTABLE EFFECT (Dec 2026, 5 seeds): +9 [-81, +99], +40 and -31 by season. "
+                    "lagged_ratings, with the five over-weighted input groups scaled back by the "
+                    "amount measured on other seasons (research/2026-12-factor-weights, addendum)",
+        fit=lambda df: train_model.train_models(df, save=False),
+        predict=_factor_reweight_predict,
         context=_lagged_ratings_ctx,
     ),
     "pit_ratings": Variant(

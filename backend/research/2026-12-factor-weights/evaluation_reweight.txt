@@ -1,0 +1,18 @@
+
+============================================================================================
+POOLED RESULTS (10 file(s))
+============================================================================================
+variant             season    seeds  GWs     mean     sd        range    MAE  rank-r  Brier60
+--------------------------------------------------------------------------------------------
+factor_reweight     2024-25       5   37   2484.6   36.8    2441-2535  0.990   0.720   0.0858
+factor_reweight     2025-26       5   37   2265.8   28.7    2238-2299  0.909   0.753   0.0771
+lagged_ratings      2024-25       5   37   2444.2   27.0    2412-2480  0.994   0.720   0.0858
+lagged_ratings      2025-26       5   37   2297.2   59.1    2209-2341  0.912   0.752   0.0771
+--------------------------------------------------------------------------------------------
+Paired against lagged_ratings, per-gameweek, averaged over seeds (block bootstrap, 4-GW blocks, 95% CI):
+  factor_reweight    pooled    +9.0 [-81, +99]  won 6/10 cells  -> NO DETECTABLE EFFECT
+                     2024-25 +40 [-27,+106]  2025-26 -31 [-90,+27]
+============================================================================================
+better = pooled CI above zero and ahead in every season; worse = the
+mirror image; anything else is no detectable effect, not a rejection.
+

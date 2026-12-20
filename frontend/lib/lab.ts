@@ -90,6 +90,7 @@ const P = {
   freeHitBlank: { plan: c("09ad754", "2026-11-15T19:21:38-06:00"), result: c("e3600bc", "2026-11-15T20:56:44-06:00") },
   pointsByPart: { plan: c("57e84ca", "2026-11-21T14:35:31-06:00"), result: c("55ac535", "2026-11-21T15:20:38-06:00") },
   haulDampen: { plan: c("2fc51ea", "2026-11-21T14:48:45-06:00"), result: c("55ac535", "2026-11-21T15:20:38-06:00") },
+  factorWeights: { plan: c("541bc6e", "2026-12-20T12:19:46-06:00"), result: c("9b4daa3", "2026-12-20T13:42:47-06:00") },
 } satisfies Record<string, Proof>;
 
 export const LAB_TESTS: LabTest[] = [
@@ -321,6 +322,55 @@ export const LAB_TESTS: LabTest[] = [
     harness: BACKTEST, proof: P.haulDampen,
   },
   {
+    label: "Turn down the inputs that push too hard",
+    est: 9, lo: -81, hi: 99, seasons: [40, -31],
+    verdict: "none",
+    question:
+      "Five of the model's seven input groups move projections more than results support. Does scaling each back by the measured amount pick better squads?",
+    finding:
+      "More accurate, no better at picking: +40 one season, −31 the next. The same players mostly stay on top, and the swaps it causes are close calls. Each season's correction was measured on other seasons.",
+    harness: BACKTEST, proof: P.factorWeights,
+  },
+  {
+    label: "Half the model, half a straight line",
+    est: 48, lo: -72, hi: 164, seasons: [34, 14],
+    verdict: "none",
+    question: "The trees chase noise in the form inputs. Does averaging them with a plain linear model pick better?",
+    finding:
+      "The best of five tried together: ahead in both seasons and 7 of 10 runs, and slightly more accurate. But the interval crosses zero by a long way, so by the rule it isn't used.",
+    harness: BACKTEST, proof: P.factorWeights,
+  },
+  {
+    label: "Simpler trees (depth 3, not 4)",
+    est: -19, lo: -95, hi: 55, seasons: [-26, 6],
+    verdict: "none",
+    question: "Deeper trees fit noise and lost points. Would shallower ones gain some?",
+    finding: "A little more accurate, no better at picking: −26 and +6. Four levels stays.",
+    harness: BACKTEST, proof: P.factorWeights,
+  },
+  {
+    label: "Inputs may only push the sensible way",
+    est: -29, lo: -172, hi: 116, seasons: [-18, -11],
+    verdict: "none",
+    question:
+      "Raise a player's last-three-match xGI, hold everything else, and the projection falls for 42% of likely starters. Does forbidding that win points?",
+    finding:
+      "No. The overlapping form inputs trade off against each other, so one of them pointing the wrong way looks odd but does no measurable harm to the picks.",
+    harness: BACKTEST, proof: P.factorWeights,
+  },
+  {
+    label: "Past seasons rescored under today's rules",
+    note: "2026-27 replay",
+    est: -38, lo: -68, hi: -2,
+    verdict: "none",
+    question:
+      "FPL added defensive-contribution points in 2025-26, so older training seasons are scored under old rules. Does rebuilding 2024-25 under today's rules help?",
+    finding:
+      "The mismatch is real and the rebuild matches FPL's own points in 99.8% of appearances, but it picked worse squads: level in the 2025-26 backtest, behind on all five seeds this season. Not used.",
+    harness: "2026-27 replayed week by week (gameweeks 2–15) with the live model's training data, 5 seeds.",
+    proof: P.factorWeights,
+  },
+  {
     label: "Season stage (matches played)",
     est: -13, lo: -70, hi: 44, seasons: [34, -47],
     verdict: "none",
@@ -475,6 +525,13 @@ export const LAB_CHECKS: LabCheck[] = [
     result:
       "Ranges and chances of 10+ points held up on seasons they weren't fitted on, within 2 points in every bin. Head-to-heads failed: a \"70%\" favourite won 65–68%. Scaling their log-odds fixed it, stated as a correction made after seeing the result.",
     proof: P.distributions,
+  },
+  {
+    title: "Does each thing the model looks at count for the right amount?",
+    outcome: "Five of seven push too hard",
+    result:
+      "Three past seasons replayed, keeping how far each input moved every projection. Price and ownership is weighted right (+0%). Fixtures push 24% too hard, recent form 40%, season form 41%, and defending and minutes more. Nothing is weighted too softly.",
+    proof: P.factorWeights,
   },
   {
     title: "How much past data should the model train on?",
