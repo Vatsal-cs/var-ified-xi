@@ -1,0 +1,30 @@
+
+============================================================================================
+POOLED RESULTS (10 file(s))
+============================================================================================
+variant             season    seeds  GWs     mean     sd        range    MAE  rank-r  Brier60
+--------------------------------------------------------------------------------------------
+dc_rescored         2024-25       5   37   2444.2   27.0    2412-2480  0.994   0.720   0.0858
+dc_rescored         2025-26       5   37   2297.2   19.4    2277-2319  0.912   0.752   0.0770
+directions          2024-25       5   37   2426.4   45.6    2379-2490  0.999   0.719   0.0858
+directions          2025-26       5   37   2286.4   46.2    2216-2328  0.913   0.752   0.0771
+lagged_ratings      2024-25       5   37   2444.2   27.0    2412-2480  0.994   0.720   0.0858
+lagged_ratings      2025-26       5   37   2297.2   59.1    2209-2341  0.912   0.752   0.0771
+linear_blend        2024-25       5   37   2478.0   29.6    2442-2516  0.983   0.721   0.0858
+linear_blend        2025-26       5   37   2311.4   37.7    2270-2371  0.907   0.753   0.0771
+shallow_trees       2024-25       5   37   2418.4   43.3    2352-2472  0.988   0.722   0.0857
+shallow_trees       2025-26       5   37   2303.6   41.1    2239-2346  0.908   0.752   0.0774
+--------------------------------------------------------------------------------------------
+Paired against lagged_ratings, per-gameweek, averaged over seeds (block bootstrap, 4-GW blocks, 95% CI):
+  directions         pooled   -28.6 [-172, +116]  won 3/10 cells  -> NO DETECTABLE EFFECT
+                     2024-25 -18 [-115,+72]  2025-26 -11 [-117,+106]
+  shallow_trees      pooled   -19.4 [-95, +55]  won 5/10 cells  -> NO DETECTABLE EFFECT
+                     2024-25 -26 [-76,+22]  2025-26 +6 [-50,+60]
+  linear_blend       pooled   +48.0 [-72, +164]  won 7/10 cells  -> NO DETECTABLE EFFECT
+                     2024-25 +34 [-68,+131]  2025-26 +14 [-44,+74]
+  dc_rescored        pooled    -0.0 [-72, +74]  won 2/10 cells  -> NO DETECTABLE EFFECT
+                     2024-25 +0 [+0,+0]  2025-26 -0 [-72,+74]
+============================================================================================
+better = pooled CI above zero and ahead in every season; worse = the
+mirror image; anything else is no detectable effect, not a rejection.
+

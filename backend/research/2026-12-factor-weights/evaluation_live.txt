@@ -1,0 +1,16 @@
+
+============================================================================================
+POOLED RESULTS (5 file(s))
+============================================================================================
+variant             season    seeds  GWs     mean     sd        range    MAE  rank-r  Brier60
+--------------------------------------------------------------------------------------------
+dc_rescored         2026-27       5   14    828.8   26.2      789-855  1.160   0.705   0.0937
+live_now            2026-27       5   14    867.0   17.6      845-886  1.161   0.705   0.0937
+--------------------------------------------------------------------------------------------
+Paired against live_now, per-gameweek, averaged over seeds (block bootstrap, 4-GW blocks, 95% CI):
+  dc_rescored        pooled   -38.2 [-68, -2]  won 0/5 cells  -> WORSE
+                     2026-27 -38 [-68,-2]
+============================================================================================
+better = pooled CI above zero and ahead in every season; worse = the
+mirror image; anything else is no detectable effect, not a rejection.
+

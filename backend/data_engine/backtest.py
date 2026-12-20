@@ -722,7 +722,8 @@ VARIANTS = {
     # lagged_ratings.
     "dc_rescored": Variant(
         name="dc_rescored",
-        description="lagged_ratings, but 2024-25 training rows carry the defensive-contribution "
+        description="NOT USED (Dec 2026, 5 seeds): 0 [-72, +74] in 2025-26, -38 [-68, -2] over 2026-27 GW2-15. "
+                    "lagged_ratings, but 2024-25 training rows carry the defensive-contribution "
                     "counts and points today's rules would have given them "
                     "(research/2026-12-factor-weights)",
         fit=lambda df: train_model.train_models(df, save=False),
@@ -731,7 +732,8 @@ VARIANTS = {
     ),
     "directions": Variant(
         name="directions",
-        description="lagged_ratings, but an input may only move the points projection the way "
+        description="NO DETECTABLE EFFECT (Dec 2026, 5 seeds): -29 [-172, +116]. "
+                    "lagged_ratings, but an input may only move the points projection the way "
                     "football says it can (config.KNOWN_DIRECTIONS, research/2026-12-factor-weights)",
         fit=lambda df: train_model.train_models(df, save=False),
         predict=_bundle_predict,
@@ -740,7 +742,8 @@ VARIANTS = {
     ),
     "shallow_trees": Variant(
         name="shallow_trees",
-        description="lagged_ratings with trees three deep instead of four in the minutes and "
+        description="NO DETECTABLE EFFECT (Dec 2026, 5 seeds): -19 [-95, +55]. "
+                    "lagged_ratings with trees three deep instead of four in the minutes and "
                     "points models (research/2026-12-factor-weights)",
         fit=lambda df: train_model.train_models(df, save=False),
         predict=_bundle_predict,
@@ -748,7 +751,8 @@ VARIANTS = {
     ),
     "linear_blend": Variant(
         name="linear_blend",
-        description="lagged_ratings, with points-if-60+ averaged half and half with a per-position "
+        description="NO DETECTABLE EFFECT (Dec 2026, 5 seeds): +48 [-72, +164]. "
+                    "lagged_ratings, with points-if-60+ averaged half and half with a per-position "
                     "linear model on the same inputs (research/2026-12-factor-weights)",
         fit=lambda df: train_model.train_models(df, save=False),
         predict=_bundle_predict,
@@ -756,7 +760,8 @@ VARIANTS = {
     ),
     "factor_reweight": Variant(
         name="factor_reweight",
-        description="lagged_ratings, with the five over-weighted input groups scaled back by the "
+        description="NO DETECTABLE EFFECT (Dec 2026, 5 seeds): +9 [-81, +99], +40 and -31 by season. "
+                    "lagged_ratings, with the five over-weighted input groups scaled back by the "
                     "amount measured on other seasons (research/2026-12-factor-weights, addendum)",
         fit=lambda df: train_model.train_models(df, save=False),
         predict=_factor_reweight_predict,
