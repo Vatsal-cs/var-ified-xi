@@ -135,13 +135,14 @@ const settled = (s: Spring) => Math.abs(s.target - s.x) < 0.01 && Math.abs(s.v) 
 export function Orbit({
   children,
   className = "",
-  crane = 16,
+  crane = 6,
   lean = 7,
   drag = 26,
 }: {
   children: ReactNode;
   className?: string;
-  /** How much flatter it starts, before it has scrolled into view (desktop). */
+  /** How much flatter it starts, before it has scrolled into view (desktop).
+   *  Flatter means taller: too much pushes the far end up over what's above. */
   crane?: number;
   /** How far it leans towards the pointer, in degrees. */
   lean?: number;
@@ -191,11 +192,14 @@ export function Orbit({
     };
 
     // Desktop only: the camera cranes down as the stage comes up the screen,
-    // and the stage leans towards the pointer.
+    // and the stage leans towards the pointer, the more so the further in view
+    // it is, so the two never add up to push the far end over the heading.
     let craned = 1;
     let leanTilt = 0;
+    let leanSpin = 0;
     const aim = () => {
-      tilt.target = rest - crane * (1 - craned) + leanTilt;
+      tilt.target = rest - crane * (1 - craned) + leanTilt * craned;
+      if (!dragging) spin.target = leanSpin * craned;
       kick();
     };
     const onScroll = () => {
@@ -212,13 +216,13 @@ export function Orbit({
       const r = el.getBoundingClientRect();
       const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
       const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-      spin.target = nx * lean;
+      leanSpin = nx * lean;
       leanTilt = ny * lean * 0.6;
       aim();
     };
     const onLeave = () => {
       if (dragging) return;
-      spin.target = 0;
+      leanSpin = 0;
       leanTilt = 0;
       aim();
     };
@@ -249,8 +253,10 @@ export function Orbit({
       if (!dragging) return;
       dragging = false;
       if (moved) {
-        spin.target = 0; // let go: it springs back past the middle and settles
-        kick();
+        // let go: it springs back past the middle and settles
+        leanSpin = 0;
+        leanTilt = 0;
+        aim();
       }
     };
     const onClick = (e: MouseEvent) => {

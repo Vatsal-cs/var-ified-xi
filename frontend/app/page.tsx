@@ -72,8 +72,10 @@ export default function Home() {
           </p>
         </div>
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
-          {/* Each block stands up as it scrolls into view, then plays its animations */}
-          <div>
+          {/* Each block stands up as it scrolls into view, then plays its
+              animations. The space above keeps the board behind the far goal
+              clear of the heading while both are still moving into place. */}
+          <div className="md:pt-5">
             <OnView>
               <PitchView startingXi={team.starting_xi} coinFlipIds={flipIds} board={board} />
             </OnView>

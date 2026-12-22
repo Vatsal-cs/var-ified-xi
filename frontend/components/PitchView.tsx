@@ -423,7 +423,7 @@ export default function PitchView({
       {/* The ground as a model on a table: the turf tipped back in real
           perspective, the shirts standing on it. It leans towards the
           pointer and can be dragged round; let go and it springs back. */}
-      <Orbit crane={18} className="relative mx-auto aspect-[1/0.95] w-full cursor-grab [--orbit-spin:0deg] [--orbit-tilt:56deg] [--shirt:15cqw] [--stage:78cqw] [container-type:inline-size] active:cursor-grabbing max-sm:aspect-[1/1.3] max-sm:[--orbit-tilt:52deg] max-sm:[--shirt:24cqw] max-sm:[--stage:94cqw]">
+      <Orbit crane={6} className="relative mx-auto aspect-[1/0.95] w-full cursor-grab [--orbit-spin:0deg] [--orbit-tilt:56deg] [--shirt:15cqw] [--stage:78cqw] [container-type:inline-size] active:cursor-grabbing max-sm:aspect-[1/1.3] max-sm:[--orbit-tilt:52deg] max-sm:[--shirt:24cqw] max-sm:[--stage:94cqw]">
         <div className="absolute inset-0 [perspective-origin:50%_0%] [perspective:200cqw]">
           <div
             className="absolute left-[11%] top-[0%] aspect-[1/1.2] w-[78%] [transform-style:preserve-3d] max-sm:left-[3%] max-sm:top-[6%] max-sm:w-[94%]"
