@@ -294,44 +294,6 @@ export function Orbit({
   );
 }
 
-/** Follows the pointer across the whole page, on a spring, and writes where
- *  it is as --px and --py (-1 to 1 from the middle of the screen) on the
- *  root, so backgrounds can shift with it in layers, nearer layers more.
- *  Mouse only; touch and reduced motion leave them at 0. */
-export function PointerDepth() {
-  useEffect(() => {
-    if (reduced() || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const root = document.documentElement;
-    const px: Spring = { x: 0, v: 0, target: 0 };
-    const py: Spring = { x: 0, v: 0, target: 0 };
-    let raf = 0;
-    let last = 0;
-    const tick = (now: number) => {
-      const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
-      last = now;
-      step(px, dt);
-      step(py, dt);
-      root.style.setProperty("--px", px.x.toFixed(4));
-      root.style.setProperty("--py", py.x.toFixed(4));
-      raf = settled(px) && settled(py) ? 0 : requestAnimationFrame(tick);
-    };
-    const onMove = (e: PointerEvent) => {
-      px.target = (e.clientX / window.innerWidth - 0.5) * 2;
-      py.target = (e.clientY / window.innerHeight - 0.5) * 2;
-      if (!raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(tick);
-      }
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onMove);
-    };
-  }, []);
-  return null;
-}
-
 /** A number that counts up to its value once, on first render. */
 export function CountUp({ value, decimals = 1, duration = 900 }: { value: number; decimals?: number; duration?: number }) {
   const [shown, setShown] = useState(value);

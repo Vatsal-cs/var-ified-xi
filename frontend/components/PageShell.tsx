@@ -9,7 +9,6 @@
 import type { OptimizedTeam } from "@/lib/types";
 import SiteHeader, { type NavPage } from "./SiteHeader";
 import Chalkboard from "./Chalkboard";
-import { PointerDepth } from "./motion";
 
 // How brightly each of the twelve lamps burns: never all quite the same.
 const LAMPS = [1, 1, 0.9, 1, 0.95, 1, 1, 0.85, 1, 0.92, 1, 1];
@@ -28,8 +27,6 @@ function Floodlight({ side }: { side: "left" | "right" }) {
       style={{
         top: "calc(var(--header-h) + clamp(4px, 1vw, 16px))",
         [side]: "clamp(10px, 2.4vw, 46px)",
-        // Nearer than the pitch, so it shifts further as the camera moves
-        translate: "calc(var(--px, 0) * -16px) calc(var(--py, 0) * -8px)",
       }}
     >
       <div
@@ -121,8 +118,8 @@ const CROWD =
  *  stand. The far stand along the top, its roof, its crowd and the boards
  *  along its front, with a floodlight on each corner; then the pitch, mown in
  *  stripes, tipped back in perspective below it. A day match in light mode,
- *  under lights in dark. The camera moves with the pointer and cranes up as
- *  the page scrolls, and the whole shot fades into the page below. */
+ *  under lights in dark. It doesn't follow the pointer; the camera only cranes
+ *  up as the page scrolls, and the whole shot fades into the page below. */
 function Stadium() {
   return (
     <div aria-hidden className="depth-far pointer-events-none absolute inset-x-0 top-0 z-0 h-[100svh] overflow-hidden">
@@ -133,7 +130,6 @@ function Stadium() {
         style={{
           top: "calc(var(--header-h) - 1vh)",
           height: "calc(var(--horizon) + 1.5vh)",
-          translate: "calc(var(--px, 0) * -5px) 0",
         }}
       >
         <div className="absolute inset-x-0 top-0 h-[16%] bg-[var(--stand-roof)] shadow-[0_6px_10px_rgba(0,0,0,0.25)]" />
@@ -149,11 +145,9 @@ function Stadium() {
           side meets the boards along the front of the stand. */}
       <div
         className="absolute inset-x-0 bottom-0 [perspective:700px]"
-        // The camera moves with the pointer (PointerDepth): the pitch's lines
-        // swing round as you would see them from a step to the side.
         style={{
           top: "calc(var(--header-h) + var(--horizon))",
-          perspectiveOrigin: "calc(50% + var(--px, 0) * 14%) calc(var(--py, 0) * 6%)",
+          perspectiveOrigin: "50% 0%",
         }}
       >
         <div
@@ -214,7 +208,6 @@ export default function PageShell({
   return (
     <div id="top" className="relative overflow-x-clip">
       <SiteHeader team={team} pages={pagesFor(team)} />
-      <PointerDepth />
       <Stadium />
       <PageTurf />
       {chalk && <Chalkboard team={team} />}
