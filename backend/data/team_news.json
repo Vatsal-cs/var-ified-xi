@@ -1,6 +1,6 @@
 {
- "gameweek": 16,
- "fetched_at": "2026-12-19T09:06:34.657942+00:00",
+ "gameweek": 17,
+ "fetched_at": "2026-12-25T01:17:48.061629+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -23,7 +23,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in recent headlines.",
+   "reason": "No news in headlines regarding this player for this gameweek.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -34,7 +34,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in recent headlines.",
+   "reason": "No news in headlines regarding this player for this gameweek.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -45,18 +45,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in recent headlines.",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
-  },
-  {
-   "player_id": 67,
-   "name": "Rayan Vitor Simpl\u00edcio Rocha",
-   "club": "Bournemouth",
-   "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in recent headlines.",
+   "reason": "No news in headlines regarding this player for this gameweek.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -67,7 +56,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in recent headlines.",
+   "reason": "No news in headlines regarding this player for this gameweek.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -78,7 +67,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in recent headlines.",
+   "reason": "No news in headlines regarding this player for this gameweek.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -89,7 +78,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in recent headlines.",
+   "reason": "No news in headlines regarding this player for this gameweek.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -100,7 +89,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in recent headlines.",
+   "reason": "No news in headlines regarding this player for this gameweek.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -111,7 +100,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news mentions Morgan Rogers in the provided headlines.",
+   "reason": "No news in headlines regarding Morgan Rogers",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -122,7 +111,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "Mentioned in headlines regarding David Moyes verdict, but no specific injury or status update given.",
+   "reason": "No news in headlines regarding Thierno Barry",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -133,7 +122,7 @@
    "club": "Hull City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news mentions Regan Slater specifically in the provided headlines.",
+   "reason": "No news in headlines regarding Regan Slater",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -144,7 +133,7 @@
    "club": "Liverpool",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the headlines.",
+   "reason": "No news in the provided headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -153,12 +142,12 @@
    "player_id": 411,
    "name": "Erling Haaland",
    "club": "Man City",
-   "status": "rotation_risk",
+   "status": "doubtful",
    "start_chance": 50,
-   "reason": "Enzo Maresca insists Manchester City superstar '100%' deserves rest.",
-   "source_url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOVXJRM3BwZmR0ZXJSQmpFNmUwOWcxWFJYMFVvZGNCMXJlT25iSlM2dC1yNUZUcktSbDhNaFdpUzZkZERFc2JFa2xYak8xYi12cFplQW9YQWE4cGxrazlsRUY0aTJXcU8yUVYwSnM4V1NPQ3NEeUs4N29xcXJqaGp0ZmphYTVLVXFzNHdBMHBR?oc=5",
-   "source_date": "2026-12-18",
-   "source_title": "Enzo Maresca dismisses Erling Haaland body language talk and insists Man City superstar '100%' deserves rest - Yahoo"
+   "reason": "Manager issues fitness warning and player addresses fitness concern",
+   "source_url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPc2NJV01DeXYwSU1tQWNrcVVfLUFtOXoxU245RlJKQ2tPVlpUTnF4LW53blU4STIzMnpRZm9CUDNnaWFvTGR4Vjl1ekRxbXl5NTBCbzhnMkhnOEc5X2dtY3lRQk85ZFVtRm5jY3pFVEotM2VReGtCU0NudkJTWWdGend4Q0dKRndhUnF3SXZMZDBKYXlR?oc=5",
+   "source_date": "2026-12-24",
+   "source_title": "Enzo Maresca issues Erling Haaland fitness warning ahead of Newcastle vs Man City - Yahoo Sports"
   },
   {
    "player_id": 453,
@@ -166,7 +155,7 @@
    "club": "Newcastle",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the headlines.",
+   "reason": "No news in the provided headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -176,8 +165,8 @@
    "name": "Murillo Costa dos Santos",
    "club": "Nott'm Forest",
    "status": "no_news",
-   "start_chance": 100,
-   "reason": "No mention in the headlines.",
+   "start_chance": null,
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -187,8 +176,19 @@
    "name": "Nordi Mukiele",
    "club": "Sunderland",
    "status": "no_news",
-   "start_chance": 100,
-   "reason": "No mention in the headlines.",
+   "start_chance": null,
+   "reason": "No news in the headlines",
+   "source_url": null,
+   "source_date": null,
+   "source_title": null
+  },
+  {
+   "player_id": 539,
+   "name": "Luke O'Nien",
+   "club": "Sunderland",
+   "status": "no_news",
+   "start_chance": null,
+   "reason": "No news in the headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
