@@ -9974,5 +9974,232 @@
     "source_title": null
    }
   ]
+ },
+ {
+  "gameweek": 17,
+  "fetched_at": "2026-12-25T12:06:47.802289+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "items": [
+   {
+    "player_id": 1,
+    "name": "David Raya Mart\u00edn",
+    "club": "Arsenal",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news found in the headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 4,
+    "name": "Gabriel dos Santos Magalh\u00e3es",
+    "club": "Arsenal",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news found in the headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 31,
+    "name": "Ezri Konsa Ngoyo",
+    "club": "Arsenal",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news found in the headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 79,
+    "name": "Francisco Evanilson de Lima Barbosa",
+    "club": "Bournemouth",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news found in the headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 566,
+    "name": "Ant\u00f3nio Jo\u00e3o Pereira de Albuquerque Tava",
+    "club": "Bournemouth",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news found in the headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 109,
+    "name": "Bart Verbruggen",
+    "club": "Brighton",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news found in the headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 124,
+    "name": "Pascal Gro\u00df",
+    "club": "Brighton",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "No news found in the headlines for this player.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 40,
+    "name": "Morgan Rogers",
+    "club": "Chelsea",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No news found in the headlines",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 249,
+    "name": "Thierno Barry",
+    "club": "Everton",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No news regarding injury or availability status",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 290,
+    "name": "Regan Slater",
+    "club": "Hull City",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No news found in the headlines",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 366,
+    "name": "Florian Wirtz",
+    "club": "Liverpool",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No news mentioned in the headlines.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 411,
+    "name": "Erling Haaland",
+    "club": "Man City",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No direct team news update for Haaland personally.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 453,
+    "name": "Harvey Barnes",
+    "club": "Newcastle",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No news mentioned in the headlines.",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": null,
+    "name": "Tino Livramento",
+    "club": "Newcastle",
+    "status": "out",
+    "start_chance": 0,
+    "reason": "Ruled out for the match against Manchester City.",
+    "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQLTQxbl9rbG53MllFaTg5VDdGLUxUaUZrSmRvbXpLUDE2OEVldGRGSkFHVVBGdm8zZHpOUXdEdUliSlhQeV9aN0dXQVB4b01KdXB4RjJ6QXhSN0NFMW1YV1R3YzZfbG5nNS0yUXozQ1ZLQQ?oc=5",
+    "source_date": "2026-12-24",
+    "source_title": "Newcastle injury news: Dan Burn faces Manchester City race as Livramento ruled out - Dave.Sport"
+   },
+   {
+    "player_id": null,
+    "name": "Dan Burn",
+    "club": "Newcastle",
+    "status": "doubtful",
+    "start_chance": 50,
+    "reason": "Ankle doubt and faces a race to be fit against Man City.",
+    "source_url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQLTQxbl9rbG53MllFaTg5VDdGLUxUaUZrSmRvbXpLUDE2OEVldGRGSkFHVVBGdm8zZHpOUXdEdUliSlhQeV9aN0dXQVB4b01KdXB4RjJ6QXhSN0NFMW1YV1R3YzZfbG5nNS0yUXozQ1ZLQQ?oc=5",
+    "source_date": "2026-12-24",
+    "source_title": "Newcastle injury news: Dan Burn faces Manchester City race as Livramento ruled out - Dave.Sport"
+   },
+   {
+    "player_id": null,
+    "name": "Ronald Araujo",
+    "club": "Liverpool",
+    "status": "out",
+    "start_chance": 0,
+    "reason": "Suspended for the match against Hull City.",
+    "source_url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPSDE0cF8wTnJ5YUxvaXVGM1A5QmM4Z2N2V1lzdExCWDRjTDhuR1lGRzZERWhKOWQ2R1JucWM4VFZyVVFJWTVpY2VPc1VvRE51dU9rRmFqX0RndkdxSmJIQ3FheFJIOC1DaHdkb3lVMzJJNHN5QUIwWXJDbnJVM0hkelZmakc5WGY5Y1RkM1UzRTJBZUNNOTVlTlhlcFFPTnNSamlhY0JGOUpoOG1YSWdZbTF6TXNwaWJBdHpDdTNzS1pORXZzUmxSdlpuMy16UlFSUll6ak9uakJiNE5KQzd3d2QtWTRpd1FUc1E?oc=5",
+    "source_date": "2026-12-24",
+    "source_title": "Liverpool predicted lineup vs. Hull City: Andoni Iraola faces Trey Nyoni decision amidst Ronald Araujo suspension - Sports Mole"
+   },
+   {
+    "player_id": null,
+    "name": "Virgil van Dijk",
+    "club": "Liverpool",
+    "status": "doubtful",
+    "start_chance": 50,
+    "reason": "Doubtful for the Boxing Day trip to Hull City with a late call needed.",
+    "source_url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE8xeE1rU0tDZV9oaWlqYTJDWU92czlWVHE3d3lYSlpka1g3NW1RUDBIR2xuMVlsVG5Lc0l0cDY3SEJDRW5RYWFIMExQUGdub3FjZGtEYWhzVDM2cGZ5WkYwNnhsalN6UzBXOTVUanJMbGlVLW5jQkhlWFNGMA?oc=5",
+    "source_date": "2026-12-24",
+    "source_title": "Virgil van Dijk Doubtful for Liverpool\u2019s Boxing Day Trip to Hull City - fish4news.co.uk"
+   },
+   {
+    "player_id": 472,
+    "name": "Murillo Costa dos Santos",
+    "club": "Nott'm Forest",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "None",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 533,
+    "name": "Nordi Mukiele",
+    "club": "Sunderland",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "None",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   },
+   {
+    "player_id": 539,
+    "name": "Luke O'Nien",
+    "club": "Sunderland",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "None",
+    "source_url": null,
+    "source_date": null,
+    "source_title": null
+   }
+  ]
  }
 ]
