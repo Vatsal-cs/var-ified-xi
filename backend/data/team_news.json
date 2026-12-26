@@ -1,6 +1,6 @@
 {
  "gameweek": 17,
- "fetched_at": "2026-12-26T07:16:34.295644+00:00",
+ "fetched_at": "2026-12-26T09:06:48.691848+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -23,7 +23,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -34,7 +34,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -45,7 +45,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -56,7 +56,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -67,7 +67,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -78,7 +78,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -89,7 +89,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -100,7 +100,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news mentions in the provided headlines.",
+   "reason": "No news mentions Morgan Rogers.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -111,7 +111,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No specific news mentions regarding Thierno Barry in the headlines.",
+   "reason": "Moyes backs Barry but no specific injury or status issue mentioned.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -122,7 +122,7 @@
    "club": "Hull City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No specific news mentions regarding Regan Slater in the headlines.",
+   "reason": "No news mentions Regan Slater.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -133,7 +133,7 @@
    "club": "Liverpool",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news headlines found for this player.",
+   "reason": "No relevant news headlines found for Florian Wirtz.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -144,7 +144,7 @@
    "club": "Man City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No specific injury or status update mentioned in the headlines.",
+   "reason": "Cited a headline about someone else: Man City vs. Newcastle injury updates: Cityzens mostly healthy for Boxing Day - Man City S",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -153,12 +153,12 @@
    "player_id": 453,
    "name": "Harvey Barnes",
    "club": "Newcastle",
-   "status": "no_news",
-   "start_chance": null,
-   "reason": "No specific news regarding his availability for the match.",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
+   "status": "expected_to_start",
+   "start_chance": 100,
+   "reason": "Alan Shearer raves about Harvey Barnes ahead of Man City clash with no mention of injury.",
+   "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVGphbmZJMXBlWEEyVVNHa3RVbFRnTDVrWFpoQ0hLV19XV2tqek1KaHdqVFVWQ1pXNlVCRkNoNTVvZzhaUXFCbHA0a3ZoNFk1b0phVTBJOUkzQzg4M2IyU2sxOURIcHJJV2Foc19JNktPLUlucUhHTENyMTY4dWVlRmFTQnZEMElJVmVyTFlHV0VNdHFpTU44MjM2UXRvS0EtWDJmLWZlUWE?oc=5",
+   "source_date": "2026-12-25",
+   "source_title": "Not just Harvey Barnes - Alan Shearer raves about second Newcastle United star before Man City clash - Shields Gazette"
   },
   {
    "player_id": 472,
@@ -166,7 +166,7 @@
    "club": "Nott'm Forest",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in headlines",
+   "reason": "No relevant news found in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -177,7 +177,7 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in headlines",
+   "reason": "No relevant news found in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -188,7 +188,7 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in headlines",
+   "reason": "No relevant news found in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
