@@ -1,6 +1,6 @@
 {
- "gameweek": 17,
- "fetched_at": "2026-12-26T09:06:48.691848+00:00",
+ "gameweek": 18,
+ "fetched_at": "2026-12-27T21:25:29.427654+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -13,7 +13,6 @@
   "Liverpool",
   "Man City",
   "Newcastle",
-  "Nott'm Forest",
   "Sunderland"
  ],
  "items": [
@@ -23,7 +22,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -34,7 +33,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -43,12 +42,12 @@
    "player_id": 31,
    "name": "Ezri Konsa Ngoyo",
    "club": "Arsenal",
-   "status": "no_news",
-   "start_chance": null,
-   "reason": "None",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
+   "status": "rotation_risk",
+   "start_chance": 50,
+   "reason": "Konsa benched",
+   "source_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObTFTUlM4UXhvbk9aLUE1d1hFVEpOcVdMb0JHaDI3SjJ5SlFKSXlLRGt6SGxzSDNfNVRZRTZLNTZuZ2RDb19pQTBBRzN6U3FzTmlhOUx0WjNDUW0tNWMyWk1KU1RNdmxHb25HaU8zZnVNV0pObURwSHB1c2xSd19zZ3dqMkJtT2pyNU9xMEswTlc0Tk9COHlGakRRMjdpV21kRThmMWVsQ2FLY2R0RmEtUnNXRTM?oc=5",
+   "source_date": "2026-12-27",
+   "source_title": "Palace v Arsenal team news: Calafiori + Dowman start, Konsa benched - Fantasy Football Scout"
   },
   {
    "player_id": 79,
@@ -56,7 +55,18 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the provided headlines.",
+   "source_url": null,
+   "source_date": null,
+   "source_title": null
+  },
+  {
+   "player_id": 60,
+   "name": "James Hill",
+   "club": "Bournemouth",
+   "status": "no_news",
+   "start_chance": null,
+   "reason": "No news in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -67,7 +77,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "Cited a headline about someone else: Araujo to make Monterrey switch - AFC Bournemouth",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -78,7 +88,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -89,7 +99,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news in the provided headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -100,7 +110,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news mentions Morgan Rogers.",
+   "reason": "No news in headlines regarding Morgan Rogers",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -111,7 +121,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "Moyes backs Barry but no specific injury or status issue mentioned.",
+   "reason": "No news in headlines regarding Thierno Barry",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -122,7 +132,7 @@
    "club": "Hull City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news mentions Regan Slater.",
+   "reason": "No news in headlines regarding Regan Slater",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -133,7 +143,7 @@
    "club": "Liverpool",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news headlines found for Florian Wirtz.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -144,7 +154,7 @@
    "club": "Man City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "Cited a headline about someone else: Man City vs. Newcastle injury updates: Cityzens mostly healthy for Boxing Day - Man City S",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -153,20 +163,9 @@
    "player_id": 453,
    "name": "Harvey Barnes",
    "club": "Newcastle",
-   "status": "expected_to_start",
-   "start_chance": 100,
-   "reason": "Alan Shearer raves about Harvey Barnes ahead of Man City clash with no mention of injury.",
-   "source_url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVGphbmZJMXBlWEEyVVNHa3RVbFRnTDVrWFpoQ0hLV19XV2tqek1KaHdqVFVWQ1pXNlVCRkNoNTVvZzhaUXFCbHA0a3ZoNFk1b0phVTBJOUkzQzg4M2IyU2sxOURIcHJJV2Foc19JNktPLUlucUhHTENyMTY4dWVlRmFTQnZEMElJVmVyTFlHV0VNdHFpTU44MjM2UXRvS0EtWDJmLWZlUWE?oc=5",
-   "source_date": "2026-12-25",
-   "source_title": "Not just Harvey Barnes - Alan Shearer raves about second Newcastle United star before Man City clash - Shields Gazette"
-  },
-  {
-   "player_id": 472,
-   "name": "Murillo Costa dos Santos",
-   "club": "Nott'm Forest",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the provided headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -177,7 +176,7 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the provided headlines.",
+   "reason": "No news mentions Nordi Mukiele in the headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -188,7 +187,7 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in the provided headlines.",
+   "reason": "No news mentions Luke O'Nien in the headlines.",
    "source_url": null,
    "source_date": null,
    "source_title": null
