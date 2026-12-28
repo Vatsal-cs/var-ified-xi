@@ -64,7 +64,7 @@ export default function SiteHeader({ team, pages }: { team: OptimizedTeam; pages
 
         {pages.length > 0 && (
           <nav aria-label="Pages" className="min-w-0 pr-[88px] [grid-area:nav] md:ml-4 md:border-l md:border-line md:pl-6 md:pr-0">
-            <ul ref={navRef} className="flex gap-5 overflow-x-auto [scrollbar-width:none] max-md:[mask-image:linear-gradient(90deg,#000_80%,transparent)] max-md:pr-8 sm:gap-6 [&::-webkit-scrollbar]:hidden">
+            <ul ref={navRef} className="flex gap-5 overflow-x-auto [scrollbar-width:none] max-md:[mask-image:linear-gradient(90deg,#000_80%,transparent)] max-md:pr-8 sm:gap-6 md:gap-[18px] [&::-webkit-scrollbar]:hidden">
               {pages.map((l) => {
                 const isActive = pathname === l.href;
                 return (

@@ -90,6 +90,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python main.py
 
+      # Every call and what it scored, for the lab page
+      # (data_engine/record.py). A failure here never blocks the commit.
+      - name: Save the record
+        if: steps.gate.outputs.should_run == 'true'
+        continue-on-error: true
+        working-directory: backend
+        run: python -m data_engine.record
+
       # The odds shadow (research/2026-12-odds-shadow): a second projection
       # that re-shares each team's goals and assists by bookmakers' player
       # odds, saved next to the deadline data and judged once after GW25.
@@ -108,6 +116,7 @@ jobs:
           git add frontend/public/optimized_team.json backend/data/injury_log.json
           git add backend/data/team_news.json backend/data/team_news_log.json backend/data/team_news_calls.json 2>/dev/null || true
           git add backend/data/deadline 2>/dev/null || true
+          git add frontend/public/record.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Nothing changed — skipping commit."
           else

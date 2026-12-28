@@ -20,17 +20,17 @@ const x = (v: number) => ((v - MIN) / (MAX - MIN)) * 100;
 export const GROUPS: { verdict: Verdict; name: string; blurb: string }[] = [
   {
     verdict: "shipped",
-    name: "Goals",
-    blurb: "In the model. Three clearly gained points, then gained again on two seasons they had never seen. The fourth, averaging five models, makes the picks steadier at no cost.",
+    name: "In the model",
+    blurb: "Three clearly gained points, then gained again on two seasons they had never seen. The fourth, averaging five models, makes the picks steadier at no cost.",
   },
   {
     verdict: "worse",
-    name: "Own goals",
+    name: "Lost points",
     blurb: "The whole range is below zero: clearly fewer points. Not used.",
   },
   {
     verdict: "none",
-    name: "Misses",
+    name: "Too close to call",
     blurb: "The range crosses zero, so it could be luck. The model stays as it was.",
   },
 ];

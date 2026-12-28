@@ -7,6 +7,7 @@
 
 import fs from "fs";
 import path from "path";
+import type { RecordFile } from "./record";
 import type { OptimizedTeam } from "./types";
 
 export function getTeamData(): OptimizedTeam | null {
@@ -30,4 +31,14 @@ export function deriveFormation(startingXi: OptimizedTeam["starting_xi"]) {
     if (p.position === "FWD") counts.FWD++;
   }
   return `${counts.DEF}-${counts.MID}-${counts.FWD}`;
+}
+
+/** The model's saved calls and their results, or null before the first run
+ *  that wrote them (backend/data_engine/record.py). */
+export function getRecord(): RecordFile | null {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), "public", "record.json"), "utf-8")) as RecordFile;
+  } catch {
+    return null;
+  }
 }

@@ -263,36 +263,6 @@ body > * {
   }
 }
 
-/* The lab's bands: flat, full-width colour, the same in light and dark. Each
-   sets the text colours for what sits on it, so the shared classes still work
-   there. Checked for contrast: white on the blue 11:1, on the green 6:1. */
-.lab-sky,
-.lab-green {
-  --c-ink-100: 255 255 255;
-  --c-ink-200: 255 255 255;
-  --c-ink-300: 255 255 255;
-  --c-ink-400: 226 240 231;
-  --c-line-strong: rgba(255, 255, 255, 0.6);
-}
-.lab-sky {
-  background: #123a6b;
-}
-.lab-green {
-  background: #1c7040;
-}
-.lab-gold,
-.lab-paper {
-  --c-ink-100: 23 25 29;
-  --c-ink-200: 23 25 29;
-  --c-gold: 23 25 29;
-}
-.lab-gold {
-  background: #ffc53d;
-}
-.lab-paper {
-  background: #f6f1e4;
-}
-
 /* Sections arrive as they scroll into view (components/motion.tsx). The
    hidden state only applies once JavaScript has marked the page, so nothing
    stays invisible without it. */

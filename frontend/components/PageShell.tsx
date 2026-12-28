@@ -205,7 +205,7 @@ export default function PageShell({
   /** The coach's-board drawings behind the page. Off where they'd sit behind
    *  a chart and make it harder to read (the lab). */
   chalk?: boolean;
-  /** The page brings its own full-width bands of colour (the lab): no stadium
+  /** The page brings its own full-width scene (the lab): no stadium
    *  behind it and no column round it. */
   bleed?: boolean;
 }) {
