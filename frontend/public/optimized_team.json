@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T20:01:41.212917+00:00",
+  "generated_at": "2026-12-28T23:18:43.665130+00:00",
   "gameweek": 18,
   "deadline": "2026-12-29T18:00:00Z",
   "horizon_gws": 6,
@@ -1348,7 +1348,7 @@
   },
   "team_news": {
     "enabled": true,
-    "fetched_at": "2026-12-28T20:01:29.410064+00:00",
+    "fetched_at": "2026-12-28T23:18:32.938370+00:00",
     "model": "gemini-3.5-flash-lite",
     "items": [
       {
@@ -1357,7 +1357,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the provided headlines.",
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1368,7 +1368,7 @@
         "club": "Brighton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the provided headlines.",
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1379,7 +1379,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the provided headlines.",
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1401,7 +1401,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the provided headlines.",
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1423,7 +1423,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the provided headlines.",
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1434,7 +1434,7 @@
         "club": "Arsenal",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the provided headlines.",
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1456,7 +1456,7 @@
         "club": "Bournemouth",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the provided headlines.",
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1467,7 +1467,7 @@
         "club": "Sunderland",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the headlines.",
+        "reason": "None",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1478,7 +1478,7 @@
         "club": "Chelsea",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines regarding Morgan Rogers",
+        "reason": "No news from the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1489,7 +1489,7 @@
         "club": "Sunderland",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the headlines.",
+        "reason": "None",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1500,7 +1500,7 @@
         "club": "Brighton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in the provided headlines.",
+        "reason": "No news found in headlines",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1511,7 +1511,7 @@
         "club": "Hull City",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines regarding Regan Slater",
+        "reason": "No news from the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1522,7 +1522,7 @@
         "club": "Everton",
         "status": "no_news",
         "start_chance": null,
-        "reason": "No news in headlines regarding Thierno Barry",
+        "reason": "No news from the headlines regarding this player.",
         "source_url": null,
         "source_date": null,
         "source_title": null
@@ -1671,7 +1671,7 @@
     }
   },
   "other_matches": {
-    "from": "2026-12-28T20:01:41.154271",
+    "from": "2026-12-28T23:18:43.611688",
     "to": "2027-02-05T18:30:00",
     "clubs": [
       {
@@ -1952,17 +1952,17 @@
       "position": "MID",
       "team": "Man Utd",
       "cost_m": 11.7,
-      "next": 7.19,
-      "six_weeks": 24.66,
-      "start_probability": 0.93,
-      "if_he_plays": 7.7,
+      "next": 7.27,
+      "six_weeks": 24.95,
+      "start_probability": 0.94,
+      "if_he_plays": 7.69,
       "why": {
         "defending": -0.09,
         "minutes and rotation": 0.05,
         "other": 0.02,
-        "price and ownership": 1.63,
+        "price and ownership": 1.64,
         "recent form": 1.35,
-        "season form": 0.37,
+        "season form": 0.35,
         "team and fixture": 0.77
       }
     },
@@ -2033,16 +2033,16 @@
       "team": "Arsenal",
       "cost_m": 6.8,
       "next": 4.23,
-      "six_weeks": 18.45,
+      "six_weeks": 18.47,
       "start_probability": 0.87,
-      "if_he_plays": 4.72,
+      "if_he_plays": 4.73,
       "why": {
         "defending": -0.13,
         "minutes and rotation": 0.16,
         "other": -0.01,
-        "price and ownership": 0.41,
+        "price and ownership": 0.42,
         "recent form": 0.06,
-        "season form": 0.22,
+        "season form": 0.21,
         "team and fixture": 0.41
       }
     },
@@ -2340,8 +2340,8 @@
         "defending": -0.08,
         "minutes and rotation": 0.09,
         "other": 0.01,
-        "price and ownership": 0.45,
-        "recent form": 0.27,
+        "price and ownership": 0.46,
+        "recent form": 0.26,
         "season form": 0.44,
         "team and fixture": 0.23
       }
@@ -3013,7 +3013,7 @@
       "team": "Brighton",
       "cost_m": 5.4,
       "next": 3.32,
-      "six_weeks": 13.46,
+      "six_weeks": 13.47,
       "start_probability": 0.72,
       "if_he_plays": 4.16,
       "why": {
@@ -4053,8 +4053,8 @@
       "team": "Man Utd",
       "cost_m": 6.8,
       "next": 3.27,
-      "six_weeks": 11.7,
-      "start_probability": 0.69,
+      "six_weeks": 11.69,
+      "start_probability": 0.68,
       "if_he_plays": 5.14,
       "why": {
         "defending": -0.03,
@@ -4192,15 +4192,15 @@
       "position": "DEF",
       "team": "Leeds",
       "cost_m": 4.5,
-      "next": 3.03,
-      "six_weeks": 11.36,
+      "next": 3.04,
+      "six_weeks": 11.39,
       "start_probability": 0.87,
-      "if_he_plays": 4.06,
+      "if_he_plays": 4.07,
       "why": {
         "defending": -0.01,
         "minutes and rotation": 0.08,
         "other": -0.02,
-        "price and ownership": -0.16,
+        "price and ownership": -0.15,
         "recent form": -0.21,
         "season form": 0.32,
         "team and fixture": 0.46
@@ -5932,8 +5932,8 @@
       "position": "DEF",
       "team": "Arsenal",
       "cost_m": 5.9,
-      "next": 1.99,
-      "six_weeks": 8.21,
+      "next": 2.0,
+      "six_weeks": 8.23,
       "start_probability": 0.48,
       "if_he_plays": 4.55,
       "why": {
@@ -6572,15 +6572,15 @@
       "position": "DEF",
       "team": "Chelsea",
       "cost_m": 4.7,
-      "next": 1.65,
-      "six_weeks": 6.58,
+      "next": 1.66,
+      "six_weeks": 6.62,
       "start_probability": 0.46,
-      "if_he_plays": 3.76,
+      "if_he_plays": 3.79,
       "why": {
-        "defending": 0.01,
+        "defending": 0.0,
         "minutes and rotation": 0.08,
         "other": -0.02,
-        "price and ownership": -0.17,
+        "price and ownership": -0.15,
         "recent form": -0.22,
         "season form": 0.04,
         "team and fixture": 0.43
@@ -7632,17 +7632,17 @@
       "position": "DEF",
       "team": "Coventry City",
       "cost_m": 3.8,
-      "next": 1.2,
-      "six_weeks": 4.91,
+      "next": 1.21,
+      "six_weeks": 4.93,
       "start_probability": 0.38,
-      "if_he_plays": 3.22,
+      "if_he_plays": 3.23,
       "why": {
         "defending": 0.12,
         "minutes and rotation": 0.08,
         "other": -0.08,
-        "price and ownership": -0.38,
+        "price and ownership": -0.37,
         "recent form": 0.33,
-        "season form": 0.04,
+        "season form": 0.03,
         "team and fixture": -0.49
       }
     },
@@ -7692,8 +7692,8 @@
       "position": "MID",
       "team": "Man Utd",
       "cost_m": 7.7,
-      "next": 0.97,
-      "six_weeks": 4.79,
+      "next": 0.96,
+      "six_weeks": 4.74,
       "start_probability": 0.21,
       "if_he_plays": 5.07,
       "why": {
@@ -9518,7 +9518,7 @@
             "player_id": 426,
             "name": "B.Fernandes",
             "cost_m": 11.7,
-            "predicted_points": 6.33,
+            "predicted_points": 6.42,
             "position": "MID",
             "team": "Man Utd"
           },
@@ -9554,7 +9554,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 1.1,
-        "predicted_points": 52.26,
+        "predicted_points": 52.44,
         "captain_id": 426
       },
       {
@@ -9584,7 +9584,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 0.8,
-        "predicted_points": 55.76,
+        "predicted_points": 55.83,
         "captain_id": 4
       },
       {
@@ -9614,7 +9614,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 3.6,
-        "predicted_points": 51.27,
+        "predicted_points": 51.39,
         "captain_id": 426
       },
       {
@@ -9644,7 +9644,7 @@
         "hits": 0,
         "hit_cost": 0,
         "bank_m": 4.1,
-        "predicted_points": 53.4,
+        "predicted_points": 53.46,
         "captain_id": 166
       }
     ]

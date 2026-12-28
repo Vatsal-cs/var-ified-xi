@@ -1,6 +1,6 @@
 {
  "gameweek": 18,
- "fetched_at": "2026-12-28T20:01:29.410064+00:00",
+ "fetched_at": "2026-12-28T23:18:32.938370+00:00",
  "model": "gemini-3.5-flash-lite",
  "prompt_version": 3,
  "clubs": [
@@ -22,7 +22,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the provided headlines.",
+   "reason": "No news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -33,7 +33,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the provided headlines.",
+   "reason": "No news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -44,7 +44,7 @@
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the provided headlines.",
+   "reason": "No news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -55,7 +55,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the provided headlines.",
+   "reason": "No news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -66,7 +66,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the provided headlines.",
+   "reason": "No news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -77,7 +77,7 @@
    "club": "Bournemouth",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the provided headlines.",
+   "reason": "No news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -88,7 +88,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the provided headlines.",
+   "reason": "No news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -99,7 +99,7 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the provided headlines.",
+   "reason": "No news found in headlines",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -110,7 +110,7 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding Morgan Rogers",
+   "reason": "No news from the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -121,7 +121,7 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding Thierno Barry",
+   "reason": "No news from the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -132,7 +132,7 @@
    "club": "Hull City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in headlines regarding Regan Slater",
+   "reason": "No news from the headlines regarding this player.",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -176,7 +176,7 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
@@ -187,7 +187,7 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news in the headlines.",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
    "source_title": null
