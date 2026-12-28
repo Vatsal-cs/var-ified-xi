@@ -1,66 +1,69 @@
 // File: page.tsx
 // Path: var-ified-xi/frontend/app/lab/page.tsx
 //
-// The lab: every idea tried on the model, the ones that failed included. It
-// opens with a guessing game, then what made it into the model, then all of
-// them on one interactive line. The method in full, the dates and the bugs
-// found in the test itself are folded away at the end (lib/lab.ts has the
-// numbers).
+// The lab: every idea tried on the model, the failures included, told as
+// shots at goal. Bands of flat colour, one thing in each: a game in front of
+// the goal, the four that went in, all of them on a pitch, and what counts as
+// a goal. The statistics, the fixes to the replay and the dates are folded
+// away at the end (lib/lab.ts has the numbers).
 
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { getTeamData } from "@/lib/getTeamData";
 import PageShell, { NoData } from "@/components/PageShell";
 import LabChart, { ProofLine, signed } from "@/components/LabChart";
-import LabGame from "@/components/LabGame";
 import LabMap from "@/components/LabMap";
-import { PageIntro, Section } from "@/components/ui";
+import LabShots from "@/components/LabShots";
 import { BENCH_FIXES, LAB_CHECKS, LAB_TESTS, studyCount } from "@/lib/lab";
 
 export const metadata: Metadata = {
   title: "The lab — VAR-ified XI",
   description: `${LAB_TESTS.length} ideas for a better FPL model, each replayed on real seasons. ${
     LAB_TESTS.filter((t) => t.verdict === "shipped").length
-  } made it in. Guess which, then see them all, the failures included.`,
+  } made it in. Call the shots yourself, then see them all, the failures included.`,
 };
 
-/** The three that won points, in plain words. Numbers from lib/lab.ts. */
-const KEPT: { figure: number; title: string; body: string }[] = [
+/** The ones that went in, biggest gain first, in a few words each. */
+const GOALS: { label: string; title: string; body: string }[] = [
   {
-    figure: 122,
-    title: "Fixing a dead input",
-    body: "How many managers own a player was meant to be an input, but it was zero in all the training data.",
+    label: "Ownership as an input",
+    title: "Fixed a dead input",
+    body: "The model was meant to know how many managers own each player. In training, it was always zero.",
   },
   {
-    figure: 102,
-    title: "A longer memory",
-    body: "Looking back ten games and the whole season, not only the last few. Recent form is overrated.",
+    label: "Ten-game and season-long form",
+    title: "Gave it a longer memory",
+    body: "It now looks at the whole season, not just the last few games. Recent form is overrated.",
   },
   {
-    figure: 87,
-    title: "Watching midweek",
-    body: "Cup, European and international games, and the rest a player gets after them, are worth real points.",
+    label: "Cup, European and international matches",
+    title: "Made it watch midweek",
+    body: "Players with tired legs get rested. Cup and European games show who.",
+  },
+  {
+    label: "Average five models trained on different seeds",
+    title: "Asked five copies, not one",
+    body: "Kept because its picks are steadier. The points gain alone could be luck.",
   },
 ];
 
-const STEPS: { title: string; body: string }[] = [
-  { title: "Set the bar", body: "Write down what counts as a win before seeing any result." },
-  { title: "Replay two seasons", body: "Pick a team every week using only what was known at the time." },
-  { title: "Rule out luck", body: "Run it several times. The gain has to be bigger than chance." },
-  { title: "Try unseen seasons", body: "A winner has to win again on two seasons it was never tuned on." },
+const CHECKS: { ask: string; how: string }[] = [
+  { ask: "Did it score more?", how: "The model replays two past seasons, picking a team each week with only what it knew then." },
+  { ask: "By more than luck?", how: "It runs several times. If luck could explain the gain, it’s a miss." },
+  { ask: "Does it work again?", how: "It has to win on two more seasons it has never seen." },
 ];
 
 /** One line of the small print, folded until asked for. */
 function Fold({ title, children }: { title: string; children: ReactNode }) {
   return (
     <details className="group">
-      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-3 text-[18px] font-semibold leading-snug text-ink-100 marker:content-none [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-6 py-3 text-[20px] font-bold leading-snug text-ink-100 marker:content-none [&::-webkit-details-marker]:hidden">
         {title}
         <span aria-hidden className="flex-none text-[22px] font-normal leading-none text-ink-400 transition-transform group-open:rotate-45">
           +
         </span>
       </summary>
-      <div className="pb-8 pt-1 text-[15px] leading-relaxed text-ink-300">{children}</div>
+      <div className="pb-8 pt-1 text-[16.5px] leading-relaxed text-ink-200">{children}</div>
     </details>
   );
 }
@@ -71,62 +74,76 @@ export default function LabPage() {
   const { studies, planFirst } = studyCount();
   const count = (v: string) => LAB_TESTS.filter((t) => t.verdict === v).length;
 
+  const wrap = "mx-auto max-w-6xl px-4 sm:px-6";
+  const title = "font-headline text-[46px] font-extrabold leading-[0.95] tracking-[-0.02em] text-ink-100 sm:text-[72px]";
+
   return (
-    <PageShell team={team} chalk={false}>
-      <PageIntro
-        kicker="Research lab"
-        title="The lab"
-        sub={`I tried ${LAB_TESTS.length} ideas to make the model better, and replayed real seasons to see if each one scored more FPL points. Most didn’t.`}
-        figures={[
-          { label: "Ideas tried", value: LAB_TESTS.length },
-          { label: "Kept", value: count("shipped") },
-          { label: "Made it worse", value: count("worse") },
-          { label: "Too close to call", value: count("none") },
-        ]}
-      />
+    <PageShell team={team} chalk={false} bleed>
+      <LabShots />
 
-      <Section id="call" eyebrow="Your turn" title="You make the call">
-        <LabGame />
-      </Section>
+      <section id="goals" aria-labelledby="goals-h" className="lab-gold scroll-mt-[var(--header-h)] py-14 sm:py-20">
+        <div className={wrap}>
+          <h2 id="goals-h" className={title}>
+            The {count("shipped")} goals
+          </h2>
+          <ol className="mt-9 grid gap-x-10 gap-y-10 sm:mt-12 sm:grid-cols-2">
+            {GOALS.map((g) => (
+              <li key={g.label} className="grid grid-cols-[7.2rem_minmax(0,1fr)] items-start gap-x-5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                <p className="font-display text-[68px] font-extrabold leading-[0.82] tabular-nums text-ink-100 sm:text-[88px]">
+                  {signed(LAB_TESTS.find((t) => t.label === g.label)!.est)}
+                </p>
+                <div>
+                  <h3 className="text-[23px] font-extrabold leading-tight text-ink-100 sm:text-[26px]">{g.title}</h3>
+                  <p className="mt-2 max-w-[34ch] text-[18px] font-medium leading-snug text-ink-100">{g.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 text-[17px] font-medium text-ink-100">Extra points over two replayed seasons.</p>
+        </div>
+      </section>
 
-      <Section id="findings" eyebrow="What worked" title="What made the model better">
-        <ol className="grid gap-x-10 gap-y-8 border-t border-line pt-7 md:grid-cols-3">
-          {KEPT.map((f) => (
-            <li key={f.title}>
-              <p className="font-display text-[64px] font-extrabold leading-none tabular-nums text-pts">{signed(f.figure)}</p>
-              <p className="mt-3 text-[20px] font-semibold leading-snug text-ink-100">{f.title}</p>
-              <p className="mt-1.5 max-w-[42ch] text-[15.5px] leading-relaxed text-ink-200">{f.body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-7 text-[14px] text-ink-400">
-          Points gained over two replayed seasons. The fourth one kept averages five copies of the model, for steadier picks.
-        </p>
-      </Section>
+      <section id="tests" aria-labelledby="tests-h" className="lab-green scroll-mt-[var(--header-h)] py-10 sm:py-12">
+        <div className={wrap}>
+          <h2 id="tests-h" className={title.replace("sm:text-[72px]", "sm:text-[60px]")}>
+            All {LAB_TESTS.length} shots
+          </h2>
+          <p className="mb-5 mt-3 text-[18px] font-medium leading-snug text-ink-100 sm:text-[20px]">
+            The further right a ball is, the more points the idea won. Tap one to see what it was.
+          </p>
+          <LabMap />
+        </div>
+      </section>
 
-      <Section id="tests" eyebrow="Every idea" title={`All ${LAB_TESTS.length}, failures included`} lede="Each mark is one idea. Tap one to see what happened.">
-        <LabMap />
-        <div className="mt-10 border-y border-line">
-          <Fold title={`See all ${LAB_TESTS.length} as a list`}>
+      <section id="rules" aria-labelledby="rules-h" className="lab-paper scroll-mt-[var(--header-h)] py-14 sm:py-20">
+        <div className={wrap}>
+          <h2 id="rules-h" className={title}>
+            What counts as a goal?
+          </h2>
+          <ol className="mt-9 grid gap-x-12 gap-y-9 sm:mt-12 md:grid-cols-3">
+            {CHECKS.map((c, i) => (
+              <li key={c.ask}>
+                <p className="font-display text-[84px] font-extrabold leading-[0.8] text-[#c8341f]">{i + 1}</p>
+                <h3 className="mt-5 text-[27px] font-extrabold leading-tight text-ink-100">{c.ask}</h3>
+                <p className="mt-2 max-w-[32ch] text-[18px] font-medium leading-snug text-ink-100">{c.how}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-11 max-w-[46ch] text-[21px] font-bold leading-snug text-ink-100">
+            I set the bar before I see any result, so I can&rsquo;t move the goalposts.
+          </p>
+        </div>
+      </section>
+
+      <section id="detail" aria-labelledby="detail-h" className={`${wrap} scroll-mt-32 py-14 sm:py-20`}>
+        <h2 id="detail-h" className="font-headline text-[36px] font-extrabold leading-none tracking-[-0.02em] text-ink-100 sm:text-[48px]">
+          For the stats people
+        </h2>
+        <div className="mt-8 divide-y divide-line border-y border-line">
+          <Fold title={`All ${LAB_TESTS.length} as a list, with ranges`}>
             <LabChart />
           </Fold>
-        </div>
-      </Section>
 
-      <Section id="rules" eyebrow="The method" title="How an idea gets in">
-        <ol className="grid gap-x-10 gap-y-7 border-t border-line pt-7 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map((s, i) => (
-            <li key={s.title}>
-              <span className="font-display text-[34px] font-extrabold leading-none text-gold">{i + 1}</span>
-              <p className="mt-2 text-[18px] font-semibold text-ink-100">{s.title}</p>
-              <p className="mt-1 max-w-[34ch] text-[15.5px] leading-relaxed text-ink-300">{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section id="detail" eyebrow="For the curious" title="The detail">
-        <div className="divide-y divide-line border-y border-line">
           <Fold title="My best result was wrong, so I took it back">
             <p className="max-w-[68ch]">
               The project&rsquo;s old headline was +299 points, from a stricter rule on &minus;4 hits. It was measured on a
@@ -208,7 +225,7 @@ export default function LabPage() {
             </p>
           </Fold>
         </div>
-      </Section>
+      </section>
     </PageShell>
   );
 }

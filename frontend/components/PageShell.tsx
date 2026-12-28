@@ -198,22 +198,26 @@ export default function PageShell({
   team,
   children,
   chalk = true,
+  bleed = false,
 }: {
   team: OptimizedTeam;
   children: React.ReactNode;
   /** The coach's-board drawings behind the page. Off where they'd sit behind
    *  a chart and make it harder to read (the lab). */
   chalk?: boolean;
+  /** The page brings its own full-width bands of colour (the lab): no stadium
+   *  behind it and no column round it. */
+  bleed?: boolean;
 }) {
   return (
     <div id="top" className="relative overflow-x-clip">
       <SiteHeader team={team} pages={pagesFor(team)} />
-      <Stadium />
-      <PageTurf />
-      {chalk && <Chalkboard team={team} />}
-      <main className="relative mx-auto max-w-6xl space-y-14 px-4 py-8 pb-24 sm:space-y-20 sm:px-6 sm:py-12">
+      {!bleed && <Stadium />}
+      {!bleed && <PageTurf />}
+      {chalk && !bleed && <Chalkboard team={team} />}
+      <main className={bleed ? "relative" : "relative mx-auto max-w-6xl space-y-14 px-4 py-8 pb-24 sm:space-y-20 sm:px-6 sm:py-12"}>
         {children}
-        <footer className="border-t border-line pt-8 text-center text-[12.5px] text-ink-500">
+        <footer className={`border-t border-line pt-8 text-center text-[12.5px] text-ink-500 ${bleed ? "mx-auto max-w-6xl px-4 pb-16 sm:px-6" : ""}`}>
           VAR-ified XI — built on the free FPL API. Not affiliated with the Premier
           League or Fantasy Premier League. Projections are estimates, not
           guarantees.

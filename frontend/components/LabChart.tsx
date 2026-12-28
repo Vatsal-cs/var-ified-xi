@@ -20,18 +20,18 @@ const x = (v: number) => ((v - MIN) / (MAX - MIN)) * 100;
 export const GROUPS: { verdict: Verdict; name: string; blurb: string }[] = [
   {
     verdict: "shipped",
-    name: "Kept",
+    name: "Goals",
     blurb: "In the model. Three clearly gained points, then gained again on two seasons they had never seen. The fourth, averaging five models, makes the picks steadier at no cost.",
   },
   {
     verdict: "worse",
-    name: "Made it worse",
+    name: "Own goals",
     blurb: "The whole range is below zero: clearly fewer points. Not used.",
   },
   {
     verdict: "none",
-    name: "Too close to call",
-    blurb: "The range crosses zero, so the test can't tell a gain from luck. The model stays as it was.",
+    name: "Misses",
+    blurb: "The range crosses zero, so it could be luck. The model stays as it was.",
   },
 ];
 
@@ -166,7 +166,7 @@ function Row({ t }: { t: LabTest }) {
       <details className="group">
         <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_4.75rem] md:grid-cols-[17rem_minmax(0,1fr)_7.5rem_1rem] items-center gap-x-4 gap-y-1 py-2.5 [grid-template-areas:'label_toggle'_'plot_value'] marker:content-none hover:bg-ink-100/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-300 md:py-0 md:[grid-template-areas:'label_plot_value_toggle'] [&::-webkit-details-marker]:hidden">
           <span className="min-w-0 text-[15px] leading-snug text-ink-100 [grid-area:label] md:py-2.5">
-            {t.label}
+            {t.short}
             {t.note && <span className="ml-1.5 whitespace-nowrap text-[12px] text-ink-400">· {t.note}</span>}
           </span>
           <Plot t={t} />
@@ -181,7 +181,9 @@ function Row({ t }: { t: LabTest }) {
           </span>
         </summary>
         <div className="max-w-[68ch] space-y-2 pb-5 pt-2 text-[14.5px] leading-relaxed text-ink-300 md:ml-[calc(17rem+1rem)]">
-          <p className="font-semibold text-ink-100">{t.question}</p>
+          <p className="font-semibold text-ink-100">
+            {t.label}. {t.question}
+          </p>
           <p>{t.finding}</p>
           <p className="text-ink-200">
             {signed(t.est)} points [{signed(t.lo)}, {signed(t.hi)}]

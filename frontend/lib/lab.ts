@@ -17,7 +17,11 @@ export type Proof = { plan?: Commit; result?: Commit };
 
 /** One tested change, measured in points against the model at the time. */
 export type LabTest = {
+  /** The precise name, as the study uses it. */
   label: string;
+  /** The idea as you'd say it to a friend, and what happened in a sentence. */
+  short: string;
+  plain: string;
   /** Small print beside the label when it isn't the usual two-season backtest. */
   note?: string;
   est: number;
@@ -97,6 +101,8 @@ export const LAB_TESTS: LabTest[] = [
   // ---- Shipped ----
   {
     label: "Ownership as an input",
+    short: "Count how many managers own a player",
+    plain: "It was meant to be in the model all along, but the training data had it as zero. Fixing that was the biggest win.",
     est: 122, lo: 26, hi: 216, seasons: [59, 63], heldBack: [65, 14],
     verdict: "shipped",
     question: "Does the share of managers who own a player help predict his points?",
@@ -106,6 +112,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Ten-game and season-long form",
+    short: "Look back over the whole season, not just the last few games",
+    plain: "On recent games alone, a good player in a cold month looks like a poor one on a hot run.",
     est: 102, lo: 9, hi: 187, seasons: [33, 69], heldBack: [42, 19],
     verdict: "shipped",
     question: "Should form look further back than the last three to five games?",
@@ -115,6 +123,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Cup, European and international matches",
+    short: "Track midweek cup and European games",
+    plain: "Who played midweek, and for how long, helps show who gets rested.",
     est: 87, lo: 13, hi: 159, seasons: [67, 20], heldBack: [43, 11],
     verdict: "shipped",
     question: "Do rest and load from games FPL doesn't show say who will be rotated?",
@@ -124,6 +134,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Average five models trained on different seeds",
+    short: "Average five copies of the model",
+    plain: "Kept for steadier picks, not for points. Separately trained versions now agree on 86–88% of the team, up from 75–78%.",
     est: 25, lo: -37, hi: 92, seasons: [11, 14], heldBack: [36, -12],
     verdict: "shipped",
     question: "Do five averaged models make steadier picks, at no cost in points?",
@@ -135,6 +147,8 @@ export const LAB_TESTS: LabTest[] = [
   // ---- Worse ----
   {
     label: "Last season's minutes and per-90 record",
+    short: "Add last season's stats",
+    plain: "Price and ownership already say who was good last year, so this mostly repeated them.",
     est: -147, lo: -237, hi: -56, seasons: [-80, -67],
     verdict: "worse",
     question: "Does a player's previous season add anything to this season's form?",
@@ -144,6 +158,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Deeper trees (depth 6, not 4)",
+    short: "Make the model more complex",
+    plain: "It learned patterns that were only noise, and picked worse teams in both seasons.",
     est: -145, lo: -252, hi: -39, seasons: [-34, -111],
     verdict: "worse",
     question: "Does a more flexible model pick better players?",
@@ -152,6 +168,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Understat shot data",
+    short: "Add detailed shot data from a second source",
+    plain: "Ten more inputs that mostly repeated what the model already knew.",
     est: -111, lo: -198, hi: -27, seasons: [-14, -97],
     verdict: "worse",
     question: "Do shots, key passes, non-penalty xG, xGChain and xGBuildup help?",
@@ -161,6 +179,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Pick the XI on points after autosubs",
+    short: "Pick the starting team with substitutes in mind",
+    plain: "It favoured players less sure to start. Most of them played anyway, and scored less.",
     note: "simulator",
     est: -37, lo: -75, hi: -4, seasons: [-13, -24],
     verdict: "worse",
@@ -173,6 +193,8 @@ export const LAB_TESTS: LabTest[] = [
   // ---- No detectable effect ----
   {
     label: "Goals and shots in cup and European games",
+    short: "Count goals and shots in cup and European games",
+    plain: "Ahead in 9 of 10 runs, but it could still have been luck. So only rest and minutes made it in.",
     est: 81, lo: -4, hi: 168, seasons: [69, 12],
     verdict: "none",
     question: "On top of rest and load, does what players did in those games help?",
@@ -182,6 +204,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Value later weeks more (0.95 a week, not 0.85)",
+    short: "Give later weeks more weight when planning",
+    plain: "It helped one season (+110) and hurt the next (−49).",
     note: "branch test",
     est: 60, lo: -109, hi: 239, seasons: [110, -49],
     verdict: "none",
@@ -191,6 +215,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Save chips for blank and double gameweeks",
+    short: "Save chips for blank and double gameweeks",
+    plain: "Ahead in 9 of 10 runs, but by too little to rule out luck.",
     note: "simulator",
     est: 26, lo: -44, hi: 103, seasons: [18, 8],
     verdict: "none",
@@ -204,6 +230,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Count the bench at 3%, not 12%",
+    short: "Care less about the bench",
+    plain: "No version was clearly better, so the bench counts as much as it did before.",
     est: 25, lo: -10, hi: 62,
     verdict: "none",
     question: "Does valuing bench players less move money into the starting XI and score more?",
@@ -213,6 +241,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Strength of recent opponents",
+    short: "Check who a player's good games came against",
+    plain: "The model already sees how strong the next opponent is and how good a player's chances are. This added nothing.",
     est: 18, lo: -65, hi: 99, seasons: [8, 10],
     verdict: "none",
     question: "Does it matter who a player's recent form came against?",
@@ -222,6 +252,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Form scaled by opponent strength",
+    short: "Adjust form for how strong each opponent was",
+    plain: "Ahead in only 3 of 10 runs. Opponent strength is already in the model.",
     est: 11, lo: -45, hi: 66, seasons: [16, -5],
     verdict: "none",
     question: "Should xG, xGI and points be scaled by how strong each opponent was?",
@@ -230,6 +262,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "The crowd's captain",
+    short: "Captain the player most managers own when it's close",
+    plain: "It changed the captain in about one week in four, and the points came out even.",
     est: 11, lo: -23, hi: 44, seasons: [20, -10],
     verdict: "none",
     question: "Should the armband go to the most-owned player within a point of the best projection?",
@@ -239,6 +273,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "This season's team form, with last season's ratings",
+    short: "Add how each team is playing this season",
+    plain: "+13 one season, −7 the other. No real difference.",
     est: 6, lo: -118, hi: 123, seasons: [13, -7],
     verdict: "none",
     question: "Run exactly as live works, does this season's team form help?",
@@ -247,6 +283,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Injured players' later weeks, by return dates",
+    short: "Use return dates for injured players",
+    plain: "It changed 11 of 222 weekly decisions, and won nothing I could measure.",
     note: "branch test",
     est: 5, lo: -26, hi: 33, seasons: [5, 0],
     verdict: "none",
@@ -256,6 +294,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Team form from betting odds",
+    short: "Work out team form from betting odds",
+    plain: "+4 one season, −3 the other. No real difference.",
     est: 1, lo: -107, hi: 111, seasons: [4, -3],
     verdict: "none",
     question: "Does team form built from the goals the odds expected improve on last season's ratings?",
@@ -264,6 +304,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Recent-xG team form added to the ratings",
+    short: "Add the chances each team has made and allowed lately",
+    plain: "It helped one season by 41 points and hurt the other by 41.",
     est: 0, lo: -110, hi: 112, seasons: [41, -41],
     verdict: "none",
     question: "Does recent xG for and against add to the published team ratings?",
@@ -272,6 +314,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Pull the top projections toward the average",
+    short: "Tone down the highest predictions",
+    plain: "The predictions got a little more accurate, but the order of players barely changed, so the points didn't either.",
     est: -1, lo: -54, hi: 53, seasons: [20, -21],
     verdict: "none",
     question: "The top projections run high out of sample. Does shrinking them win points?",
@@ -281,6 +325,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "FPL's team ratings as shown at each kickoff",
+    short: "Use team ratings exactly as they stood on the day",
+    plain: "Newer ratings had looked worth about 100 points a season. That was hindsight leaking in. Tested fairly, the gain vanished.",
     est: -3, lo: -131, hi: 122, seasons: [-73, 70],
     verdict: "none",
     question: "Is the model losing points by rating teams on last season's ratings?",
@@ -290,6 +336,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Free Hit saved for the biggest blank",
+    short: "Save the Free Hit chip for the biggest blank week",
+    plain: "It looked good on the two seasons it came from (+29), then failed on two new ones (−3).",
     note: "simulator, held back",
     est: -3, lo: -98, hi: 75, heldBack: [21, -24],
     verdict: "none",
@@ -303,6 +351,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Predict goals, assists, clean sheets and bonus separately",
+    short: "Predict goals, assists and clean sheets separately",
+    plain: "A little more accurate in one season, but it didn't pick better teams.",
     est: -22, lo: -149, hi: 103, seasons: [10, -32],
     verdict: "none",
     question:
@@ -313,6 +363,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Mark down a player straight after a big game, early in the season",
+    short: "Mark a player down after a huge game",
+    plain: "Early in a season they do score about a point less than predicted, but correcting it didn't win points.",
     est: -7, lo: -36, hi: 19, seasons: [-21, 14],
     verdict: "none",
     question:
@@ -323,6 +375,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Turn down the inputs that push too hard",
+    short: "Turn down the inputs that push too hard",
+    plain: "More accurate, but no better at picking: +40 one season, −31 the next.",
     est: 9, lo: -81, hi: 99, seasons: [40, -31],
     verdict: "none",
     question:
@@ -333,6 +387,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Half the model, half a straight line",
+    short: "Mix in a much simpler model",
+    plain: "Ahead in both seasons, but by too little to rule out luck.",
     est: 48, lo: -72, hi: 164, seasons: [34, 14],
     verdict: "none",
     question: "The trees chase noise in the form inputs. Does averaging them with a plain linear model pick better?",
@@ -342,6 +398,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Simpler trees (depth 3, not 4)",
+    short: "Make the model simpler",
+    plain: "A little more accurate, but no better at picking teams.",
     est: -19, lo: -95, hi: 55, seasons: [-26, 6],
     verdict: "none",
     question: "Deeper trees fit noise and lost points. Would shallower ones gain some?",
@@ -350,6 +408,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Inputs may only push the sensible way",
+    short: "Never let better form lower a prediction",
+    plain: "Sometimes it does, which looks odd. But stopping it didn't win any points.",
     est: -29, lo: -172, hi: 116, seasons: [-18, -11],
     verdict: "none",
     question:
@@ -360,6 +420,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Past seasons rescored under today's rules",
+    short: "Rescore old seasons under today's rules",
+    plain: "FPL now gives points for defending, so old seasons were scored differently. Converting them picked worse teams this season.",
     note: "2026-27 replay",
     est: -38, lo: -68, hi: -2,
     verdict: "none",
@@ -372,6 +434,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Season stage (matches played)",
+    short: "Tell the model how far into the season it is",
+    plain: "+34 one season, −47 the other.",
     est: -13, lo: -70, hi: 44, seasons: [34, -47],
     verdict: "none",
     question: "Does telling the model how far into the season it is fix early over-projection?",
@@ -380,6 +444,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Train on stale team ratings, as live plays on them",
+    short: "Train on last season's team ratings",
+    plain: "The live model has to use last season's ratings. Training it on them too didn't help.",
     note: "2025-26 only",
     est: -14, lo: -85, hi: 58,
     verdict: "none",
@@ -389,6 +455,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Early-season tilt toward points per match",
+    short: "Lean on recent points early in the season",
+    plain: "Teams picked this way scored less in both seasons.",
     est: -18, lo: -45, hi: 9, seasons: [-11, -7],
     verdict: "none",
     question: "Should recent points per match count for more in gameweeks 1–10?",
@@ -398,6 +466,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Club rotation rate",
+    short: "Track how often each club rotates",
+    plain: "It made the model jumpy about every player at a club that rotates.",
     est: -19, lo: -80, hi: 43, seasons: [12, -31],
     verdict: "none",
     question: "Does how often a club changes its starters help predict minutes?",
@@ -406,6 +476,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Odds-based ratings replacing last season's",
+    short: "Swap team ratings for betting odds",
+    plain: "No clear difference. Every free replacement I tried failed to beat last season's ratings.",
     est: -28, lo: -128, hi: 75, seasons: [14, -42],
     verdict: "none",
     question: "Can a free, current rating replace last season's FPL ratings?",
@@ -414,6 +486,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Points-if-60+ calibrated to real averages",
+    short: "Correct predictions that run too high",
+    plain: "It pulled the star players down, and the teams it picked scored less.",
     est: -29, lo: -123, hi: 69, seasons: [6, -35],
     verdict: "none",
     question: "Does correcting the top-end over-projection pick better squads?",
@@ -422,6 +496,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Yellow and red cards",
+    short: "Count yellow and red cards",
+    plain: "Who gets booked is too small a difference to change who gets picked.",
     est: -31, lo: -116, hi: 52, seasons: [4, -35],
     verdict: "none",
     question: "Does knowing who gets booked change who's worth picking?",
@@ -431,6 +507,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Net transfers in before the deadline",
+    short: "Follow who managers are buying",
+    plain: "It got a little better at saying who plays, yet the teams scored less in both seasons.",
     est: -47, lo: -127, hi: 35, seasons: [-25, -22],
     verdict: "none",
     question: "Does where the crowd is moving predict points?",
@@ -439,6 +517,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "A second model that learns the first one's mistakes",
+    short: "Add a second model to fix the first one's mistakes",
+    plain: "Behind in 3 of 4 runs, so I stopped early. One season's mistakes don't carry over to the next.",
     note: "2024-25 only, stopped",
     est: -51, lo: -166, hi: 53,
     verdict: "none",
@@ -449,6 +529,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Season rates per 90 minutes",
+    short: "Use rates per 90 minutes, not per match",
+    plain: "Behind in both seasons. They were near-copies of what the model already had.",
     est: -61, lo: -130, hi: 14, seasons: [-36, -25],
     verdict: "none",
     question: "Are per-90 rates better than per-match averages?",
@@ -457,6 +539,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Long windows for starts, xG, xA and clean sheets",
+    short: "Take the long view on every stat",
+    plain: "It worked for points. For everything else, it mostly repeated the same thing.",
     est: -66, lo: -157, hi: 27, seasons: [-7, -58],
     verdict: "none",
     question: "Long-run form worked for points. Does it work for every other input too?",
@@ -465,6 +549,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Form trend: last three games against the season",
+    short: "Spot players heating up or cooling down",
+    plain: "Behind in both seasons, though not by enough to be sure.",
     est: -75, lo: -161, hi: 11, seasons: [-44, -30],
     verdict: "none",
     question: "Does a player heating up or cooling down tell the model more than his level?",
@@ -473,6 +559,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Drop price and ownership",
+    short: "Ignore price and popularity",
+    plain: "Behind in 8 of 10 runs, so both stay in.",
     est: -99, lo: -249, hi: 46, seasons: [-22, -77],
     verdict: "none",
     question: "Would the model be better without both market inputs?",
@@ -481,6 +569,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Team strength from recent xG, replacing FPL's ratings",
+    short: "Rate teams only on their recent chances",
+    plain: "A few matches say less about a team than a whole season does. One season was far worse (−153).",
     est: -119, lo: -292, hi: 51, seasons: [34, -153],
     verdict: "none",
     question: "Does each team's recent xG rate it better than FPL's published ratings?",
@@ -490,6 +580,8 @@ export const LAB_TESTS: LabTest[] = [
   },
   {
     label: "Drop price as an input",
+    short: "Ignore price",
+    plain: "It lost points in all 10 runs. Price says something about quality that form doesn't.",
     est: -128, lo: -287, hi: 30, seasons: [-61, -67],
     verdict: "none",
     question: "Is price a stale reputation signal the model would be better without?",
