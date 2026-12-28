@@ -21,7 +21,7 @@ export const GROUPS: { verdict: Verdict; name: string; blurb: string }[] = [
   {
     verdict: "shipped",
     name: "Kept",
-    blurb: "Clearly better on two replayed seasons, then ahead again on two seasons it had never seen. These are in the model.",
+    blurb: "In the model. Three clearly gained points, then gained again on two seasons they had never seen. The fourth, averaging five models, makes the picks steadier at no cost.",
   },
   {
     verdict: "worse",
@@ -35,7 +35,7 @@ export const GROUPS: { verdict: Verdict; name: string; blurb: string }[] = [
   },
 ];
 
-const COLOUR: Record<Verdict, string> = {
+export const COLOUR: Record<Verdict, string> = {
   shipped: "rgb(var(--c-lab-good))",
   worse: "rgb(var(--c-lab-bad))",
   none: "rgb(var(--c-lab-none))",
@@ -121,54 +121,6 @@ function Axis() {
           </span>
         ))}
       </div>
-    </div>
-  );
-}
-
-/** How to read a row, shown on three real ones: one kept, one worse and one
- *  too close to call, each with the zero line marked. */
-const EXAMPLES: { t: Pick<LabTest, "verdict" | "est" | "lo" | "hi">; title: string; text: string }[] = [
-  { t: { verdict: "shipped", est: 102, lo: 9, hi: 187 }, title: "Clearly better", text: "The whole range sits right of zero." },
-  { t: { verdict: "worse", est: -111, lo: -198, hi: -27 }, title: "Clearly worse", text: "The whole range sits left of zero." },
-  { t: { verdict: "none", est: 18, lo: -65, hi: 99 }, title: "Too close to call", text: "The range crosses zero, so it could be luck." },
-];
-
-// The examples on a closer scale than the chart's, so each line is easy to see.
-const kx = (v: number) => ((v + 220) / 440) * 100;
-
-export function ReadingKey() {
-  return (
-    <div>
-      <div className="grid gap-x-10 gap-y-7 border-t border-line pt-6 sm:grid-cols-3">
-        {EXAMPLES.map(({ t, title, text }) => (
-          <div key={title}>
-            <div aria-hidden className="relative h-9">
-              <span className="absolute inset-y-0 w-px bg-ink-300" style={{ left: `${kx(0)}%` }} />
-              <span className="absolute -bottom-4 -translate-x-1/2 text-[11px] text-ink-400" style={{ left: `${kx(0)}%` }}>
-                0
-              </span>
-              <span
-                className="absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full"
-                style={{ left: `${kx(t.lo)}%`, width: `${kx(t.hi) - kx(t.lo)}%`, background: COLOUR[t.verdict] }}
-              />
-              <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 scale-125" style={{ left: `${kx(t.est)}%` }}>
-                <Marker verdict={t.verdict} />
-              </span>
-            </div>
-            <p className="mt-6 flex items-center gap-2 font-semibold text-ink-100">
-              <Marker verdict={t.verdict} />
-              {title}
-            </p>
-            <p className="mt-1 text-[14.5px] leading-relaxed text-ink-300">{text}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-6 max-w-[68ch] text-[15px] leading-relaxed text-ink-200">
-        Each row is one idea. The <b className="font-semibold text-ink-100">dot</b> is the best estimate of the points it
-        gained or lost over two replayed seasons. The <b className="font-semibold text-ink-100">line</b> is the range the
-        real effect could be, given how much luck there is in a season of football. Only an idea whose whole line clears
-        zero counts.
-      </p>
     </div>
   );
 }
