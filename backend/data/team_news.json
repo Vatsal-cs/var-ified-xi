@@ -1,8 +1,8 @@
 {
  "gameweek": 18,
- "fetched_at": "2026-12-28T23:18:32.938370+00:00",
+ "fetched_at": "2026-12-29T03:03:15.043241+00:00",
  "model": "gemini-3.5-flash-lite",
- "prompt_version": 3,
+ "prompt_version": 4,
  "clubs": [
   "Arsenal",
   "Bournemouth",
@@ -18,68 +18,74 @@
  "items": [
   {
    "player_id": 1,
-   "name": "David Raya Mart\u00edn",
+   "name": "David Raya",
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in headlines",
+   "reason": "Cited a headline about someone else: Arsenal XI vs Fulham: Confirmed team news and predicted lineup - London Evening Standard",
    "source_url": null,
    "source_date": null,
+   "known_as": "Raya",
    "source_title": null
   },
   {
    "player_id": 4,
-   "name": "Gabriel dos Santos Magalh\u00e3es",
+   "name": "Gabriel",
    "club": "Arsenal",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in headlines",
+   "reason": "Older than his last match: Arsenal defender Gabriel out for rest of the season - New Age BD",
    "source_url": null,
    "source_date": null,
+   "known_as": "Gabriel",
    "source_title": null
   },
   {
    "player_id": 31,
-   "name": "Ezri Konsa Ngoyo",
+   "name": "Ezri Konsa",
    "club": "Arsenal",
-   "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in headlines",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
+   "status": "rotation_risk",
+   "start_chance": 50,
+   "reason": "Konsa may wait a long time after Saliba's return.",
+   "source_url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPYTBkemVIUTdtUGZ5QVdKbG1UdnEyUkEtNTZlMjJhMi11dko4N3dWU1NrX1lmd3JnWXZIOHRScUVNTFNWZUVXallHSHNvSndqbGo5ZE1VcW50Y2x1R1JCaGNQM2dWN2NiYzh5cGtrUmZEaDJicXpGUnZqdjVmUFljWWJSLVN5aDB0MGd3dkRZdFZacGZ6MFVEbFR1NU50eUhwaVJhaHYtOWtFLWcwbDlNOUhoMzR6Zmc4dE9LajNwZ0lTMnJ4aUYw?oc=5",
+   "source_date": "2026-12-28",
+   "known_as": "Konsa",
+   "source_title": "12 Starts, Then the Bench: Konsa May Wait a Long Time After Saliba's Return for Arsenal - alsaudinews.com"
   },
   {
    "player_id": 79,
-   "name": "Francisco Evanilson de Lima Barbosa",
+   "name": "Evanilson",
    "club": "Bournemouth",
-   "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in headlines",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
+   "status": "expected_to_start",
+   "start_chance": 100,
+   "reason": "Evanilson to return for the Palace trip.",
+   "source_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSEYyMUxqMkZPLWZIR1QyRGd6ZXFKVU0yY0FkRnNaQi15M3F1MFZMRGlXcUZkMmZRS01sVlJYeXZGaUdwZHpkLTVzX0gtN0xRbnNTZjVnZ1VsS254eWdEZzV4SUI4VFhRR2oyRjZGVVN4TnVMeWdsLVFZaFJDOU1SSlVWNEVqbjNlR0xqbC1VSUhSVmdkb2VFd3ZGRTVkdTg?oc=5",
+   "source_date": "2026-12-29",
+   "known_as": "Evanilson",
+   "source_title": "Evanilson to return and a midfield tweak - Predicted Cherries team for Palace trip - Bournemouth Echo"
   },
   {
    "player_id": 60,
    "name": "James Hill",
    "club": "Bournemouth",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in headlines",
+   "start_chance": 50,
+   "reason": "None",
    "source_url": null,
    "source_date": null,
+   "known_as": "Hill",
    "source_title": null
   },
   {
    "player_id": 566,
-   "name": "Ant\u00f3nio Jo\u00e3o Pereira de Albuquerque Tava",
+   "name": "Ant\u00f3nio Silva",
    "club": "Bournemouth",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in headlines",
+   "start_chance": 50,
+   "reason": "None",
    "source_url": null,
    "source_date": null,
+   "known_as": "Silva",
    "source_title": null
   },
   {
@@ -88,9 +94,10 @@
    "club": "Brighton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news found in headlines",
+   "reason": "Cited a headline about someone else: Tottenham vs Brighton: Match preview, team news, predicted lineups and prediction - Busine",
    "source_url": null,
    "source_date": null,
+   "known_as": "Verbruggen",
    "source_title": null
   },
   {
@@ -98,10 +105,11 @@
    "name": "Pascal Gro\u00df",
    "club": "Brighton",
    "status": "no_news",
-   "start_chance": null,
-   "reason": "No news found in headlines",
+   "start_chance": 50,
+   "reason": "None",
    "source_url": null,
    "source_date": null,
+   "known_as": "Gro\u00df",
    "source_title": null
   },
   {
@@ -110,9 +118,10 @@
    "club": "Chelsea",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news from the headlines regarding this player.",
+   "reason": "No fitness or availability news in the latest headlines",
    "source_url": null,
    "source_date": null,
+   "known_as": "Rogers",
    "source_title": null
   },
   {
@@ -121,9 +130,10 @@
    "club": "Everton",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news from the headlines regarding this player.",
+   "reason": "No fitness or availability news in the latest headlines",
    "source_url": null,
    "source_date": null,
+   "known_as": "Barry",
    "source_title": null
   },
   {
@@ -132,9 +142,10 @@
    "club": "Hull City",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No news from the headlines regarding this player.",
+   "reason": "No fitness or availability news in the latest headlines",
    "source_url": null,
    "source_date": null,
+   "known_as": "Slater",
    "source_title": null
   },
   {
@@ -143,21 +154,23 @@
    "club": "Liverpool",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in headlines",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
+   "known_as": "Wirtz",
    "source_title": null
   },
   {
    "player_id": 411,
    "name": "Erling Haaland",
    "club": "Man City",
-   "status": "no_news",
-   "start_chance": null,
-   "reason": "No relevant news found in headlines",
-   "source_url": null,
-   "source_date": null,
-   "source_title": null
+   "status": "rotation_risk",
+   "start_chance": 50,
+   "reason": "Haaland missed Man City training before Everton as Maresca hints at changes.",
+   "source_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE52SlJsUHJjdTc4aGYyX0tEaWFlTE9Ed3JDbGhsYl9GTGM0LXJxTGN2ck1qWnhqZS1IZnF3OWNHOU5QVzBvVXpxUlpiZE1mR2M?oc=5",
+   "source_date": "2026-12-28",
+   "known_as": "Haaland",
+   "source_title": "Haaland misses Man City training before Everton as Maresca says players can't play every three days - \u61c2\u7403\u5e1d"
   },
   {
    "player_id": 453,
@@ -165,9 +178,10 @@
    "club": "Newcastle",
    "status": "no_news",
    "start_chance": null,
-   "reason": "No relevant news found in headlines",
+   "reason": "None",
    "source_url": null,
    "source_date": null,
+   "known_as": "Barnes",
    "source_title": null
   },
   {
@@ -176,9 +190,10 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news regarding availability in the provided headlines.",
    "source_url": null,
    "source_date": null,
+   "known_as": "Mukiele",
    "source_title": null
   },
   {
@@ -187,9 +202,10 @@
    "club": "Sunderland",
    "status": "no_news",
    "start_chance": null,
-   "reason": "None",
+   "reason": "No news regarding availability in the provided headlines.",
    "source_url": null,
    "source_date": null,
+   "known_as": "O'Nien",
    "source_title": null
   }
  ],
