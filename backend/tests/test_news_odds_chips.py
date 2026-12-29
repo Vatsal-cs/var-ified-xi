@@ -375,6 +375,87 @@ class TeamNews(unittest.TestCase):
             hs = team_news.headlines("Arsenal")
         self.assertEqual([h["link"] for h in hs], ["l1"])
 
+    def test_players_are_searched_by_the_name_they_go_by(self):
+        now = datetime.now(timezone.utc)
+        story = lambda title, link: {"title": title, "link": link, "source": "x", "when": now}
+        club = [story(f"City preview {i}", f"c{i}") for i in range(40)]
+        his = [story("Haaland may be rested, says Maresca", "h1"), story("Doku wins it for City", "h2"),
+               story("City preview 0", "h3")]
+        with mock.patch.object(team_news, "_rss", side_effect=[club, [], his, []]) as rss:
+            hs = team_news.headlines("Man City", [{"player_id": 411, "known_as": "Haaland"},
+                                                  {"player_id": 426, "known_as": "B.Fernandes"}, {"player_id": 1}])
+        links = [h["link"] for h in hs]
+        self.assertEqual(len(links), team_news.HEADLINES_PER_CLUB + 1)     # the club's own, plus his
+        self.assertIn("h1", links)
+        self.assertNotIn("h2", links)                                      # doesn't name him
+        self.assertIn("rested", rss.call_args_list[2].args[0])
+        self.assertIn("%22Fernandes%22", rss.call_args_list[3].args[0])    # no initial
+        self.assertEqual(rss.call_count, 4)                                # no name, no search
+
+    def test_the_name_he_goes_by_counts_as_naming_him(self):
+        h = {"title": "Silva ruled out for Bournemouth", "link": "https://x/y", "source": "BBC",
+             "when": datetime.now(timezone.utc)}
+        full = "António João Pereira de Albuquerque Tavares da Silva"
+        raw = json.dumps({"players": [{"player_id": 566, "name": full, "club": "Bournemouth", "status": "out",
+                                       "start_chance": 0, "reason": "out", "source_id": "A1"}]})
+        read = lambda players: team_news._cite(team_news.parse(raw, {566}), raw, {"A1": h}, players)
+        self.assertEqual(read({})[0]["status"], "no_news")                 # his name is cut before "Silva"
+        items = read({566: {"known_as": "Silva"}})
+        self.assertEqual(items[0]["status"], "out")
+        rows = pd.DataFrame({"player_id": [566], "gw": [18], "chance_of_playing": [None]})
+        self.assertEqual([a["player_id"] for a in team_news.apply(rows, {"items": items}, 18)], [566])
+        self.assertTrue(team_news._names_him("Gross a doubt for Spurs trip", "Groß"))
+
+    def _one(self, status, title, when, last_played=None):
+        raw = json.dumps({"players": [{"player_id": 4, "name": "Gabriel Magalhães", "club": "Arsenal",
+                                       "status": status, "reason": "r", "source_id": "A1"}]})
+        h = {"title": title, "link": "https://x/y", "source": "s", "when": when}
+        return team_news._cite(team_news.parse(raw, {4}), raw, {"A1": h},
+                               {4: {"known_as": "Gabriel", "last_played": last_played}})[0]
+
+    def test_an_injury_story_from_before_his_last_match_is_dropped(self):
+        # April 2025's story, republished on 26 December 2026; he played 90 that weekend.
+        title = "Arsenal defender Gabriel out for rest of the season"
+        kickoff = datetime(2026, 12, 26, 15, tzinfo=timezone.utc)
+        before, after = kickoff - timedelta(hours=12), kickoff + timedelta(hours=12)
+        self.assertEqual(self._one("out", title, before, kickoff)["status"], "no_news")
+        self.assertIsNone(self._one("out", title, before, kickoff)["source_url"])
+        self.assertEqual(self._one("out", title, after, kickoff)["status"], "out")
+        self.assertEqual(self._one("out", title, before)["status"], "out")          # hasn't played yet
+        self.assertEqual(self._one("rotation_risk", "Gabriel may be rested", before, kickoff)["status"],
+                         "rotation_risk")
+
+    def test_doubtful_needs_a_fitness_problem(self):
+        now = datetime.now(timezone.utc)
+        read = lambda title: self._one("doubtful", title, now)
+        rest = read("City dealt Gabriel concern ahead of Everton clash")
+        self.assertEqual((rest["status"], rest["source_url"]), ("rotation_risk", "https://x/y"))
+        for title in ("Gabriel a doubt for Fulham", "Arsenal injury update: Gabriel latest",
+                      "Arteta on whether Gabriel will be fit"):
+            self.assertEqual(read(title)["status"], "doubtful", title)
+
+    def test_a_failed_group_gets_one_more_try(self):
+        clubs = [{"club": c, "fixture": "f", "players": []} for c in ("A", "B", "C", "D")]
+        with mock.patch.object(team_news, "headlines", return_value=[]), \
+             mock.patch.object(team_news.time, "sleep"), \
+             mock.patch.object(team_news, "_call_gemini",
+                               side_effect=[RuntimeError("503"), '{"players": []}', '{"players": []}']) as call:
+            news = team_news.fetch(clubs, 18, "d")
+        self.assertEqual((news["errors"], news["failed_clubs"], call.call_count), ([], [], 3))
+        with mock.patch.object(team_news, "headlines", return_value=[]), \
+             mock.patch.object(team_news.time, "sleep"), \
+             mock.patch.object(team_news, "_call_gemini", side_effect=RuntimeError("503")) as call:
+            news = team_news.fetch(clubs, 18, "d")
+        self.assertEqual((len(news["errors"]), news["failed_clubs"], call.call_count), (2, ["A", "B", "C", "D"], 4))
+
+    def test_expected_to_start_needs_a_headline_that_says_so(self):
+        now = datetime.now(timezone.utc)
+        read = lambda title: self._one("expected_to_start", title, now)["status"]
+        self.assertEqual(read("Gabriel feels the league is harder this year"), "no_news")
+        for title in ("Predicted line-up: Gabriel leads the defence", "Gabriel to return at Fulham",
+                      "Arteta says Gabriel is 100% available"):
+            self.assertEqual(read(title), "expected_to_start", title)
+
     def test_no_key_means_no_call(self):
         with mock.patch.dict("os.environ", {}, clear=True), \
              mock.patch.object(team_news, "fetch") as fetch, \

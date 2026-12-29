@@ -52,3 +52,21 @@ first), from the "applied" list in each deadline's plan
 
 If it misses the bar, TEAM_NEWS_RAISE goes off and "expected to start" is
 display-only again.
+
+## Addendum, 2026-12-28: players searched for by name (written before GW18)
+Why: Man City's 25 newest headlines before GW18 were previews and TV guides,
+so the reader said "no news" on Haaland through a week of stories that he may
+be rested. It searched by club, and never for "rested" or "training".
+
+What changes: each player in the squad or the plan is also searched for by the
+name he goes by. More headlines means more wrong ones, and trial reads found
+three kinds, so each call now has to pass a check on its headline:
+- "Out" or "doubtful" must be newer than the player's last league match. The
+  first trial called Gabriel out for the season from an April 2025 story
+  republished with a new date.
+- "Doubtful" must mention a fitness problem; otherwise it's "rotation risk".
+- "Expected to start" must say he starts, returns or is available.
+
+Nothing about what a call may change is different: "rotation risk" is still
+shown and never applied. The bars above stand. GW18 on is reported separately
+from GW7-17, because the reader now sees more.

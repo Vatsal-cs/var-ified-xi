@@ -101,7 +101,15 @@ def _host(url: str) -> str:
 # one of these headlines, which is what makes it checkable.
 NEWS_DAYS = 6
 HEADLINES_PER_CLUB = 25
+HEADLINES_PER_PLAYER = 10
+RETRY_WAIT = 60                 # seconds before a failed club group's second try
+RETRY_WITHIN = 600              # no second tries once a read has taken this long
 QUERY = '"{club}" (injury OR injured OR "team news" OR fitness OR doubt OR "ruled out" OR suspended OR "press conference") when:{days}d'
+# Each player that matters is searched for by name too. Before GW18 2026-27
+# City's 25 newest headlines were previews and TV guides, so a week of "Haaland
+# may be rested" stories was never read; nor was "rested" a word looked for.
+PLAYER_QUERY = ('"{player}" ("{club}" OR "{short}") (injury OR injured OR fitness OR doubt OR "ruled out" '
+                'OR suspended OR ill OR training OR rest OR rested OR rotation OR benched OR dropped) when:{days}d')
 FULL_NAME = {"Man City": "Manchester City", "Man Utd": "Manchester United", "Spurs": "Tottenham Hotspur",
              "Nott'm Forest": "Nottingham Forest", "Wolves": "Wolverhampton Wanderers",
              "Brighton": "Brighton & Hove Albion", "Bournemouth": "AFC Bournemouth",
@@ -131,22 +139,39 @@ def _rss(url: str) -> list:
     return out
 
 
-def headlines(club: str) -> list:
+def _recent(items: list, limit: int, seen: set) -> list:
+    """The newest `limit` stories from the last NEWS_DAYS days, each once.
+    seen: the ones already taken, added to in place."""
+    cutoff = _now() - timedelta(days=NEWS_DAYS)
+    out = []
+    for it in sorted(items, key=lambda i: i["when"], reverse=True):
+        key = it["title"].lower()[:80]
+        if len(out) < limit and it["when"] >= cutoff and it["link"] and key not in seen:
+            seen.add(key)
+            out.append(it)
+    return out
+
+
+def headlines(club: str, players: list = ()) -> list:
     """This club's news from the last NEWS_DAYS days, newest first: Google
-    News search for injury/team-news stories, plus BBC Sport's club feed."""
+    News search for injury/team-news stories, plus BBC Sport's club feed, plus
+    a search for each player by the name he goes by, kept only where the
+    headline names him."""
     name = FULL_NAME.get(club, club)
     slug = re.sub(r"[^a-z]+", "-", name.lower().replace("&", "and")).strip("-")
     items = _rss("https://news.google.com/rss/search?q=" + quote_plus(QUERY.format(club=name, days=NEWS_DAYS))
                  + "&hl=en-GB&gl=GB&ceid=GB:en")
     items += _rss(f"https://feeds.bbci.co.uk/sport/football/teams/{slug}/rss.xml")
-    cutoff = _now() - timedelta(days=NEWS_DAYS)
-    seen, out = set(), []
-    for it in sorted(items, key=lambda i: i["when"], reverse=True):
-        key = it["title"].lower()[:80]
-        if it["when"] >= cutoff and it["link"] and key not in seen:
-            seen.add(key)
-            out.append(it)
-    return out[:HEADLINES_PER_CLUB]
+    seen = set()
+    out = _recent(items, HEADLINES_PER_CLUB, seen)
+    for p in players:
+        known_as = re.sub(r"^\w\.\s*", "", p.get("known_as") or "")      # "B.Fernandes"
+        if not known_as:
+            continue
+        found = _rss("https://news.google.com/rss/search?q=" + quote_plus(PLAYER_QUERY.format(
+            player=known_as, club=name, short=club, days=NEWS_DAYS)) + "&hl=en-GB&gl=GB&ceid=GB:en")
+        out += _recent([i for i in found if _names_him(i["title"], known_as)], HEADLINES_PER_PLAYER, seen)
+    return sorted(out, key=lambda i: i["when"], reverse=True)
 
 
 def _prompt_headlines(clubs: list, gameweek: int, deadline: str, numbered: dict) -> str:
@@ -158,7 +183,11 @@ def _prompt_headlines(clubs: list, gameweek: int, deadline: str, numbered: dict)
              "headline id it comes from, and that headline must name the player himself.",
              "A question headline (\"Will X start?\") or a past injury scare he has since played",
              "through is not an injury doubt. But a headline predicting he may be dropped,",
-             "benched or rested (\"X could drop out\", \"set to rotate\") IS rotation_risk.",
+             "benched or rested (\"X could drop out\", \"set to rotate\") IS rotation_risk, and so",
+             "is his manager hinting at resting him, or him missing from training with no injury",
+             "or illness given. Those are never doubtful: doubtful needs a fitness problem.",
+             "expected_to_start needs a headline saying he will start, is back or is available;",
+             "an interview or any other story that only mentions him is no_news.",
              "The manager's latest press conference outranks earlier reports.", ""]
     for c in clubs:
         lines.append(f"{c['club']} ({c['fixture']}):")
@@ -166,8 +195,9 @@ def _prompt_headlines(clubs: list, gameweek: int, deadline: str, numbered: dict)
             lines.append(f"  [{hid}] {h['when']:%d %b} | {h['source']} | {h['title']}")
         if not numbered.get(c["club"]):
             lines.append("  (no recent headlines)")
-        lines.append("  Players: " + "; ".join(f"{p['name']} (id {p['player_id']}, {p['position']})"
-                                               for p in c["players"]))
+        lines.append("  Players: " + "; ".join(
+            f"{p['name']} (known as {p.get('known_as') or p['name']}, id {p['player_id']}, {p['position']})"
+            for p in c["players"]))
         lines.append("")
     lines += ["Statuses: out = ruled out of this match; doubtful = a genuine doubt;",
               "rotation_risk = fit but reported likely to be benched or rested;",
@@ -238,13 +268,20 @@ def _call_gemini(prompt: str) -> str:
 # old ones isn't reused. 2: headlines must name the player; question
 # headlines and past scares aren't doubts (Oct 2026). 3: ...but a predicted
 # benching is still rotation_risk — version 2 turned GW7's correct "Cherki
-# could drop out" into no_news.
-PROMPT_VERSION = 3
+# could drop out" into no_news. 4: players searched for by name, and rest or
+# missed training without an injury is rotation_risk, never doubtful.
+PROMPT_VERSION = 4
+SAYS_HE_STARTS = re.compile(r"\b(start\w*|return\w*|back|available|fit|line-?ups?|xi|leads|cleared|ready|"
+                            r"recover\w*|better)\b")
+A_FITNESS_PROBLEM = re.compile(r"\b(injur\w*|doubt\w*|fit|fitness|knock\w*|ill|illness|unwell|sick\w*|virus|hamstring|"
+                               r"muscle|muscular|ankle|knee|groin|calf|thigh|foot|shoulder|concussion|strain\w*|"
+                               r"scan\w*|limp\w*|pain|surgery|hurt|issue)\b")
+_LETTERS = str.maketrans({"ß": "ss", "ø": "o", "æ": "ae", "đ": "d", "ð": "d", "ł": "l"})
 
 
 def _fold(text: str) -> str:
     """Lower case, accents off: "Sávio" and "Savio" read the same."""
-    return "".join(c for c in unicodedata.normalize("NFKD", text.lower())
+    return "".join(c for c in unicodedata.normalize("NFKD", text.lower().translate(_LETTERS))
                    if not unicodedata.combining(c))
 
 
@@ -255,14 +292,26 @@ def _names_him(title: str, name: str) -> bool:
     return any(len(w) >= 4 and w in words for w in re.findall(r"[a-z]+", _fold(name)))
 
 
-def _cite(items: list, raw: str, index: dict) -> list:
+def _cite(items: list, raw: str, index: dict, players: dict | None = None) -> list:
     """Replace each call's source with the headline it cites; a call citing
     nothing we gave it gets no source, so it can't change a projection.
 
     The cited headline must also name the player. Oct 2026, GW7: a headline
     about Sunderland's Meunier came back as "Mukiele out", and would have
     zeroed a fit player's projection. A call whose headline is about someone
-    else is dropped to no_news."""
+    else is dropped to no_news.
+
+    players: {player_id: the player as fetch() was given him}. The name he goes
+    by counts as naming him: his full name may not contain it (Bournemouth's
+    Silva). Two more checks, from the first read by player name (GW18):
+      * "out" or "doubtful" from before his last match is dropped. "Gabriel out
+        for rest of the season" came with a December 2026 date and was a story
+        from April 2025, republished; he had played 90 minutes the next day.
+      * "expected to start" needs a headline that says so (SAYS_HE_STARTS), not
+        any mention of him: an interview came back as one.
+    And "doubtful" with no fitness problem in the headline is rotation_risk,
+    which is shown and changes nothing: "City dealt Haaland concern" was him
+    missing from a training video, and came back as either on different runs."""
     cited = {}
     try:
         for p in _json_from(raw).get("players", []):
@@ -271,12 +320,22 @@ def _cite(items: list, raw: str, index: dict) -> list:
         pass
     for it in items:
         h = index.get(cited.get((it["name"], it["club"]), ""))
-        if h and it["status"] != "no_news" and not _names_him(h["title"], it["name"]):
-            logger.warning("Team news: %s cited a headline that doesn't name him (%r); dropped.",
-                           it["name"], h["title"][:80])
-            it.update(status="no_news", start_chance=None,
-                      reason=f"Cited a headline about someone else: {h['title'][:90]}")
+        player = (players or {}).get(it["player_id"]) or {}
+        it["known_as"] = player.get("known_as")
+        why = None
+        if h and it["status"] != "no_news":
+            if not _names_him(h["title"], f"{it['name']} {it['known_as'] or ''}"):
+                why = "Cited a headline about someone else"
+            elif it["status"] in APPLIED and player.get("last_played") and h["when"] < player["last_played"]:
+                why = "Older than his last match"
+            elif it["status"] in RAISES and not SAYS_HE_STARTS.search(_fold(h["title"])):
+                why = "The headline doesn't say he'll start"
+        if why:
+            logger.warning("Team news: %s dropped for %s. %s: %r", it["status"], it["name"], why, h["title"][:80])
+            it.update(status="no_news", start_chance=None, reason=f"{why}: {h['title'][:90]}")
             h = None
+        elif h and it["status"] == "doubtful" and not A_FITNESS_PROBLEM.search(_fold(h["title"])):
+            it["status"] = "rotation_risk"
         it["source_url"] = h["link"] if h else None
         it["source_date"] = h["when"].date().isoformat() if h else None
         it["source_title"] = h["title"][:140] if h else None
@@ -327,31 +386,41 @@ def parse(text: str, known_ids: set) -> list:
 
 
 def fetch(clubs: list, gameweek: int, deadline: str) -> dict:
-    """clubs: [{"club", "fixture", "players": [{player_id, name, position}]}]."""
-    known = {p["player_id"] for c in clubs for p in c["players"]}
-    items, errors, failed = [], [], []
-    for i in range(0, len(clubs), CLUBS_PER_CALL):
-        chunk = clubs[i:i + CLUBS_PER_CALL]
-        try:
-            numbered, index = {}, {}
-            for ci, c in enumerate(chunk):
-                hs = headlines(c["club"])
-                numbered[c["club"]] = [(f"{chr(65 + ci)}{k + 1}", h) for k, h in enumerate(hs)]
-                index.update(dict(numbered[c["club"]]))
-            raw = _call_gemini(_prompt_headlines(chunk, gameweek, deadline, numbered))
+    """clubs: [{"club", "fixture", "players": [{player_id, name, known_as, position,
+    last_played: the kickoff of the last match he appeared in}]}]."""
+    known = {p["player_id"]: p for c in clubs for p in c["players"]}
+    chunks = [clubs[i:i + CLUBS_PER_CALL] for i in range(0, len(clubs), CLUBS_PER_CALL)]
+    started = time.monotonic()
+    items, failed = [], {}                               # failed: {chunk number: what went wrong}
+    # A group that fails is tried once more at the end: the free models are
+    # often busy for a minute, and the last read before a deadline has no next run.
+    for attempt in (1, 2):
+        for n, chunk in enumerate(chunks):
+            if attempt == 2 and (n not in failed or time.monotonic() - started > RETRY_WITHIN):
+                continue
+            if attempt == 2:
+                time.sleep(RETRY_WAIT)
             try:
-                items += _cite(parse(raw, known), raw, index)
-            except ValueError:
-                logger.warning("Team news reply not readable; it began: %r", raw[:300])
-                raise
-            time.sleep(5)                                # stay inside the free per-minute limit
-        except Exception as e:                       # one club group failing isn't fatal
-            errors.append(f"{', '.join(c['club'] for c in chunk)}: {e}")
-            failed += [c["club"] for c in chunk]
-            logger.warning("Team news for %s failed: %s", [c["club"] for c in chunk], e)
+                numbered, index = {}, {}
+                for ci, c in enumerate(chunk):
+                    hs = headlines(c["club"], c["players"])
+                    numbered[c["club"]] = [(f"{chr(65 + ci)}{k + 1}", h) for k, h in enumerate(hs)]
+                    index.update(dict(numbered[c["club"]]))
+                raw = _call_gemini(_prompt_headlines(chunk, gameweek, deadline, numbered))
+                try:
+                    items += _cite(parse(raw, set(known)), raw, index, known)
+                except ValueError:
+                    logger.warning("Team news reply not readable; it began: %r", raw[:300])
+                    raise
+                failed.pop(n, None)
+                time.sleep(5)                            # stay inside the free per-minute limit
+            except Exception as e:                       # one club group failing isn't fatal
+                failed[n] = e
+                logger.warning("Team news for %s failed: %s", [c["club"] for c in chunk], e)
     return {"gameweek": gameweek, "fetched_at": _now().isoformat(), "model": model_name(),
-            "prompt_version": PROMPT_VERSION,
-            "clubs": [c["club"] for c in clubs], "items": items, "errors": errors, "failed_clubs": failed}
+            "prompt_version": PROMPT_VERSION, "clubs": [c["club"] for c in clubs], "items": items,
+            "errors": [f"{', '.join(c['club'] for c in chunks[n])}: {e}" for n, e in failed.items()],
+            "failed_clubs": [c["club"] for n in failed for c in chunks[n]]}
 
 
 def load_cached(gameweek: int) -> dict | None:
@@ -508,7 +577,8 @@ def apply(predict_df, news: dict | None, gameweek: int, max_age_days: int = 4,
         if pid is None or status not in acted or not item.get("source_url"):
             continue
         # Checked again here so a cached read from before the rule can't act.
-        if item.get("source_title") and not _names_him(item["source_title"], item.get("name", "")):
+        if item.get("source_title") and not _names_him(
+                item["source_title"], f"{item.get('name', '')} {item.get('known_as') or ''}"):
             continue
         try:
             age = (today - datetime.fromisoformat(item["source_date"]).date()).days
@@ -544,14 +614,30 @@ def apply(predict_df, news: dict | None, gameweek: int, max_age_days: int = 4,
 
 if __name__ == "__main__":
     # python -m data_engine.team_news Arsenal Chelsea — reads those clubs now
-    # and prints the calls (never the key). Used by .github/workflows/news-check.yml.
+    # and prints the calls (never the key); "squad" reads the players in the
+    # last refresh's news instead. Used by .github/workflows/news-check.yml.
     import sys
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     clubs = [{"club": c, "fixture": "next match", "players": []} for c in (sys.argv[1:] or ["Arsenal"])]
+    gw, deadline = 0, "next deadline"
+    if sys.argv[1:] == ["squad"]:
+        plan = json.loads(config.FRONTEND_JSON_PATH.read_text())
+        gw, deadline = plan["gameweek"], plan["deadline"]
+        short = {p["player_id"]: p for p in plan["projections"]}
+        by_club = {}
+        from data_engine.fetch_data import fetch_element_summary
+        for it in json.loads(config.TEAM_NEWS_PATH.read_text())["items"]:
+            if it.get("player_id") in short:
+                p = short[it["player_id"]]
+                played = [m["kickoff_time"] for m in fetch_element_summary(it["player_id"])["history"] if m["minutes"]]
+                by_club.setdefault(p["team"], []).append({
+                    **it, "known_as": p["name"], "position": p["position"],
+                    "last_played": datetime.fromisoformat(max(played).replace("Z", "+00:00")) if played else None})
+        clubs = [{"club": c, "fixture": "next match", "players": ps} for c, ps in sorted(by_club.items())]
     for c in clubs:
-        print(f"{c['club']}: {len(headlines(c['club']))} headlines in the last {NEWS_DAYS} days")
+        print(f"{c['club']}: {len(headlines(c['club'], c['players']))} headlines in the last {NEWS_DAYS} days")
     if provider():
-        news = fetch(clubs, 0, "next deadline")
+        news = fetch(clubs, gw, deadline)
         print("model:", news["model"], "| errors:", news["errors"])
         for it in news["items"]:
             print(f"  {it['status']:<18} {it['name']:<22} {it['club']:<16} {it['reason'][:70]}"
