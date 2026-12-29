@@ -398,13 +398,40 @@ class TeamNews(unittest.TestCase):
         full = "António João Pereira de Albuquerque Tavares da Silva"
         raw = json.dumps({"players": [{"player_id": 566, "name": full, "club": "Bournemouth", "status": "out",
                                        "start_chance": 0, "reason": "out", "source_id": "A1"}]})
-        read = lambda known: team_news._cite(team_news.parse(raw, {566}), raw, {"A1": h}, known)
+        read = lambda players: team_news._cite(team_news.parse(raw, {566}), raw, {"A1": h}, players)
         self.assertEqual(read({})[0]["status"], "no_news")                 # his name is cut before "Silva"
-        items = read({566: "Silva"})
+        items = read({566: {"known_as": "Silva"}})
         self.assertEqual(items[0]["status"], "out")
         rows = pd.DataFrame({"player_id": [566], "gw": [18], "chance_of_playing": [None]})
         self.assertEqual([a["player_id"] for a in team_news.apply(rows, {"items": items}, 18)], [566])
         self.assertTrue(team_news._names_him("Gross a doubt for Spurs trip", "Groß"))
+
+    def _one(self, status, title, when, last_played=None):
+        raw = json.dumps({"players": [{"player_id": 4, "name": "Gabriel Magalhães", "club": "Arsenal",
+                                       "status": status, "reason": "r", "source_id": "A1"}]})
+        h = {"title": title, "link": "https://x/y", "source": "s", "when": when}
+        return team_news._cite(team_news.parse(raw, {4}), raw, {"A1": h},
+                               {4: {"known_as": "Gabriel", "last_played": last_played}})[0]
+
+    def test_an_injury_story_from_before_his_last_match_is_dropped(self):
+        # April 2025's story, republished on 26 December 2026; he played 90 that weekend.
+        title = "Arsenal defender Gabriel out for rest of the season"
+        kickoff = datetime(2026, 12, 26, 15, tzinfo=timezone.utc)
+        before, after = kickoff - timedelta(hours=12), kickoff + timedelta(hours=12)
+        self.assertEqual(self._one("out", title, before, kickoff)["status"], "no_news")
+        self.assertIsNone(self._one("out", title, before, kickoff)["source_url"])
+        self.assertEqual(self._one("out", title, after, kickoff)["status"], "out")
+        self.assertEqual(self._one("out", title, before)["status"], "out")          # hasn't played yet
+        self.assertEqual(self._one("rotation_risk", "Gabriel may be rested", before, kickoff)["status"],
+                         "rotation_risk")
+
+    def test_expected_to_start_needs_a_headline_that_says_so(self):
+        now = datetime.now(timezone.utc)
+        read = lambda title: self._one("expected_to_start", title, now)["status"]
+        self.assertEqual(read("Gabriel feels the league is harder this year"), "no_news")
+        for title in ("Predicted line-up: Gabriel leads the defence", "Gabriel to return at Fulham",
+                      "Arteta says Gabriel is 100% available"):
+            self.assertEqual(read(title), "expected_to_start", title)
 
     def test_no_key_means_no_call(self):
         with mock.patch.dict("os.environ", {}, clear=True), \

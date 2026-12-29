@@ -184,6 +184,8 @@ def _prompt_headlines(clubs: list, gameweek: int, deadline: str, numbered: dict)
              "benched or rested (\"X could drop out\", \"set to rotate\") IS rotation_risk, and so",
              "is his manager hinting at resting him, or him missing from training with no injury",
              "or illness given. Those are never doubtful: doubtful needs a fitness problem.",
+             "expected_to_start needs a headline saying he will start, is back or is available;",
+             "an interview or any other story that only mentions him is no_news.",
              "The manager's latest press conference outranks earlier reports.", ""]
     for c in clubs:
         lines.append(f"{c['club']} ({c['fixture']}):")
@@ -267,6 +269,8 @@ def _call_gemini(prompt: str) -> str:
 # could drop out" into no_news. 4: players searched for by name, and rest or
 # missed training without an injury is rotation_risk, never doubtful.
 PROMPT_VERSION = 4
+SAYS_HE_STARTS = re.compile(r"\b(start\w*|return\w*|back|available|fit|line-?ups?|xi|leads|cleared|ready|"
+                            r"recover\w*|better)\b")
 _LETTERS = str.maketrans({"ß": "ss", "ø": "o", "æ": "ae", "đ": "d", "ð": "d", "ł": "l"})
 
 
@@ -283,15 +287,23 @@ def _names_him(title: str, name: str) -> bool:
     return any(len(w) >= 4 and w in words for w in re.findall(r"[a-z]+", _fold(name)))
 
 
-def _cite(items: list, raw: str, index: dict, known_as: dict | None = None) -> list:
+def _cite(items: list, raw: str, index: dict, players: dict | None = None) -> list:
     """Replace each call's source with the headline it cites; a call citing
     nothing we gave it gets no source, so it can't change a projection.
 
     The cited headline must also name the player. Oct 2026, GW7: a headline
     about Sunderland's Meunier came back as "Mukiele out", and would have
     zeroed a fit player's projection. A call whose headline is about someone
-    else is dropped to no_news. known_as: {player_id: the name he goes by},
-    which his full name may not contain (Bournemouth's Silva)."""
+    else is dropped to no_news.
+
+    players: {player_id: the player as fetch() was given him}. The name he goes
+    by counts as naming him: his full name may not contain it (Bournemouth's
+    Silva). Two more checks, from the first read by player name (GW18):
+      * "out" or "doubtful" from before his last match is dropped. "Gabriel out
+        for rest of the season" came with a December 2026 date and was a story
+        from April 2025, republished; he had played 90 minutes the next day.
+      * "expected to start" needs a headline that says so (SAYS_HE_STARTS), not
+        any mention of him: an interview came back as one."""
     cited = {}
     try:
         for p in _json_from(raw).get("players", []):
@@ -300,12 +312,19 @@ def _cite(items: list, raw: str, index: dict, known_as: dict | None = None) -> l
         pass
     for it in items:
         h = index.get(cited.get((it["name"], it["club"]), ""))
-        it["known_as"] = (known_as or {}).get(it["player_id"])
-        if h and it["status"] != "no_news" and not _names_him(h["title"], f"{it['name']} {it['known_as'] or ''}"):
-            logger.warning("Team news: %s cited a headline that doesn't name him (%r); dropped.",
-                           it["name"], h["title"][:80])
-            it.update(status="no_news", start_chance=None,
-                      reason=f"Cited a headline about someone else: {h['title'][:90]}")
+        player = (players or {}).get(it["player_id"]) or {}
+        it["known_as"] = player.get("known_as")
+        why = None
+        if h and it["status"] != "no_news":
+            if not _names_him(h["title"], f"{it['name']} {it['known_as'] or ''}"):
+                why = "Cited a headline about someone else"
+            elif it["status"] in APPLIED and player.get("last_played") and h["when"] < player["last_played"]:
+                why = "Older than his last match"
+            elif it["status"] in RAISES and not SAYS_HE_STARTS.search(_fold(h["title"])):
+                why = "The headline doesn't say he'll start"
+        if why:
+            logger.warning("Team news: %s dropped for %s. %s: %r", it["status"], it["name"], why, h["title"][:80])
+            it.update(status="no_news", start_chance=None, reason=f"{why}: {h['title'][:90]}")
             h = None
         it["source_url"] = h["link"] if h else None
         it["source_date"] = h["when"].date().isoformat() if h else None
@@ -357,8 +376,9 @@ def parse(text: str, known_ids: set) -> list:
 
 
 def fetch(clubs: list, gameweek: int, deadline: str) -> dict:
-    """clubs: [{"club", "fixture", "players": [{player_id, name, known_as, position}]}]."""
-    known = {p["player_id"]: p.get("known_as") for c in clubs for p in c["players"]}
+    """clubs: [{"club", "fixture", "players": [{player_id, name, known_as, position,
+    last_played: the kickoff of the last match he appeared in}]}]."""
+    known = {p["player_id"]: p for c in clubs for p in c["players"]}
     items, errors, failed = [], [], []
     for i in range(0, len(clubs), CLUBS_PER_CALL):
         chunk = clubs[i:i + CLUBS_PER_CALL]
@@ -586,10 +606,14 @@ if __name__ == "__main__":
         gw, deadline = plan["gameweek"], plan["deadline"]
         short = {p["player_id"]: p for p in plan["projections"]}
         by_club = {}
+        from data_engine.fetch_data import fetch_element_summary
         for it in json.loads(config.TEAM_NEWS_PATH.read_text())["items"]:
             if it.get("player_id") in short:
                 p = short[it["player_id"]]
-                by_club.setdefault(p["team"], []).append({**it, "known_as": p["name"], "position": p["position"]})
+                played = [m["kickoff_time"] for m in fetch_element_summary(it["player_id"])["history"] if m["minutes"]]
+                by_club.setdefault(p["team"], []).append({
+                    **it, "known_as": p["name"], "position": p["position"],
+                    "last_played": datetime.fromisoformat(max(played).replace("Z", "+00:00")) if played else None})
         clubs = [{"club": c, "fixture": "next match", "players": ps} for c, ps in sorted(by_club.items())]
     for c in clubs:
         print(f"{c['club']}: {len(headlines(c['club'], c['players']))} headlines in the last {NEWS_DAYS} days")
