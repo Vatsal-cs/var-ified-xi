@@ -103,6 +103,7 @@ NEWS_DAYS = 6
 HEADLINES_PER_CLUB = 25
 HEADLINES_PER_PLAYER = 10
 RETRY_WAIT = 60                 # seconds before a failed club group's second try
+RETRY_WITHIN = 600              # no second tries once a read has taken this long
 QUERY = '"{club}" (injury OR injured OR "team news" OR fitness OR doubt OR "ruled out" OR suspended OR "press conference") when:{days}d'
 # Each player that matters is searched for by name too. Before GW18 2026-27
 # City's 25 newest headlines were previews and TV guides, so a week of "Haaland
@@ -389,12 +390,13 @@ def fetch(clubs: list, gameweek: int, deadline: str) -> dict:
     last_played: the kickoff of the last match he appeared in}]}]."""
     known = {p["player_id"]: p for c in clubs for p in c["players"]}
     chunks = [clubs[i:i + CLUBS_PER_CALL] for i in range(0, len(clubs), CLUBS_PER_CALL)]
+    started = time.monotonic()
     items, failed = [], {}                               # failed: {chunk number: what went wrong}
     # A group that fails is tried once more at the end: the free models are
     # often busy for a minute, and the last read before a deadline has no next run.
     for attempt in (1, 2):
         for n, chunk in enumerate(chunks):
-            if attempt == 2 and n not in failed:
+            if attempt == 2 and (n not in failed or time.monotonic() - started > RETRY_WITHIN):
                 continue
             if attempt == 2:
                 time.sleep(RETRY_WAIT)
