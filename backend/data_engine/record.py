@@ -10,13 +10,16 @@ Nothing here changes a pick. Written to frontend/public/record.json:
 
     players  {id: [name, position, club]}
     weeks    [{gw, deadline, saved_at, calls: [[id, expected, points, minutes]],
-               xi: [[id, 1 if captain]]}]   points and minutes null until final
+               xi: [[id, 1 if captain]],    points and minutes null until final
+               squad_only: true}]           only on GW2-9: see below
     season_points   [[gw, points after hits, average manager]]
 
 A week's calls are replaced by each refresh until its deadline and never after.
+Before GW10 a refresh saved the fifteen picked and no one else, so those weeks
+hold the squad's calls alone and stay out of the chart of every call.
 
     python -m data_engine.record                       # after main.py
-    python -m data_engine.record --backfill 10 11 12   # rebuilt from commits
+    python -m data_engine.record --backfill 2 3 10     # rebuilt from commits
 """
 
 import argparse
@@ -40,9 +43,15 @@ def empty(season: str) -> dict:
     return {"season": season, "players": {}, "weeks": [], "season_points": []}
 
 
-def add_calls(record: dict, team: dict) -> bool:
+def add_calls(record: dict, team: dict, squad_only: bool = False) -> bool:
     """Put one refresh's projections and eleven in the record, replacing that
-    week's earlier ones. Refused unless they were made before the deadline."""
+    week's earlier ones. Refused unless they were made before the deadline.
+    squad_only takes a refresh from before every projection was saved."""
+    if squad_only and not team.get("projections"):
+        team = {**team, "projections": [{**p, "next": p["predicted_points"]}
+                                        for p in team["starting_xi"] + team["bench"]]}
+    else:
+        squad_only = False
     if not team.get("projections") or not team.get("generated_at") or not team.get("deadline"):
         return False
     if deadline_snapshot._parse(team["generated_at"]) >= deadline_snapshot._parse(team["deadline"]):
@@ -51,7 +60,11 @@ def add_calls(record: dict, team: dict) -> bool:
     if any(p["player_id"] not in known for p in team["starting_xi"]):
         return False
     for p in team["projections"]:
-        record["players"][str(p["player_id"])] = [p["name"], p["position"], p["team"]]
+        details = [p["name"], p["position"], p["team"]]
+        if squad_only:
+            record["players"].setdefault(str(p["player_id"]), details)  # a later week's are newer
+        else:
+            record["players"][str(p["player_id"])] = details
     week = {
         "gw": team["gameweek"],
         "deadline": team["deadline"],
@@ -60,6 +73,8 @@ def add_calls(record: dict, team: dict) -> bool:
                   for p in team["projections"]],
         "xi": [[p["player_id"], 1 if p.get("is_captain") else 0] for p in team["starting_xi"]],
     }
+    if squad_only:
+        week["squad_only"] = True
     weeks = {w["gw"]: w for w in record["weeks"]}
     weeks[week["gw"]] = week
     record["weeks"] = [weeks[gw] for gw in sorted(weeks)]
@@ -126,7 +141,9 @@ def main(argv=None) -> int:
             logger.info("GW%d's deadline hasn't passed; use the normal run.", gw)
             continue
         _, then = odds_shadow._team_before(deadlines[gw])
-        if not then or then.get("gameweek") != gw or not add_calls(record, then):
+        if then and not then.get("deadline"):  # not saved before GW8
+            then["deadline"] = deadlines[gw].isoformat().replace("+00:00", "Z")
+        if not then or then.get("gameweek") != gw or not add_calls(record, then, squad_only=True):
             logger.info("No GW%d projections made before its deadline; skipped.", gw)
 
     # A file from a run that failed part-way is last week's: leave it alone.

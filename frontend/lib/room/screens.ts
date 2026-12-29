@@ -200,7 +200,7 @@ const calls: Painter = (g, w, h, { record }, view) => {
   const Y = (v: number) => T + ((maxY - v) / (maxY + 4)) * (h - T - B);
 
   text(g, "Every call", 40, tall ? 86 : 78, 800, tall ? 74 : 66, INK);
-  text(g, `${all.length.toLocaleString("en-GB")} so far`, w - 36, tall ? 84 : 76, 500, 42, INK, "right");
+  text(g, `${all.length.toLocaleString("en-GB")} since GW${all[0]?.gw ?? ""}`, w - 36, tall ? 84 : 76, 500, 42, INK, "right");
 
   g.strokeStyle = "rgba(23,18,15,.2)";
   g.lineWidth = 2;

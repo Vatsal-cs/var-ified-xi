@@ -180,14 +180,13 @@ export default function VarRoom({ next }: { next: NextCall }) {
   const names = useMemo(() => {
     if (!data) return [];
     const q = plainName(typed.trim());
+    const called = new Set(data.record.calls.map((c) => c.id));
     const all = [...data.record.players.values()];
     const chosen = view.who === null ? null : data.record.players.get(view.who);
-    if (q && plainName(chosen?.name ?? "") !== q) {
-      const called = new Set(data.record.calls.map((c) => c.id));
+    if (q && plainName(chosen?.name ?? "") !== q)
       return all.filter((p) => called.has(p.id) && plainName(p.name).includes(q)).slice(0, 4);
-    }
     const times = new Map<number, number>();
-    for (const w of data.record.weeks) for (const p of w.xi) times.set(p.id, (times.get(p.id) ?? 0) + 1);
+    for (const w of data.record.weeks) for (const p of w.xi) if (called.has(p.id)) times.set(p.id, (times.get(p.id) ?? 0) + 1);
     return [...times].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id]) => data.record.players.get(id)!);
   }, [data, typed, view.who]);
   const choose = (id: number | null) => {
@@ -333,7 +332,7 @@ export default function VarRoom({ next }: { next: NextCall }) {
                 {SCREENS[on].key !== "calls" && (
                   <div className="mt-3 flex gap-2">
                     {steps[SCREENS[on].key]?.map((label, k) => (
-                      <button key={label} type="button" className={`${BUTTON} flex-1 !px-2`} onClick={() => step(k ? 1 : -1)}>
+                      <button key={label} type="button" className={`${BUTTON} flex-1 whitespace-nowrap !px-1`} onClick={() => step(k ? 1 : -1)}>
                         {label}
                       </button>
                     ))}
@@ -343,7 +342,7 @@ export default function VarRoom({ next }: { next: NextCall }) {
                       </Link>
                     )}
                     {mode === "room" && (
-                      <button type="button" className={`${BUTTON} flex-1 !px-2`} onClick={() => open(-1)}>
+                      <button type="button" className={`${BUTTON} flex-1 whitespace-nowrap !px-1`} onClick={() => open(-1)}>
                         Step back
                       </button>
                     )}
@@ -384,13 +383,13 @@ function describe(key: ScreenKey, { record, next }: RoomData, view: View): { tit
       const got = his.reduce((s, c) => s + c.got, 0);
       return {
         title: `${p.name}: expected ${said.toFixed(0)}, got ${got}`,
-        body: `Over ${his.length} ${his.length === 1 ? "week" : "weeks"}. Blue ones beat the forecast, red ones fell short.`,
+        body: `Over ${his.length} ${his.length === 1 ? "week" : "weeks"} since GW${record.calls[0].gw}. Blue ones beat the forecast, red ones fell short.`,
       };
     }
     const { high, low } = headline(record.calls);
     return {
       title: "Every call, and what happened",
-      body: `One dot is one player in one week. Those it gave 5 or more averaged ${high.toFixed(1)}. Those under 1 averaged ${low.toFixed(1)}.`,
+      body: `One dot is one player in one week, from GW${record.calls[0]?.gw}, when I began saving a forecast for everyone. Those it gave 5 or more averaged ${high.toFixed(1)}. Those under 1 averaged ${low.toFixed(1)}.`,
     };
   }
   if (key === "ideas") {

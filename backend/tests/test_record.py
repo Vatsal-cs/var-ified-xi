@@ -38,6 +38,22 @@ class Calls(unittest.TestCase):
         self.assertFalse(rec.add_calls(r, refresh(made="2026-11-27T18:00:00+00:00", first=9.0)))
         self.assertEqual(r["weeks"][0]["calls"][0][1], 5.0)
 
+    def test_a_week_with_only_the_squad_saved(self):
+        old = refresh(gw=9)
+        old["bench"] = [{"player_id": 3, "name": "Verbruggen", "position": "GK", "team": "Brighton",
+                         "predicted_points": 2.0}]
+        for p, q in zip(old["starting_xi"], old.pop("projections")):
+            p.update(name=q["name"], position=q["position"], team="Old club", predicted_points=q["next"])
+        r = rec.empty("2026-27")
+        rec.add_calls(r, refresh(gw=10))
+        self.assertFalse(rec.add_calls(r, old))  # never from a normal run
+        self.assertTrue(rec.add_calls(r, old, squad_only=True))
+        self.assertEqual([w.get("squad_only") for w in r["weeks"]], [True, None])
+        self.assertEqual([c[:2] for c in r["weeks"][0]["calls"]], [[1, 5.0], [2, 7.12], [3, 2.0]])
+        self.assertEqual(r["players"]["2"], ["Haaland", "FWD", "Man City"])
+        late = {**old, "generated_at": "2026-11-27T18:00:00+00:00"}
+        self.assertFalse(rec.add_calls(r, late, squad_only=True))
+
     def test_weeks_stay_in_order(self):
         r = rec.empty("2026-27")
         rec.add_calls(r, refresh(gw=13))

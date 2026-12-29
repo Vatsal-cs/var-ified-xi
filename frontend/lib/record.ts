@@ -20,6 +20,8 @@ export type RecordFile = {
     calls: [number, number, number | null, number | null][];
     /** [player id, 1 if captain] */
     xi: [number, number][];
+    /** Before GW10 only the fifteen picked were saved, not every player. */
+    squad_only?: boolean;
   }[];
 };
 
@@ -32,6 +34,8 @@ export type SeasonWeek = { gw: number; me: number; average: number };
 
 export type LabRecord = {
   players: Map<number, Player>;
+  /** Only from weeks when every player's forecast was saved: the picks alone
+   *  would tilt the chart towards the ones it liked. */
   calls: Call[];
   weeks: Week[];
   season: SeasonWeek[];
@@ -45,7 +49,7 @@ export function readRecord(file: RecordFile): LabRecord {
   const weeks: Week[] = file.weeks.map((w) => {
     const by = new Map(w.calls.map((c) => [c[0], c]));
     const played = w.calls.every((c) => c[2] !== null);
-    if (played) for (const [id, said, got, minutes] of w.calls) calls.push({ gw: w.gw, id, said, got: got ?? 0, minutes: minutes ?? 0 });
+    if (played && !w.squad_only) for (const [id, said, got, minutes] of w.calls) calls.push({ gw: w.gw, id, said, got: got ?? 0, minutes: minutes ?? 0 });
     const xi = w.xi.map(([id, c]) => {
       const call = by.get(id);
       return { ...players.get(id)!, captain: c === 1, said: call?.[1] ?? 0, got: played ? (call?.[2] ?? 0) : null };
