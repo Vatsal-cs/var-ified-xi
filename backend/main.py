@@ -795,7 +795,7 @@ def _news_targets(d: dict, team_state, bootstrap: dict, fixtures: list, gameweek
         c = clubs.setdefault(e["team"], {"club": teams[e["team"]],
                                          "fixture": "; ".join(matches[e["team"]]), "players": []})
         c["players"].append({"player_id": pid, "name": f"{e['first_name']} {e['second_name']}",
-                             "position": config.POSITIONS.get(e["element_type"])})
+                             "known_as": e["web_name"], "position": config.POSITIONS.get(e["element_type"])})
     return sorted(clubs.values(), key=lambda c: c["club"])
 
 

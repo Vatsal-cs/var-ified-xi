@@ -375,6 +375,37 @@ class TeamNews(unittest.TestCase):
             hs = team_news.headlines("Arsenal")
         self.assertEqual([h["link"] for h in hs], ["l1"])
 
+    def test_players_are_searched_by_the_name_they_go_by(self):
+        now = datetime.now(timezone.utc)
+        story = lambda title, link: {"title": title, "link": link, "source": "x", "when": now}
+        club = [story(f"City preview {i}", f"c{i}") for i in range(40)]
+        his = [story("Haaland may be rested, says Maresca", "h1"), story("Doku wins it for City", "h2"),
+               story("City preview 0", "h3")]
+        with mock.patch.object(team_news, "_rss", side_effect=[club, [], his, []]) as rss:
+            hs = team_news.headlines("Man City", [{"player_id": 411, "known_as": "Haaland"},
+                                                  {"player_id": 426, "known_as": "B.Fernandes"}, {"player_id": 1}])
+        links = [h["link"] for h in hs]
+        self.assertEqual(len(links), team_news.HEADLINES_PER_CLUB + 1)     # the club's own, plus his
+        self.assertIn("h1", links)
+        self.assertNotIn("h2", links)                                      # doesn't name him
+        self.assertIn("rested", rss.call_args_list[2].args[0])
+        self.assertIn("%22Fernandes%22", rss.call_args_list[3].args[0])    # no initial
+        self.assertEqual(rss.call_count, 4)                                # no name, no search
+
+    def test_the_name_he_goes_by_counts_as_naming_him(self):
+        h = {"title": "Silva ruled out for Bournemouth", "link": "https://x/y", "source": "BBC",
+             "when": datetime.now(timezone.utc)}
+        full = "António João Pereira de Albuquerque Tavares da Silva"
+        raw = json.dumps({"players": [{"player_id": 566, "name": full, "club": "Bournemouth", "status": "out",
+                                       "start_chance": 0, "reason": "out", "source_id": "A1"}]})
+        read = lambda known: team_news._cite(team_news.parse(raw, {566}), raw, {"A1": h}, known)
+        self.assertEqual(read({})[0]["status"], "no_news")                 # his name is cut before "Silva"
+        items = read({566: "Silva"})
+        self.assertEqual(items[0]["status"], "out")
+        rows = pd.DataFrame({"player_id": [566], "gw": [18], "chance_of_playing": [None]})
+        self.assertEqual([a["player_id"] for a in team_news.apply(rows, {"items": items}, 18)], [566])
+        self.assertTrue(team_news._names_him("Gross a doubt for Spurs trip", "Groß"))
+
     def test_no_key_means_no_call(self):
         with mock.patch.dict("os.environ", {}, clear=True), \
              mock.patch.object(team_news, "fetch") as fetch, \
