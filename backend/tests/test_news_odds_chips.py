@@ -425,6 +425,29 @@ class TeamNews(unittest.TestCase):
         self.assertEqual(self._one("rotation_risk", "Gabriel may be rested", before, kickoff)["status"],
                          "rotation_risk")
 
+    def test_doubtful_needs_a_fitness_problem(self):
+        now = datetime.now(timezone.utc)
+        read = lambda title: self._one("doubtful", title, now)
+        rest = read("City dealt Gabriel concern ahead of Everton clash")
+        self.assertEqual((rest["status"], rest["source_url"]), ("rotation_risk", "https://x/y"))
+        for title in ("Gabriel a doubt for Fulham", "Arsenal injury update: Gabriel latest",
+                      "Arteta on whether Gabriel will be fit"):
+            self.assertEqual(read(title)["status"], "doubtful", title)
+
+    def test_a_failed_group_gets_one_more_try(self):
+        clubs = [{"club": c, "fixture": "f", "players": []} for c in ("A", "B", "C", "D")]
+        with mock.patch.object(team_news, "headlines", return_value=[]), \
+             mock.patch.object(team_news.time, "sleep"), \
+             mock.patch.object(team_news, "_call_gemini",
+                               side_effect=[RuntimeError("503"), '{"players": []}', '{"players": []}']) as call:
+            news = team_news.fetch(clubs, 18, "d")
+        self.assertEqual((news["errors"], news["failed_clubs"], call.call_count), ([], [], 3))
+        with mock.patch.object(team_news, "headlines", return_value=[]), \
+             mock.patch.object(team_news.time, "sleep"), \
+             mock.patch.object(team_news, "_call_gemini", side_effect=RuntimeError("503")) as call:
+            news = team_news.fetch(clubs, 18, "d")
+        self.assertEqual((len(news["errors"]), news["failed_clubs"], call.call_count), (2, ["A", "B", "C", "D"], 4))
+
     def test_expected_to_start_needs_a_headline_that_says_so(self):
         now = datetime.now(timezone.utc)
         read = lambda title: self._one("expected_to_start", title, now)["status"]

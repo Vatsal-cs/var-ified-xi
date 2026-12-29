@@ -102,6 +102,7 @@ def _host(url: str) -> str:
 NEWS_DAYS = 6
 HEADLINES_PER_CLUB = 25
 HEADLINES_PER_PLAYER = 10
+RETRY_WAIT = 60                 # seconds before a failed club group's second try
 QUERY = '"{club}" (injury OR injured OR "team news" OR fitness OR doubt OR "ruled out" OR suspended OR "press conference") when:{days}d'
 # Each player that matters is searched for by name too. Before GW18 2026-27
 # City's 25 newest headlines were previews and TV guides, so a week of "Haaland
@@ -271,6 +272,9 @@ def _call_gemini(prompt: str) -> str:
 PROMPT_VERSION = 4
 SAYS_HE_STARTS = re.compile(r"\b(start\w*|return\w*|back|available|fit|line-?ups?|xi|leads|cleared|ready|"
                             r"recover\w*|better)\b")
+A_FITNESS_PROBLEM = re.compile(r"\b(injur\w*|doubt\w*|fit|fitness|knock\w*|ill|illness|unwell|sick\w*|virus|hamstring|"
+                               r"muscle|muscular|ankle|knee|groin|calf|thigh|foot|shoulder|concussion|strain\w*|"
+                               r"scan\w*|limp\w*|pain|surgery|hurt|issue)\b")
 _LETTERS = str.maketrans({"ß": "ss", "ø": "o", "æ": "ae", "đ": "d", "ð": "d", "ł": "l"})
 
 
@@ -303,7 +307,10 @@ def _cite(items: list, raw: str, index: dict, players: dict | None = None) -> li
         for rest of the season" came with a December 2026 date and was a story
         from April 2025, republished; he had played 90 minutes the next day.
       * "expected to start" needs a headline that says so (SAYS_HE_STARTS), not
-        any mention of him: an interview came back as one."""
+        any mention of him: an interview came back as one.
+    And "doubtful" with no fitness problem in the headline is rotation_risk,
+    which is shown and changes nothing: "City dealt Haaland concern" was him
+    missing from a training video, and came back as either on different runs."""
     cited = {}
     try:
         for p in _json_from(raw).get("players", []):
@@ -326,6 +333,8 @@ def _cite(items: list, raw: str, index: dict, players: dict | None = None) -> li
             logger.warning("Team news: %s dropped for %s. %s: %r", it["status"], it["name"], why, h["title"][:80])
             it.update(status="no_news", start_chance=None, reason=f"{why}: {h['title'][:90]}")
             h = None
+        elif h and it["status"] == "doubtful" and not A_FITNESS_PROBLEM.search(_fold(h["title"])):
+            it["status"] = "rotation_risk"
         it["source_url"] = h["link"] if h else None
         it["source_date"] = h["when"].date().isoformat() if h else None
         it["source_title"] = h["title"][:140] if h else None
@@ -379,29 +388,37 @@ def fetch(clubs: list, gameweek: int, deadline: str) -> dict:
     """clubs: [{"club", "fixture", "players": [{player_id, name, known_as, position,
     last_played: the kickoff of the last match he appeared in}]}]."""
     known = {p["player_id"]: p for c in clubs for p in c["players"]}
-    items, errors, failed = [], [], []
-    for i in range(0, len(clubs), CLUBS_PER_CALL):
-        chunk = clubs[i:i + CLUBS_PER_CALL]
-        try:
-            numbered, index = {}, {}
-            for ci, c in enumerate(chunk):
-                hs = headlines(c["club"], c["players"])
-                numbered[c["club"]] = [(f"{chr(65 + ci)}{k + 1}", h) for k, h in enumerate(hs)]
-                index.update(dict(numbered[c["club"]]))
-            raw = _call_gemini(_prompt_headlines(chunk, gameweek, deadline, numbered))
+    chunks = [clubs[i:i + CLUBS_PER_CALL] for i in range(0, len(clubs), CLUBS_PER_CALL)]
+    items, failed = [], {}                               # failed: {chunk number: what went wrong}
+    # A group that fails is tried once more at the end: the free models are
+    # often busy for a minute, and the last read before a deadline has no next run.
+    for attempt in (1, 2):
+        for n, chunk in enumerate(chunks):
+            if attempt == 2 and n not in failed:
+                continue
+            if attempt == 2:
+                time.sleep(RETRY_WAIT)
             try:
-                items += _cite(parse(raw, set(known)), raw, index, known)
-            except ValueError:
-                logger.warning("Team news reply not readable; it began: %r", raw[:300])
-                raise
-            time.sleep(5)                                # stay inside the free per-minute limit
-        except Exception as e:                       # one club group failing isn't fatal
-            errors.append(f"{', '.join(c['club'] for c in chunk)}: {e}")
-            failed += [c["club"] for c in chunk]
-            logger.warning("Team news for %s failed: %s", [c["club"] for c in chunk], e)
+                numbered, index = {}, {}
+                for ci, c in enumerate(chunk):
+                    hs = headlines(c["club"], c["players"])
+                    numbered[c["club"]] = [(f"{chr(65 + ci)}{k + 1}", h) for k, h in enumerate(hs)]
+                    index.update(dict(numbered[c["club"]]))
+                raw = _call_gemini(_prompt_headlines(chunk, gameweek, deadline, numbered))
+                try:
+                    items += _cite(parse(raw, set(known)), raw, index, known)
+                except ValueError:
+                    logger.warning("Team news reply not readable; it began: %r", raw[:300])
+                    raise
+                failed.pop(n, None)
+                time.sleep(5)                            # stay inside the free per-minute limit
+            except Exception as e:                       # one club group failing isn't fatal
+                failed[n] = e
+                logger.warning("Team news for %s failed: %s", [c["club"] for c in chunk], e)
     return {"gameweek": gameweek, "fetched_at": _now().isoformat(), "model": model_name(),
-            "prompt_version": PROMPT_VERSION,
-            "clubs": [c["club"] for c in clubs], "items": items, "errors": errors, "failed_clubs": failed}
+            "prompt_version": PROMPT_VERSION, "clubs": [c["club"] for c in clubs], "items": items,
+            "errors": [f"{', '.join(c['club'] for c in chunks[n])}: {e}" for n, e in failed.items()],
+            "failed_clubs": [c["club"] for n in failed for c in chunks[n]]}
 
 
 def load_cached(gameweek: int) -> dict | None:
