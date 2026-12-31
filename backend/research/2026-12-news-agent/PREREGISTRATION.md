@@ -61,3 +61,54 @@ Two fixes to the reader's own rules, from GW19's first read:
   is a doubt at 75%, FPL's own level for a slight one.
 - "Expected to start" must be newer than his last match: the line-up for the
   match just played came back as news about the next one.
+
+## Result of the first replay (2026-12-30): FAIL, stays in shadow
+53 cases, 12 started. Brier: reader 0.174, agent 0.147, a difference of
+-0.027 [-0.056, -0.001]. It made only 5 calls milder (3 started), short of the
+8 the bar needs. Every case is in `results/gw9-17.json`.
+
+What it showed, after the fact, so not a result: the calls it wanted to make
+harsher, which the rules threw away, were right 5 times in 5 ("doubtful" where
+the manager had already ruled him out for weeks). With no rules at all its
+Brier was 0.090.
+
+## Second test, written before it is run
+What changes:
+- It may also make a call harsher, to "out" only, and only on a cited headline
+  that names him, says he's out, banned or missing, and is newer than his last
+  match.
+- Where it agrees that a player is doubtful, its own chance replaces the
+  reader's.
+- The replay now names the next opponent and kickoff, as live reads do. Without
+  it, a one-match ban already served read as a ban for the next match.
+
+Data: GW5-8, never replayed before. Same players, same reader, same seed, every
+flagged case.
+
+The bar, all three:
+1. at least 20 cases;
+2. a lower Brier score than the reader's;
+3. of the calls whose chance it moved by 15 points or more, more moved toward
+   what happened than away from it.
+Pass: the agent acts on live calls. Fail: it stays in shadow, and the next test
+is the live calls it makes from GW19 on, once there are 30.
+
+A small test: about 25 cases can show it isn't doing harm, not how much it
+helps. Both replays will be reported together.
+
+## Result of the second replay (2026-12-30): FAIL, stays in shadow
+30 cases, 8 started. Brier: reader 0.161, agent 0.176, a difference of +0.015
+[-0.026, +0.058]. It moved 7 calls by 15 points or more, 3 of them toward what
+happened. Every case is in `results/gw5-8.json`.
+
+The gain in the first replay did not hold up. The one costly mistake was
+putting Munoz from "out" back to 50% on a story that
+only said he had missed training; he didn't start. The
+calls it ruled out were right (1 in 1), and the headline rule stopped two more
+that were also right.
+
+As written above, the next test is its live calls from GW19 on, once there are
+30. No more replays on these weeks.
+
+After this replay, one small fix: when it asks to open a story that can't be
+opened, it now opens one that can.

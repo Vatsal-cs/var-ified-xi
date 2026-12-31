@@ -90,6 +90,7 @@ const P = {
   upside: { plan: c("b53f571", "2026-11-01T12:16:03-06:00"), result: c("59f336d", "2026-11-01T13:11:22-06:00") },
   earlyHits: { plan: c("652ddfe", "2026-10-26T15:30:13-06:00"), result: c("2a74d6f", "2026-10-26T16:05:37-06:00") },
   teamNews: { plan: c("0774190", "2026-10-14T19:15:53-06:00") },
+  newsAgent: { plan: c("545e499", "2026-12-30T21:49:06-06:00"), result: c("19b5af0", "2026-12-30T22:50:12-06:00") },
   chipTiming: { plan: c("a1211d4", "2026-11-15T08:49:49-06:00"), result: c("c525f8a", "2026-11-15T19:17:20-06:00") },
   freeHitBlank: { plan: c("09ad754", "2026-11-15T19:21:38-06:00"), result: c("e3600bc", "2026-11-15T20:56:44-06:00") },
   pointsByPart: { plan: c("57e84ca", "2026-11-21T14:35:31-06:00"), result: c("55ac535", "2026-11-21T15:20:38-06:00") },
@@ -651,6 +652,13 @@ export const LAB_CHECKS: LabCheck[] = [
     result:
       "There are no archived press conferences, so it can't be backtested. \"Out\" calls must be right 85% of the time to stay on, and rotation calls must be right 60% of the time over 30 checks before they change anything. Verdict at the gameweek 19 deadline.",
     proof: P.teamNews,
+  },
+  {
+    title: "Does an AI agent that checks the news reader's doubtful calls get more of them right?",
+    outcome: "Failed twice, watch-only",
+    result:
+      "It searches again, opens stories and gives its own chance that a player starts. On 53 past calls it was more accurate than the reader (Brier score 0.147 against 0.174; lower is better) but missed one part of its pass mark. On 30 calls it hadn't seen, it was no better (0.176 against 0.161). It keeps running without touching the picks, and its next 30 live calls are the third test.",
+    proof: P.newsAgent,
   },
 ];
 

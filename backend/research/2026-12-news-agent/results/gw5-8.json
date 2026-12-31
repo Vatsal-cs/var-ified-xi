@@ -1,0 +1,1216 @@
+[
+ {
+  "gw": 7,
+  "name": "Branthwaite",
+  "club": "Everton",
+  "read": "doubtful",
+  "headline": "Everton vs Chelsea: Predicted Line-Up | Branthwaite, Mykolenko face fitness tests - Royal Blue Mersey",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Branthwaite faces a fitness test before Chelsea, but has started every recent match and no definitive manager quote rules him out.",
+  "trail": [
+   {
+    "chance": 75,
+    "belief": "Branthwaite faces a fitness test ahead of Chelsea according to a predicted line-up report, but has played 90 mins consistently.",
+    "unsure": "Whether he passed the fitness test and is deemed fit to start.",
+    "move": "search",
+    "detail": "Everton Branthwaite fitness test Chelsea manager press conference",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Branthwaite faces a fitness test per predicted line-up reports, but has played every minute recently.",
+    "unsure": "Whether he passed the fitness test.",
+    "move": "search",
+    "detail": "David Moyes Everton press conference Chelsea Branthwaite injury",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Branthwaite faces a fitness test before Chelsea, but has started every recent match and no definitive manager quote rules him out.",
+    "unsure": "Whether he passes the fitness test.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.75
+ },
+ {
+  "gw": 5,
+  "name": "João Pedro",
+  "club": "Chelsea",
+  "read": "doubtful",
+  "headline": "Joao Pedro out of Brazil squad with injury, ‘possibility’ he plays for Chelsea vs. Brentford - The Athletic - The New York Times",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Manager Xabi Alonso spoke about Joao Pedro's injury, but need his exact words to judge.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Manager's quote needed to clarify if injury keeps him out vs Brentford after missing Brazil squad.",
+    "unsure": "What Maresca said about his fitness.",
+    "move": "search",
+    "detail": "Enzo Maresca Joao Pedro injury Brentford",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Joao Pedro missed the Brazil squad and missed training, but there is still a possibility he plays. Need Maresca's exact words.",
+    "unsure": "What Enzo Maresca said about Joao Pedro's fitness for Brentford.",
+    "move": "search",
+    "detail": "Enzo Maresca Joao Pedro press conference Brentford injury",
+    "result": "3 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Manager Xabi Alonso spoke about Joao Pedro's injury, but need his exact words to judge.",
+    "unsure": "What did Xabi Alonso say about Joao Pedro's fitness in his press conference?",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 5,
+  "name": "Mendy",
+  "club": "Hull City",
+  "read": "doubtful",
+  "headline": "Hull City injury latest as updates given on Mendy, Hughes, Targett and Morita - Hull Live",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "unresolved",
+  "status": "out",
+  "belief": "Manager Sergej Jakirovic confirmed Mendy is ruled out of the Newcastle trip with an injury.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Mendy is flagged as doubtful in S1, but we need the specific manager's update from Hull Live to confirm his status.",
+    "unsure": "What the manager said about Mendy's fitness in S1.",
+    "move": "search",
+    "detail": "Nobel Mendy Hull City manager injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Sergej Jakirovic confirmed Mendy is ruled out of the Newcastle trip with an injury.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.5
+ },
+ {
+  "gw": 7,
+  "name": "Mendy",
+  "club": "Hull City",
+  "read": "out",
+  "headline": "Hull City Without Nine Players for Fulham Trip as Mendy and Targett Sidelined - 懂球帝",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Mendy is sidelined and will miss the Fulham trip according to team news.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Hull City manager or reports state Mendy is sidelined and will miss the Fulham trip.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Nobel Mendy Hull City manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Mendy is sidelined and will miss the Fulham trip according to team news.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 7,
+  "name": "Szoboszlai",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Dominik Szoboszlai injury: Liverpool vice-captain “hopeful” over return - This Is Anfield",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 31,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Manager Andoni Iraola refused to rule out Szoboszlai for Brentford, but he remains a doubt after recent injury issues.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Szoboszlai is hopeful over a return from injury ahead of the Brentford match, but his exact status remains uncertain.",
+    "unsure": "What the manager said about his fitness in the latest press conference.",
+    "move": "search",
+    "detail": "Arne Slot Dominik Szoboszlai Brentford press conference injury",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Szoboszlai is hopeful over a return from injury ahead of Brentford, but updated manager quotes from the press conference are needed.",
+    "unsure": "What manager Andoni Iraola precisely said about Szoboszlai's fitness in the latest press conference.",
+    "move": "search",
+    "detail": "Andoni Iraola Dominik Szoboszlai press conference Brentford injury",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Szoboszlai is hopeful to return, but we need to check the official manager quotes from the press conference.",
+    "unsure": "What manager Andoni Iraola precisely said in the latest press conference.",
+    "move": "search",
+    "detail": "Andoni Iraola Dominik Szoboszlai press conference Brentford team news",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Manager Andoni Iraola refused to rule out Szoboszlai for Brentford, but he remains a doubt after recent injury issues.",
+    "unsure": "Exact starting lineup confirmation from the press conference details.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 5,
+  "name": "Amenda",
+  "club": "Coventry City",
+  "read": "doubtful",
+  "headline": "Frank Lampard waits on Aurele Amenda calf scan - Coventry Telegraph",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "unresolved",
+  "status": "out",
+  "belief": "Manager Frank Lampard confirmed Amenda is missing the Forest clash due to a calf injury and awaits scan results.",
+  "trail": [
+   {
+    "chance": 25,
+    "belief": " Lampard stated Amenda is awaiting a calf scan after picking up an issue, making him a major doubt for the Nottingham Forest match.",
+    "unsure": "The exact results of the calf scan and Lampard's final squad confirmation.",
+    "move": "search",
+    "detail": "Aurèle Amenda Coventry City manager injury update",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Frank Lampard confirmed Amenda is missing the Forest clash due to a calf injury and awaits scan results.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.5
+ },
+ {
+  "gw": 7,
+  "name": "Mykolenko",
+  "club": "Everton",
+  "read": "doubtful",
+  "headline": "Everton vs Chelsea: Predicted Line-Up | Branthwaite, Mykolenko face fitness tests - Royal Blue Mersey",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "unresolved",
+  "status": "doubtful",
+  "belief": "Moyes gave updates on Mykolenko ahead of Chelsea. Though facing tests, he has played 90 mins consistently recently.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Mykolenko faces a fitness test according to a predicted line-up report.",
+    "unsure": "Whether he passed the fitness test and is deemed fit to start.",
+    "move": "search",
+    "detail": "Vitalii Mykolenko Everton manager press conference Chelsea injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Moyes gave updates on Mykolenko ahead of Chelsea. Though facing tests, he has played 90 mins consistently recently.",
+    "unsure": "Exact quotes from Moyes on whether he passed the fitness test.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.5
+ },
+ {
+  "gw": 7,
+  "name": "Mainoo",
+  "club": "Man Utd",
+  "read": "doubtful",
+  "headline": "Man Utd predicted XI vs. Leeds: Four changes with Mainoo & Shaw among doubts - 3 Added Minutes",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Carrick's press conference update doesn't rule Mainoo out, though he remains listed as a minor doubt in some predicted XIs.",
+  "trail": [
+   {
+    "chance": 75,
+    "belief": "Mainoo is listed among doubts in a predicted XI piece, but has played heavily recently and no manager quotes confirm an injury.",
+    "unsure": "Need manager press conference quotes for confirmation.",
+    "move": "search",
+    "detail": "Man Utd manager press conference team news Leeds Mainoo",
+    "result": "5 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Mainoo is listed as a doubt in a predicted XI piece, but utdreport mentions players returning and no direct manager quote confirms injury.",
+    "unsure": "Exact manager quotes on Mainoo's fitness.",
+    "move": "search",
+    "detail": "Michael Carrick press conference Leeds Mainoo injury team news",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Carrick's press conference update doesn't rule Mainoo out, though he remains listed as a minor doubt in some predicted XIs.",
+    "unsure": "Exact manager quotes on Mainoo specifically.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.75
+ },
+ {
+  "gw": 7,
+  "name": "Haaland",
+  "club": "Man City",
+  "read": "rotation_risk",
+  "headline": "Man City injury news: Erling Haaland among stars needing “rest” as Enzo Maresca offers update before Ipswich - Sports Mole",
+  "reader": 0.75,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "milder",
+  "status": "expected_to_start",
+  "belief": "Haaland is a regular starter. Manager hints at rotation after heavy games, but no explicit benching confirmed.",
+  "trail": [
+   {
+    "chance": 85,
+    "belief": "Haaland is a regular starter. The headline mentions needing rest, but Enzo Maresca is Chelsea's manager, not Man City's.",
+    "unsure": "What Pep Guardiola actually said.",
+    "move": "search",
+    "detail": "Guardiola Haaland Ipswich rest press conference",
+    "result": "3 new stories"
+   },
+   {
+    "chance": 85,
+    "belief": "Haaland is a regular starter. Manager hints at rotation after heavy games, but no explicit benching confirmed.",
+    "unsure": "Exact starting lineup confirmation.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.85,
+  "agent": 0.85
+ },
+ {
+  "gw": 7,
+  "name": "Shaw",
+  "club": "Man Utd",
+  "read": "doubtful",
+  "headline": "Man Utd predicted XI vs. Leeds: Four changes with Mainoo & Shaw among doubts - 3 Added Minutes",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "unresolved",
+  "status": "doubtful",
+  "belief": "Shaw was listed as a doubt in a predicted XI, but Carrick's press conference notes don't confirm any new injury setback. Recent history shows regular starts.",
+  "trail": [
+   {
+    "chance": 75,
+    "belief": "Shaw is listed as a doubt in a predicted XI piece without a direct manager quote confirming injury, and he has a recent history of starting.",
+    "unsure": "What manager Erik ten Hag said about Shaw's fitness in the press conference.",
+    "move": "search",
+    "detail": "Man Utd manager press conference Luke Shaw Leeds injury",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Shaw was listed as a doubt in a predicted XI, but Carrick's press conference notes don't confirm any new injury setback. Recent history shows regular starts.",
+    "unsure": "Exact details on Shaw from Michael Carrick's press conference transcript.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.5
+ },
+ {
+  "gw": 5,
+  "name": "Elanga",
+  "club": "Newcastle",
+  "read": "out",
+  "headline": "Anthony Elanga Set To Miss 6-8 Weeks With Hamstring Muscles Injury - Yahoo Sports",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Elanga is set to miss 6-8 weeks with a hamstring injury, confirmed by manager Matthias Jaissle's squad crisis updates.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Elanga is set to miss 6-8 weeks with a hamstring injury according to reports.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Anthony Elanga Newcastle manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Elanga is set to miss 6-8 weeks with a hamstring injury, confirmed by manager Matthias Jaissle's squad crisis updates.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 7,
+  "name": "Gibbs-White",
+  "club": "Nott'm Forest",
+  "read": "doubtful",
+  "headline": "Nottingham Forest vs. Arsenal: Morgan Gibbs-White faces late fitness test for hosts - ESPN",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Manager Oliver Glasner confirms Gibbs-White faces a late fitness test, making him a doubt to face Arsenal.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Gibbs-White faces a late fitness test for the Arsenal match according to ESPN.",
+    "unsure": "Whether he passes the fitness test and starts.",
+    "move": "search",
+    "detail": "Morgan Gibbs-White Nottm Forest Arsenal injury update manager",
+    "result": "3 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Gibbs-White faces a late fitness test for the Arsenal match after picking up a minor doubt.",
+    "unsure": "Whether he passes the fitness test and is named in the starting lineup.",
+    "move": "search",
+    "detail": "Nottingham Forest manager press conference Morgan Gibbs-White Arsenal",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Gibbs-White faces a late fitness test for the Arsenal match with a minor doubt, keeping his starting status uncertain.",
+    "unsure": "Whether he passes the fitness test in time for Sunday's match.",
+    "move": "search",
+    "detail": "Oliver Glasner Morgan Gibbs-White fitness test Arsenal press conference",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Gibbs-White faces a late fitness test for the Arsenal match, creating uncertainty over his starting spot.",
+    "unsure": "Whether he passes the late fitness test to start.",
+    "move": "search",
+    "detail": "Oliver Glasner Morgan Gibbs-White press conference update Arsenal",
+    "result": "3 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Manager Oliver Glasner confirms Gibbs-White faces a late fitness test, making him a doubt to face Arsenal.",
+    "unsure": "Whether he passes the late fitness test.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 6,
+  "name": "Scott",
+  "club": "Bournemouth",
+  "read": "out",
+  "headline": "'A big loss!' - Marco Rose confirms huge Alex Scott injury blow as Thomas Tuchel apologises over England duty setback - Goal.com",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Marco Rose confirmed a huge injury blow, ruling Alex Scott out for the Chelsea match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager Marco Rose confirmed a huge injury blow, ruling Alex Scott out.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Alex Scott Bournemouth manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Marco Rose confirmed a huge injury blow, ruling Alex Scott out for the Chelsea match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 8,
+  "name": "Munoz",
+  "club": "Liverpool",
+  "read": "out",
+  "headline": "Liverpool injury update as Bradley Barcola and Victor Munoz miss training - Liverpool.com",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "milder",
+  "status": "doubtful",
+  "belief": "Munoz missed training on 21 Oct. Without manager press conference quotes on his fitness before the deadline, his status remains uncertain.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Munoz missed training yesterday according to S1. Need manager's press conference quotes to confirm availability.",
+    "unsure": "What Klopp or the Liverpool manager said about Munoz's fitness for Brighton.",
+    "move": "search",
+    "detail": "Victor Munoz Liverpool manager press conference Brighton",
+    "result": "1 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Munoz missed training yesterday. Need manager's press conference quotes to confirm availability for Brighton.",
+    "unsure": "What the Liverpool manager said about Munoz's fitness for Brighton.",
+    "move": "search",
+    "detail": "Liverpool manager press conference Victor Munoz Brighton",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Munoz missed training yesterday. Need manager's press conference quotes to confirm availability for Brighton.",
+    "unsure": "What the Liverpool manager said about Munoz's fitness for Brighton.",
+    "move": "search",
+    "detail": "Liverpool manager press conference Victor Munoz Brighton injury update",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Munoz missed training yesterday. Need manager's press conference quotes to confirm availability for Brighton.",
+    "unsure": "What the Liverpool manager said about Munoz's fitness for Brighton.",
+    "move": "search",
+    "detail": "Liverpool manager press conference transcript Victor Munoz Brighton",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Munoz missed training yesterday. Need manager's press conference quotes to confirm availability for Brighton.",
+    "unsure": "What the Liverpool manager said about Munoz's fitness for Brighton.",
+    "move": "search",
+    "detail": "Slot press conference Liverpool Brighton Munoz injury",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Munoz missed training on 21 Oct. Without manager press conference quotes on his fitness before the deadline, his status remains uncertain.",
+    "unsure": "Whether the manager said Munoz is fit to face Brighton.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 8,
+  "name": "Barcola",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Bradley Barcola gives Andoni Iraola fitness concern as Victor Munoz misses Liverpool training - Liverpool Echo",
+  "reader": 0.25,
+  "started": 1,
+  "minutes": 76,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Barcola is a fitness concern under Iraola per S1, but direct press conference quotes are unavailable.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Barcola is a fitness concern under manager Andoni Iraola heading into the Brighton match according to the Liverpool Echo.",
+    "unsure": "What Andoni Iraola said in his pre-match press conference about Barcola's availability.",
+    "move": "search",
+    "detail": "Bradley Barcola Andoni Iraola press conference Liverpool Brighton",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Barcola is a fitness concern under manager Andoni Iraola heading into the Brighton match.",
+    "unsure": "Need to know what Andoni Iraola said in his pre-match press conference about Barcola.",
+    "move": "search",
+    "detail": "Bradley Barcola Andoni Iraola press conference Liverpool Brighton",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Barcola is a fitness concern under Iraola according to recent reports, but exact press conference quotes are missing.",
+    "unsure": "Need direct confirmation from manager Andoni Iraola on Barcola's availability for Brighton.",
+    "move": "search",
+    "detail": "Bradley Barcola Andoni Iraola Brighton press conference",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Barcola is a fitness concern under Iraola according to S1, but exact press conference quotes are missing.",
+    "unsure": "Need direct confirmation from manager Andoni Iraola on Barcola's availability for Brighton.",
+    "move": "search",
+    "detail": "Bradley Barcola Andoni Iraola press conference Liverpool Brighton",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Barcola is a fitness concern under Iraola per S1, but direct press conference quotes are unavailable.",
+    "unsure": "Need direct confirmation from manager Andoni Iraola on Barcola's availability.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 8,
+  "name": "Saka",
+  "club": "Arsenal",
+  "read": "doubtful",
+  "headline": "Arsenal boss Mike Arteta concerned over Bukayo Saka’s quad injury - East Renfrewshire News",
+  "reader": 0.25,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Arteta expressed concern over Saka's quad injury after the Bayern match. Still awaiting definitive pre-Everton press conference update.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Manager Mike Arteta expressed concern over a quad injury. Need to check if he has been ruled out or is fit.",
+    "unsure": "Arteta's latest press conference update on Saka's fitness.",
+    "move": "search",
+    "detail": "Bukayo Saka Mike Arteta injury update Everton",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Manager Mike Arteta expressed concern over a quad injury after the Bayern match. Waiting for pre-Everton press conference update.",
+    "unsure": "Arteta's latest press conference update on Saka's fitness.",
+    "move": "search",
+    "detail": "Bukayo Saka Mike Arteta press conference Everton injury",
+    "result": "1 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Boss Mike Arteta expressed concern over a quad injury after the Bayern match. Waiting for pre-Everton press conference update.",
+    "unsure": "Arteta's latest press conference update on Saka's fitness.",
+    "move": "search",
+    "detail": "Bukayo Saka Mike Arteta press conference Everton injury",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Arteta expressed concern over Saka's quad injury after the Bayern match. Still waiting for definitive pre-Everton press conference update.",
+    "unsure": "Arteta's latest press conference update on Saka's fitness.",
+    "move": "search",
+    "detail": "Bukayo Saka Mike Arteta press conference injury Everton",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Arteta expressed concern over Saka's quad injury following the Bayern match. Still awaiting pre-Everton press conference update.",
+    "unsure": "Arteta's latest press conference update on Saka's fitness.",
+    "move": "search",
+    "detail": "Bukayo Saka Mike Arteta press conference Everton",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Arteta expressed concern over Saka's quad injury after the Bayern match. Still awaiting definitive pre-Everton press conference update.",
+    "unsure": "Arteta's latest press conference update on Saka's fitness.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 6,
+  "name": "Fatawu",
+  "club": "Ipswich Town",
+  "read": "out",
+  "headline": "What O'Neil had to say about Palacios' fitness and who replaces suspended Fatawu - https://www.kingsofanglia.com/",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager O'Neil confirmed Fatawu is suspended for this match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager O'Neil confirmed Fatawu is suspended for this match.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Abdul Fatawu Ipswich Town manager injury update",
+    "result": "6 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager O'Neil confirmed Fatawu is suspended for this match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 6,
+  "name": "Mykolenko",
+  "club": "Everton",
+  "read": "rotation_risk",
+  "headline": "Everton lineup vs. Hull City: Predicted XI for Premier League clash as David Moyes waits on Vitaliy Mykolenko - Sports Mole",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "milder",
+  "status": "expected_to_start",
+  "belief": "Moyes has provided updates and double injury boosts, and Mykolenko has played 90 mins in 5 straight games.",
+  "trail": [
+   {
+    "chance": 75,
+    "belief": "Mykolenko has played 90 mins in his last 5 games. David Moyes awaits on him, but no injury news has been confirmed.",
+    "unsure": "What David Moyes specifically said about Mykolenko's fitness.",
+    "move": "search",
+    "detail": "Vitaliy Mykolenko David Moyes Hull City injury update",
+    "result": "6 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Moyes has provided updates and double injury boosts, and Mykolenko has played 90 mins in 5 straight games.",
+    "unsure": "Exact details of Moyes's comments on Mykolenko's fitness.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.75
+ },
+ {
+  "gw": 8,
+  "name": "Okafor",
+  "club": "Leeds",
+  "read": "rotation_risk",
+  "headline": "Leeds United predicted XI vs Sunderland - Noah Okafor to be axed in rare Daniel Farke change - MOT Leeds News",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 25,
+  "verdict": "unresolved",
+  "status": "expected_to_start",
+  "belief": "Okafor has been a regular starter recently. S1 is just a website's predicted XI with no manager quotes. No actual news of an issue.",
+  "trail": [
+   {
+    "chance": 80,
+    "belief": "S1 is just a website's prediction of a rare Farke change, not quotes. Okafor has been starting regularly.",
+    "unsure": "What Daniel Farke said in his press conference.",
+    "move": "search",
+    "detail": "Daniel Farke press conference Noah Okafor Leeds Sunderland",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 80,
+    "belief": "S1 is just a website's predicted XI, not quotes from Daniel Farke. Okafor has been starting regularly.",
+    "unsure": "What Daniel Farke said in his press conference regarding team selection.",
+    "move": "search",
+    "detail": "Daniel Farke press conference Noah Okafor Sunderland",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 80,
+    "belief": "Okafor has been a regular starter recently. S1 is just a website's predicted XI with no manager quotes. No actual news of an issue.",
+    "unsure": "Whether Daniel Farke mentions any unexpected rotation in his press conference.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.8,
+  "agent": 0.5
+ },
+ {
+  "gw": 6,
+  "name": "Damsgaard",
+  "club": "Brentford",
+  "read": "doubtful",
+  "headline": "Brentford Predicted XI vs Aston Villa: Sangaré Could Return With Damsgaard a Doubt - roundtable.io",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Damsgaard is listed as a doubt in a predicted XI piece, and we lack recent manager quotes confirming fitness.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "S1 lists Damsgaard as a doubt for the match against Aston Villa, but we need more manager quotes to confirm.",
+    "unsure": "Exact manager quotes regarding Damsgaard's fitness status.",
+    "move": "search",
+    "detail": "Brentford manager press conference Mikkel Damsgaard Aston Villa",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Damsgaard is listed as a doubt in S1, but we lack direct manager quotes on his fitness. More searching is needed.",
+    "unsure": "Manager quotes regarding Mikkel Damsgaard's fitness for the Aston Villa match.",
+    "move": "search",
+    "detail": "Brentford manager press conference Mikkel Damsgaard Aston Villa fitness",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Damsgaard is labeled a doubt in a predicted XI piece (S1), but we have no direct manager quotes or definitive fitness news.",
+    "unsure": "Manager quotes regarding Mikkel Damsgaard's fitness for the Aston Villa match.",
+    "move": "search",
+    "detail": "Brentford manager press conference Mikkel Damsgaard Aston Villa update",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Damsgaard is listed as a doubt in a predicted XI piece, and we lack recent manager quotes confirming fitness.",
+    "unsure": "Manager quotes on Mikkel Damsgaard's fitness for Aston Villa.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 8,
+  "name": "Martinez",
+  "club": "Chelsea",
+  "read": "out",
+  "headline": "Emi Martinez shares injury update from hospital bed after undergoing surgery - The Independent",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Martinez underwent surgery for a broken jaw and is in the hospital, ruling him out.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Martinez underwent surgery after a hospital visit following an injury on 19 Oct, ruling him out.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Emiliano Martínez Romero Chelsea manager injury update",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Martinez underwent surgery for a broken jaw and is in the hospital, ruling him out.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 6,
+  "name": "Robinson",
+  "club": "Fulham",
+  "read": "doubtful",
+  "headline": "Arbeloa confirms Robinson injury scare in three-man Fulham update - London Evening Standard",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Arbeloa confirmed an injury scare and will make a late decision on Robinson's fitness for the Ipswich trip.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Arbeloa confirmed an injury scare for Robinson, leaving his availability doubtful for the Ipswich match.",
+    "unsure": "Whether Robinson has recovered enough from the injury scare to start.",
+    "move": "search",
+    "detail": "Antonee Robinson Fulham manager injury update",
+    "result": "5 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Arbeloa confirmed an injury scare and will make a late decision on Robinson's fitness for the Ipswich trip.",
+    "unsure": "Whether Robinson passed the late fitness test to start.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 6,
+  "name": "N.Williams",
+  "club": "Nott'm Forest",
+  "read": "doubtful",
+  "headline": "Neco Williams ruled a doubt for Crystal Palace vs Nottingham Forest clash - Metro.co.uk",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Williams is flagged as a doubt, but we need to read the specific reports detailing what the manager said to confirm his status.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Neco Williams is rated as doubtful for the Crystal Palace match based on Metro.co.uk reporting.",
+    "unsure": "Need to check quotes from Nottingham Forest manager regarding his exact fitness status.",
+    "move": "search",
+    "detail": "Neco Williams Nott'm Forest manager press conference Crystal Palace",
+    "result": "1 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Williams is listed as a doubt by Metro.co.uk, but need manager press conference quotes to confirm.",
+    "unsure": "What did the Nottingham Forest manager say about his fitness?",
+    "move": "search",
+    "detail": "Neco Williams Nott'm Forest manager press conference Crystal Palace injury",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Williams is flagged as a doubt by Metro, but we lack manager quotes from the press conference to confirm his status for Crystal Palace.",
+    "unsure": "What did the Nottingham Forest manager say in his latest press conference regarding Williams?",
+    "move": "search",
+    "detail": "Nottingham Forest manager press conference Neco Williams Crystal Palace",
+    "result": "3 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Williams is flagged as a doubt, but we need to read the specific reports detailing what the manager said to confirm his status.",
+    "unsure": "What did the manager say in the press conference regarding Williams' injury?",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 8,
+  "name": "Isak",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Liverpool boss Andoni Iraola admits Alexander Isak caution after injury - Liverpool.com",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 76,
+  "verdict": "unresolved",
+  "status": "expected_to_start",
+  "belief": "Iraola urged caution after an injury on 20 Oct, but he has recent minutes and no fresh update has ruled him out.",
+  "trail": [
+   {
+    "chance": 75,
+    "belief": "Iraola urged caution after an injury, but he has recent minutes and no fresh update has ruled him out since.",
+    "unsure": "Need to check if Iraola provided any updates in his pre-Brighton press conference.",
+    "move": "search",
+    "detail": "Alexander Isak Andoni Iraola Brighton press conference",
+    "result": "1 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Iraola urged caution after an injury on 20 Oct, but he has recent minutes and no fresh update has ruled him out.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.5
+ },
+ {
+  "gw": 8,
+  "name": "Maitland-Niles",
+  "club": "Everton",
+  "read": "doubtful",
+  "headline": "Ainsley Maitland-Niles' Arsenal return in doubt as Everton also face winger question - Liverpool Echo",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Missing training footage and a doubt raised, but no direct quotes from manager David Moyes confirming injury or absence.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Doubtful tag from Liverpool Echo regarding Arsenal return. Need manager's update.",
+    "unsure": "What Everton manager said about Maitland-Niles' fitness.",
+    "move": "search",
+    "detail": "Everton manager press conference Maitland-Niles Arsenal injury",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Doubtful tag from Liverpool Echo regarding Arsenal return and missed training footage, but manager press conference is needed.",
+    "unsure": "What Everton manager David Moyes said about Maitland-Niles' fitness for Arsenal.",
+    "move": "search",
+    "detail": "David Moyes press conference Maitland-Niles Arsenal injury",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Doubtful tag and missed training footage reported, but we still lack direct quotes from manager David Moyes.",
+    "unsure": "What David Moyes said in his press conference about Maitland-Niles' fitness.",
+    "move": "search",
+    "detail": "David Moyes press conference Maitland-Niles Arsenal",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Missed training reported and a doubt raised, but no direct quotes from manager David Moyes on his fitness have been found.",
+    "unsure": "What David Moyes said in his press conference regarding Maitland-Niles' availability.",
+    "move": "search",
+    "detail": "David Moyes press conference Maitland-Niles October 2026",
+    "result": "3 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Missing training footage and a doubt raised, but no direct quotes from manager David Moyes confirming injury or absence.",
+    "unsure": "What David Moyes said in his press conference regarding Maitland-Niles' availability.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 8,
+  "name": "Lukić",
+  "club": "Ipswich Town",
+  "read": "out",
+  "headline": "Sasa Lukic remains sidelined for Nottingham Forest clash - East Anglian Daily Times",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Gary O'Neil confirmed Sasa Lukic remains sidelined and will miss the Nottingham Forest clash.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "East Anglian Daily Times reports Sasa Lukic remains sidelined for the Nottingham Forest clash.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Saša Lukić Ipswich Town manager injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Gary O'Neil confirmed Sasa Lukic remains sidelined and will miss the Nottingham Forest clash.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 8,
+  "name": "Szoboszlai",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Dominik Szoboszlai return timeline revealed after hamstring injury - This Is Anfield",
+  "reader": 0.25,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "harsher",
+  "status": "out",
+  "belief": "Szoboszlai suffered a hamstring injury requiring a recovery timeline, with manager Andoni Iraola confirming the blow.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Szoboszlai is recovering from a hamstring injury according to recent reports.",
+    "unsure": "Need to know if he has returned to training or if the manager has ruled him out.",
+    "move": "search",
+    "detail": "Dominik Szoboszlai Liverpool manager press conference injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Szoboszlai is sidelined with a hamstring injury according to manager and club updates.",
+    "unsure": "Awaiting latest return to training or manager press conference update.",
+    "move": "search",
+    "detail": "Dominik Szoboszlai Andoni Iraola press conference Brighton",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Szoboszlai suffered a hamstring injury requiring a recovery timeline, with manager Andoni Iraola confirming the blow.",
+    "unsure": "Awaiting latest return to training or manager press conference update.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 6,
+  "name": "Jacquet",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "LFC fitness update: Alexander Isak, Cody Gakpo, Federico Chiesa and Jeremy Jacquet - Liverpool FC",
+  "reader": 0.75,
+  "started": 1,
+  "minutes": 87,
+  "verdict": "milder",
+  "status": "expected_to_start",
+  "belief": "Jacquet was reported training and manager Iraola's update suggests he is in contention to play against Man City.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Jacquet featured in a Liverpool fitness update, but the details are unknown without reading the source.",
+    "unsure": "What the fitness update says about Jacquet's availability.",
+    "move": "search",
+    "detail": "Jeremy Jacquet Liverpool manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Jacquet was reported training and manager Iraola's update suggests he is in contention to play against Man City.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.75
+ },
+ {
+  "gw": 6,
+  "name": "Isak",
+  "club": "Liverpool",
+  "read": "out",
+  "headline": "Alexander Isak and Cody Gakpo OUT vs. Man City – Confirmed - This Is Anfield",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Andoni Iraola confirmed Alexander Isak is out for the match against Man City.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "S1 confirms Isak is OUT vs. Man City.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Alexander Isak Liverpool manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Andoni Iraola confirmed Alexander Isak is out for the match against Man City.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 6,
+  "name": "Gakpo",
+  "club": "Liverpool",
+  "read": "out",
+  "headline": "Alexander Isak and Cody Gakpo OUT vs. Man City – Confirmed - This Is Anfield",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Club and multiple sources confirm Gakpo is out injured for the Man City match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "S1 claims Cody Gakpo is confirmed OUT vs. Man City.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Cody Gakpo Liverpool manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Club and multiple sources confirm Gakpo is out injured for the Man City match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ }
+]
