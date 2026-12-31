@@ -134,8 +134,10 @@ class Case:
         return f"{new} new stories"
 
     def read(self, story_id: str) -> str:
-        story = next((s for s in self.stories if s["id"] == story_id), None)
-        if not story or not story.get("opens") or not _allowed(story["link"]):
+        can = [s for s in self.stories if s.get("opens") and s["text"] is None]
+        # It often names one that can't be opened next to one that can.
+        story = next((s for s in can if s["id"] == story_id), can[0] if can else None)
+        if not story or not _allowed(story["link"]):
             return "that story can't be opened"
         try:
             r = team_news._feeds.get(story["link"], timeout=20)
@@ -144,7 +146,7 @@ class Case:
             return "that story didn't load"
         story["text"] = _text_about(r.text, self.about_him)
         story["names_him"] = story["names_him"] or bool(story["text"])
-        return "opened" if story["text"] else "it doesn't say anything about him"
+        return f"opened {story['id']}" if story["text"] else f"{story['id']} doesn't say anything about him"
 
     def moves(self, left: int) -> list:
         """What it may do next. It has to search before it decides: on its first

@@ -107,9 +107,9 @@ class Investigate(unittest.TestCase):
             case.read("S2")
             get.assert_not_called()
             ok.return_value = True
-            self.assertEqual(case.read("S2"), "opened")
+            self.assertEqual(case.read("S1"), "opened S2")    # S1 can't be, S2 can
             self.assertTrue(case.stories[1]["text"].startswith("Hill has a cut"))
-            self.assertEqual(case.read("S1"), "that story can't be opened")
+            self.assertEqual(case.read("S2"), "that story can't be opened")    # already read
 
 
 class Review(unittest.TestCase):
