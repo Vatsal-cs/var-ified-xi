@@ -25,17 +25,25 @@ export default function BenchStrip({
   bench,
   startingXi = [],
   scale = 1,
+  boosted = false,
 }: {
   bench: Player[];
   startingXi?: Player[];
   scale?: number;
+  /** Bench Boost this week: all four score, so the sub order and the
+   *  start-or-bench calls don't matter. */
+  boosted?: boolean;
 }) {
   return (
     <div>
       <p className="heading mb-3">
+        {boosted ? (
+          <>The bench <span className="text-pts">&middot; all four score with Bench Boost</span></>
+        ) : (
         <Term explain="If a starter doesn't play, FPL automatically subs in the first bench player who did — in this order. The reserve keeper can only ever replace the keeper. 'Beats X' is how often he'd outscore the starter he'd most plausibly replace (ties left out); between 40% and 60% the start/bench call is a coin flip.">
           The bench <span className="text-ink-400">&middot; in sub order</span>
         </Term>
+        )}
       </p>
       <div className="relative pt-1">
         <span aria-hidden className="absolute inset-x-3 top-1 h-[3px] rounded-full bg-ink-500/45" />
@@ -61,7 +69,7 @@ export default function BenchStrip({
               <span className="mt-0.5 text-[11px] text-ink-400">
                 {i + 1}. {p.position}
               </span>
-              <CloseCall player={p} xi={startingXi} scale={scale} />
+              {!boosted && <CloseCall player={p} xi={startingXi} scale={scale} />}
             </li>
           ))}
         </ol>

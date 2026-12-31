@@ -15,6 +15,7 @@ import { freeHitNow } from "@/lib/freeHit";
 import CaptainOdds from "./CaptainOdds";
 import TeamNews from "./TeamNews";
 import CoinFlips from "./CoinFlips";
+import { ChipLine } from "./ChipCall";
 import { CountUp, OnView, Tilt } from "./motion";
 import { pct } from "@/lib/odds";
 import { caps } from "@/lib/names";
@@ -288,6 +289,7 @@ export default function ThisWeek({ team }: { team: OptimizedTeam }) {
       <p className="mt-4 max-w-[46ch] animate-rise text-[17px] leading-relaxed text-ink-300" style={{ animationDelay: "0.1s" }}>
         {lede}
       </p>
+      {!fh && <ChipLine team={team} />}
       {checks.map((c) => (
         <p key={c.player_id} className="mt-2 max-w-[52ch] text-[13.5px] text-warn">
           Worth a second look: {c.name} &mdash; {c.flags.join("; ")}

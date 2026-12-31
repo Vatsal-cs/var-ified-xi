@@ -2,7 +2,7 @@
 // Path: var-ified-xi/frontend/app/page.tsx
 //
 // This week: the decision that's due, staged as a shirt swap; then the
-// dressing room it produces — the XI on a floodlit pitch, the bench on its
+// dressing room it produces — the chip to play (or not), the XI on a floodlit pitch, the bench on its
 // rail, the armband and the close calls — then the team news.
 
 import { getTeamData, deriveFormation } from "@/lib/getTeamData";
@@ -10,6 +10,8 @@ import PageShell, { NoData } from "@/components/PageShell";
 import ThisWeek, { Armband, CloseCalls, NewsDesk } from "@/components/ThisWeek";
 import PitchView from "@/components/PitchView";
 import BenchStrip from "@/components/BenchStrip";
+import ChipCall from "@/components/ChipCall";
+import { chipCall } from "@/lib/chipCall";
 import { coinFlips } from "@/lib/odds";
 import { freeHitNow, weekTeam } from "@/lib/freeHit";
 import { OnView } from "@/components/motion";
@@ -33,6 +35,8 @@ export default function Home() {
       : null;
   const title = chipTeam ? `Your ${chipTeam} team` : freeHit ? "Your Free Hit team" : isPlan ? "The dressing room" : "The starting XI";
   const captain = team.starting_xi.find((p) => p.is_captain);
+  const call = chipCall(data);
+  const benchBoost = call?.kind === "play" && call.chip === "bboost";
   const board = [
     `Gameweek ${team.gameweek}`,
     formation,
@@ -71,6 +75,7 @@ export default function Home() {
             &middot; {freeHit ? "Tap a shirt for the player's full projection." : `planned ${team.horizon_gws} gameweeks ahead. Tap a shirt for the player's full projection.`}
           </p>
         </div>
+        <ChipCall team={data} />
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-14">
           {/* Each block stands up as it scrolls into view, then plays its
               animations. The space above keeps the board behind the far goal
@@ -84,6 +89,7 @@ export default function Home() {
                 bench={team.bench}
                 startingXi={team.starting_xi}
                 scale={team.odds_calibration?.pair_logit_scale ?? 1}
+                boosted={benchBoost}
               />
             </OnView>
           </div>
