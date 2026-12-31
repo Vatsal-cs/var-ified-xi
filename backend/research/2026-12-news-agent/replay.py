@@ -1,6 +1,6 @@
 """
 Replays the news agent on past gameweeks (PREREGISTRATION.md): what the reader
-flagged two hours before each deadline, and what the agent made of it.
+flagged on the eve of each deadline, and what the agent made of it.
 
     python research/2026-12-news-agent/replay.py run <shard> <shards> <out.json>
     python research/2026-12-news-agent/replay.py score <out.json> [...]
@@ -13,7 +13,7 @@ import logging
 import random
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 from pathlib import Path
 
 import requests
@@ -24,7 +24,6 @@ from data_engine import news_agent, team_news          # noqa: E402
 GAMEWEEKS = range(9, 18)
 CASES = 60
 SEED = 20261230
-BEFORE = timedelta(hours=2)
 STOP_AFTER = 100 * 60           # seconds; a stuck free tier shouldn't hold the job
 FPL = "https://fantasy.premierleague.com/api/"
 
@@ -37,6 +36,12 @@ def _get(path):
 
 def _utc(text):
     return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def _cutoff(deadline):
+    """Old Google News stories carry only a day, stamped 08:00 UTC, so one from
+    after kickoff looks like the morning's. Nothing from deadline day is used."""
+    return deadline.replace(hour=0, minute=0, second=0, microsecond=0)
 
 
 def load():
@@ -54,7 +59,7 @@ def load():
 def flagged_in(gw, boot, live, kick):
     """The reader's flagged calls on that gameweek's regular starters."""
     deadline = _utc(next(e["deadline_time"] for e in boot["events"] if e["id"] == gw))
-    team_news._as_of[0] = deadline - BEFORE
+    team_news._as_of[0] = _cutoff(deadline)
     teams = {t["id"]: t["name"] for t in boot["teams"]}
     clubs = {}
     for e in boot["elements"]:
@@ -105,7 +110,7 @@ def run(shard, shards, path):
         if time.monotonic() - began > STOP_AFTER:
             print("out of time", flush=True)
             break
-        team_news._as_of[0] = c["deadline"] - BEFORE
+        team_news._as_of[0] = _cutoff(c["deadline"])
         row = {"gw": c["gw"], "name": c["player"]["known_as"], "club": c["item"]["club"], "read": c["item"]["status"],
                "headline": c["item"]["source_title"], "reader": reader_chance(c["item"]),
                "started": c["started"], "minutes": c["minutes"]}

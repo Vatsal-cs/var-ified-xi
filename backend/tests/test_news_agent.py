@@ -73,6 +73,11 @@ class Investigate(unittest.TestCase):
         check, *_ = work([reply("search", query="q"), reply(status="out", chance=0)], it=item("doubtful"), found=[ROSE])
         self.assertEqual(check["verdict"], "harsher")
 
+    def test_a_likely_starter_is_not_a_rotation_risk(self):
+        for chance, status in ((75, "expected_to_start"), (40, "rotation_risk")):
+            check, *_ = work([reply("search", query="q"), reply(status="rotation_risk", chance=chance)], found=[ROSE])
+            self.assertEqual((check["status"], check["verdict"]), (status, "milder"))
+
     def test_it_must_decide_on_its_last_move(self):
         check, call, _ = work([reply("search", query=f"q{n}") for n in range(news_agent.MAX_STEPS)], found=[ROSE])
         self.assertEqual(call.call_count, news_agent.MAX_STEPS)

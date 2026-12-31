@@ -18,10 +18,14 @@ Code, not the model, decides what counts:
 - it can only cite stories it was shown this time, and they must name him;
 - it can only make a call milder, never harsher, and never raise a player;
 - to make a call milder it needs a story at least as new as the one behind it;
+- a "rotation risk" it gives 60% or more to start counts as expected to start;
 - anything else, or any error, leaves the reader's call standing.
 
 ## The test
-Replay of GW9-17, 2026-27, as things stood two hours before each deadline.
+Replay of GW9-17, 2026-27, as things stood at midnight before each deadline day.
+(Changed before the first run, from two hours before the deadline: Google News
+gives old stories a day but no time, so one published after kickoff would have
+passed for that morning's. Both sides lose the last morning's news.)
 - Players: those who started at least three of their club's last four
   gameweeks. The reader reads each club's headlines from the six days before,
   published before that moment. Every call it flags is a case, in a random

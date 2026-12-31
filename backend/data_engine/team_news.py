@@ -113,6 +113,8 @@ def _host(url: str) -> str:
 NEWS_DAYS = 6
 HEADLINES_PER_CLUB = 25
 HEADLINES_PER_PLAYER = 10
+FEED_PAUSE = 1                  # seconds between Google News searches
+FEED_WAIT = 30                  # and after it says to slow down
 RETRY_WAIT = 60                 # seconds before a failed club group's second try
 RETRY_WITHIN = 600              # no second tries once a read has taken this long
 QUERY = '"{club}" (injury OR injured OR "team news" OR fitness OR doubt OR "ruled out" OR suspended OR "press conference") {within}'
@@ -134,6 +136,9 @@ _feeds.headers["User-Agent"] = "Mozilla/5.0 (var-ified-xi team news; a few reque
 def _rss(url: str) -> list:
     try:
         r = _feeds.get(url, timeout=30)
+        if r.status_code == 429:                       # asked too fast: Barry's search was lost to this
+            time.sleep(FEED_WAIT)
+            r = _feeds.get(url, timeout=30)
         r.raise_for_status()
         root = ET.fromstring(r.content)
     except Exception as e:
@@ -152,6 +157,7 @@ def _rss(url: str) -> list:
 
 def search(query: str) -> list:
     """Google News's stories for a query, unsorted."""
+    time.sleep(FEED_PAUSE)
     return _rss("https://news.google.com/rss/search?q=" + quote_plus(query) + "&hl=en-GB&gl=GB&ceid=GB:en")
 
 
