@@ -74,9 +74,12 @@ class Investigate(unittest.TestCase):
         self.assertIn("James Hill", search.call_args[0][0])
         self.assertNotIn("read,", call.call_args_list[0][0][0].split("Choose one of:")[1][:30])
 
-    def test_harsher_is_noted_and_not_applied(self):
-        check, *_ = work([reply("search", query="q"), reply(status="out", chance=0)], it=item("doubtful"), found=[ROSE])
-        self.assertEqual(check["verdict"], "harsher")
+    def test_ruling_him_out_needs_a_new_headline_that_says_so(self):
+        for found, verdict in ((ROSE, "unresolved"), (story("Hill ruled out for three weeks"), "harsher"),
+                               (story("Hill ruled out for three weeks", hours=30), "unresolved")):  # he has played since
+            check, *_ = work([reply("search", query="q"), reply(status="out", chance=0)], it=item("doubtful", days=2),
+                             found=[found])
+            self.assertEqual(check["verdict"], verdict, found["title"])
 
     def test_a_likely_starter_is_not_a_rotation_risk(self):
         for chance, status in ((75, "expected_to_start"), (40, "rotation_risk")):
@@ -130,9 +133,16 @@ class Review(unittest.TestCase):
         it = self._review([self.MILD], acts=True)
         self.assertEqual((it["status"], it["source_url"]), ("no_news", "https://x/new"))
 
-    def test_harsher_or_failed_leaves_the_reader_alone(self):
-        self.assertEqual(self._review([{**self.MILD, "verdict": "harsher", "status": "out"}], True,
-                                      item("doubtful"))["status"], "doubtful")
+    def test_acting_rules_him_out_or_sets_the_chance(self):
+        it = self._review([{**self.MILD, "read": "doubtful", "verdict": "harsher", "status": "out", "start_chance": 0}],
+                          True, item("doubtful"))
+        self.assertEqual((it["status"], it["source_url"]), ("out", "https://x/new"))
+        it = self._review([{**self.MILD, "verdict": "confirmed", "status": "doubtful", "start_chance": 30}], True,
+                          item("doubtful"))
+        self.assertEqual((it["status"], it["start_chance"], it["source_url"]), ("doubtful", 30, "https://x/flag"))
+
+    def test_unresolved_or_failed_leaves_the_reader_alone(self):
+        self.assertEqual(self._review([{**self.MILD, "verdict": "unresolved"}], True)["status"], "out")
         it = self._review([RuntimeError("503")], acts=True)
         self.assertEqual((it["status"], "check" in it), ("out", False))
 

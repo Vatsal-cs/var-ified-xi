@@ -18,6 +18,9 @@ on:
       clubs:
         description: "For read: clubs (FPL names, space-separated), or squad"
         default: "Arsenal Liverpool Chelsea"
+      gameweeks:
+        description: "For replay: first and last gameweek, such as 5 8"
+        default: "9 17"
 
 jobs:
   check:
@@ -69,7 +72,7 @@ jobs:
         working-directory: backend
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -u research/2026-12-news-agent/replay.py run ${{ matrix.shard }} 2 replay-${{ matrix.shard }}.json
+        run: python -u research/2026-12-news-agent/replay.py run ${{ matrix.shard }} 2 replay-${{ matrix.shard }}.json ${{ inputs.gameweeks }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

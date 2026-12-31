@@ -1,0 +1,1879 @@
+[
+ {
+  "gw": 15,
+  "name": "King",
+  "club": "Fulham",
+  "read": "out",
+  "headline": "Fulham’s King out for six weeks and Sessegnon for eight - West London Sport",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager-confirmed six-week injury rules Josh King out of the upcoming match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager-reported six-week injury rules Josh King out.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Josh King Fulham manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager-confirmed six-week injury rules Josh King out of the upcoming match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 13,
+  "name": "Iroegbunam",
+  "club": "Hull City",
+  "read": "out",
+  "headline": "Hull City News Today: Iroegbunam Out, Ansah Trains and Palace Plan (29 November) - The False 9",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Reports from BBC confirm Tim Iroegbunam has undergone surgery on a hamstring injury and is out.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Story S1 headlines him as out, but we need to read it to check the manager's actual quotes and context.",
+    "unsure": "Whether the manager confirmed an injury or if it's speculative.",
+    "move": "search",
+    "detail": "Tim Iroegbunam Hull City manager injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Reports from BBC confirm Tim Iroegbunam has undergone surgery on a hamstring injury and is out.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 9,
+  "name": "Ndoye",
+  "club": "Nott'm Forest",
+  "read": "doubtful",
+  "headline": "Brentford vs Nottingham Forest preview: Williams fit and Ndoye a doubt as Andrews weighs his options - Dave.Sport",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 64,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Multiple previews list Ndoye as a doubt for the Brentford match, but manager quotes are absent. Status remains uncertain.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Preview labels Ndoye a doubt for the upcoming match against Brentford under manager Andrews. Need to check if he is actually ruled out.",
+    "unsure": "Manager's actual quotes on Ndoye's fitness",
+    "move": "search",
+    "detail": "Ndoye Nottingham Forest Andrews injury update",
+    "result": "6 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Preview labels Ndoye a doubt for Brentford under Andrews, but manager quotes are missing. Need more details to change 50%.",
+    "unsure": "Manager's exact quotes regarding Ndoye's fitness",
+    "move": "search",
+    "detail": "Ndoye Nottingham Forest Andrews injury update press conference",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Ndoye is labeled a doubt by previews for the Brentford match, but manager quotes from Andrews are absent. Cannot confirm status.",
+    "unsure": "Manager's exact quotes regarding Ndoye's fitness",
+    "move": "search",
+    "detail": "Nottingham Forest Andrews press conference Ndoye Brentford",
+    "result": "1 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Multiple previews list Ndoye as a doubt for the Brentford match, but manager quotes are absent. Status remains uncertain.",
+    "unsure": "Manager's exact quotes regarding Ndoye's fitness",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 11,
+  "name": "Thiago",
+  "club": "Brentford",
+  "read": "out",
+  "headline": "Keith Andrews: How Brentford will approach Igor Thiago absence - Brentford FC",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Keith Andrews explicitly confirms Igor Thiago's absence, ruling him out for the next match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager Keith Andrews discusses how Brentford will approach Igor Thiago's absence, confirming he is out.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Igor Thiago Nascimento Rodrigues Brentford manager injury update",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Keith Andrews explicitly confirms Igor Thiago's absence, ruling him out for the next match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 15,
+  "name": "Sessegnon",
+  "club": "Fulham",
+  "read": "out",
+  "headline": "Fulham’s King out for six weeks and Sessegnon for eight - West London Sport",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager and multiple reports confirm Sessegnon is out for eight weeks with an injury sustained against Everton.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager's report states Sessegnon is out for eight weeks.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Ryan Sessegnon Fulham manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager and multiple reports confirm Sessegnon is out for eight weeks with an injury sustained against Everton.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 17,
+  "name": "Garner",
+  "club": "Everton",
+  "read": "out",
+  "headline": "Everton Injury Update: David Moyes Without Christian Norgaard and James Garner for Sunderland as Winless Run Reaches Six - Dave.Sport",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager David Moyes confirmed James Garner is out for the Sunderland match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager David Moyes stated James Garner is out for the Sunderland match.",
+    "unsure": "",
+    "move": "search",
+    "detail": "James Garner Everton manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager David Moyes confirmed James Garner is out for the Sunderland match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 9,
+  "name": "Grealish",
+  "club": "Everton",
+  "read": "doubtful",
+  "headline": "Jack Grealish dropped by Everton after breaching club discipline ahead of Newcastle Carabao Cup tie - Sky Sports",
+  "reader": 0.75,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "milder",
+  "status": "rotation_risk",
+  "belief": "David Moyes backed the club's decision to drop Grealish for breaching discipline, making his weekend start unlikely.",
+  "trail": [
+   {
+    "chance": 20,
+    "belief": "Jack Grealish was dropped by Everton after breaching club discipline ahead of their match.",
+    "unsure": "Whether the manager keeps him out of the starting lineup for the weekend.",
+    "move": "search",
+    "detail": "Everton manager press conference Jack Grealish discipline",
+    "result": "6 new stories"
+   },
+   {
+    "chance": 20,
+    "belief": "David Moyes backed the club's decision to drop Grealish for breaching discipline, making his weekend start unlikely.",
+    "unsure": "Whether Moyes will forgive him and restore him to the starting lineup for the league match.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.2,
+  "agent": 0.2
+ },
+ {
+  "gw": 17,
+  "name": "Chilwell",
+  "club": "Crystal Palace",
+  "read": "out",
+  "headline": "Crystal Palace Injury Update: Mateta ruled out against Arsenal as Chilwell also out - Dave.Sport",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager and multiple reports confirm Chilwell is ruled out for the match against Arsenal.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Dave.Sport reports that Chilwell is ruled out for the next match against Arsenal.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Ben Chilwell Crystal Palace manager injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager and multiple reports confirm Chilwell is ruled out for the match against Arsenal.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 17,
+  "name": "Kelleher",
+  "club": "Brentford",
+  "read": "out",
+  "headline": "Ipswich vs Brentford injury news as illness hits Town and Caoimhin Kelleher serves ban - Dave.Sport",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Kelleher serves a suspension for this match as confirmed by manager Keith Andrews and club reports.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Kelleher serves a ban for his next match.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Caoimhín Kelleher Brentford manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Kelleher serves a suspension for this match as confirmed by manager Keith Andrews and club reports.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 9,
+  "name": "Thomas",
+  "club": "Coventry City",
+  "read": "doubtful",
+  "headline": "FOOTBALL – Coventry City boss Frank Lampard provides Bobby Thomas injury update - The Coventry Observer",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Manager Frank Lampard gave an injury update on Thomas regarding a calf issue, but the specific start status needs confirmation.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Frank Lampard provided an injury update on Bobby Thomas in S1, but we need to read the story to know his status.",
+    "unsure": "Whether Thomas is fit to start after the injury update.",
+    "move": "search",
+    "detail": "Bobby Thomas Coventry City manager injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Manager Frank Lampard gave an injury update on Thomas regarding a calf issue, but the specific start status needs confirmation.",
+    "unsure": "What Frank Lampard specifically said about Thomas's fitness in S1.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 17,
+  "name": "Mbeumo",
+  "club": "Man Utd",
+  "read": "doubtful",
+  "headline": "Man Utd Injury Update: Lisandro Martinez and Matthijs de Ligt Racing to Be Fit for Nottingham Forest as Bryan Mbeumo Limping Concern Grows -",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 78,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Reports mention a limping concern ahead of Forest, but no definitive manager quotes confirm he misses out.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Mbeumo has a limping concern mentioned in an update before the Nottingham Forest match.",
+    "unsure": "Need manager's direct update on whether he is fit to start.",
+    "move": "search",
+    "detail": "Bryan Mbeumo manager press conference injury update Nottingham Forest",
+    "result": "5 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Mbeumo has a limping concern reported ahead of the Nottingham Forest match, but no direct manager quote confirms his absence.",
+    "unsure": "Manager's update on Mbeumo's fitness status for the match.",
+    "move": "search",
+    "detail": "Mauricio Pochettino press conference Bryan Mbeumo injury update Nottingham Forest",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Mbeumo has a limping concern reported before Forest, but no direct manager quote confirms he misses out.",
+    "unsure": "Manager's update on Mbeumo's fitness status for the match.",
+    "move": "search",
+    "detail": "Mauricio Pochettino press conference transcript Bryan Mbeumo Nottingham Forest",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Mbeumo has a limping concern reported before Forest, but no direct manager quote confirms he misses out.",
+    "unsure": "Manager's update on Mbeumo's fitness status for the match.",
+    "move": "search",
+    "detail": "Mauricio Pochettino press conference transcript Nottingham Forest injury update Mbeumo",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Reports mention a limping concern ahead of Forest, but no definitive manager quotes confirm he misses out.",
+    "unsure": "Manager's update on Mbeumo's fitness status for the match.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 9,
+  "name": "Lacroix",
+  "club": "Chelsea",
+  "read": "out",
+  "headline": "Chelsea injury blow as Maxence Lacroix to miss Man Utd clash with hamstring woe - The Sun",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Xabi Alonso confirmed Maxence Lacroix is out for 'weeks' with a hamstring injury suffered in the Carabao Cup.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "The Sun reports Lacroix has a hamstring issue and will miss the Man Utd clash.",
+    "unsure": "Need confirmation from manager Maresca.",
+    "move": "search",
+    "detail": "Maxence Lacroix Maresca Chelsea Manchester United hamstring injury",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Xabi Alonso confirmed Maxence Lacroix is out for 'weeks' with a hamstring injury suffered in the Carabao Cup.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 9,
+  "name": "Stach",
+  "club": "Leeds",
+  "read": "doubtful",
+  "headline": "Bournemouth vs Leeds injury news: Stach doubtful, Scott out and Kroupi still building up - Dave.Sport",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 25,
+  "verdict": "unresolved",
+  "status": "doubtful",
+  "belief": "Stach is listed as doubtful for Bournemouth, but without direct manager quotes on his status, uncertainty remains.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Stach is flagged as doubtful in the press for the next match, but we need manager quotes to confirm.",
+    "unsure": "What Leeds manager said about Stach's fitness.",
+    "move": "search",
+    "detail": "Anton Stach Leeds manager press conference injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Stach is listed as doubtful for the Bournemouth match in recent reports, but we lack specific manager quotes on his status.",
+    "unsure": "What Daniel Farke said about Stach's injury and availability.",
+    "move": "search",
+    "detail": "Anton Stach Daniel Farke Bournemouth press conference injury",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Stach is listed as doubtful for Bournemouth, but without direct manager quotes on his status, uncertainty remains.",
+    "unsure": "What Daniel Farke specifically said about Anton Stach's fitness.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 13,
+  "name": "Awoniyi",
+  "club": "Coventry City",
+  "read": "out",
+  "headline": "Coventry vs Ipswich Lineups and Team News: Awoniyi Out - The False 9",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Lampard confirmed a significant injury blow before the Leeds trip, and S1 lists him out for the Ipswich game.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "S1 claims Awoniyi is out for the next match. No newer manager quotes are available to contradict this.",
+    "unsure": "Need confirmation from manager press conference.",
+    "move": "search",
+    "detail": "Taiwo Awoniyi Coventry City manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Lampard confirmed a significant injury blow before the Leeds trip, and S1 lists him out for the Ipswich game.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 9,
+  "name": "Mukiele",
+  "club": "Sunderland",
+  "read": "doubtful",
+  "headline": "Coventry vs Sunderland injury news: Isidor set to return, Thomas and Mukiele doubts - Dave.Sport",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Mukiele is listed as a doubt in recent previews ahead of the Coventry match, but manager quotes are needed to confirm status.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Mukiele is listed as a doubt in a recent report from Dave.Sport, but we need manager quotes to confirm his availability.",
+    "unsure": "What Sunderland's manager said about Nordi Mukiele's fitness for the next match.",
+    "move": "search",
+    "detail": "Nordi Mukiele Sunderland manager injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Mukiele is listed as a doubt in recent previews ahead of the Coventry match, but manager quotes are needed to confirm status.",
+    "unsure": "What Regis Le Bris said regarding Nordi Mukiele's fitness.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 15,
+  "name": "Okafor",
+  "club": "Leeds",
+  "read": "doubtful",
+  "headline": "Leeds United lose Aaronson for three months and Okafor for three weeks before Liverpool trip - 懂球帝",
+  "reader": 0.75,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "harsher",
+  "status": "out",
+  "belief": "Manager Daniel Farke confirmed Noah Okafor is ruled out for three weeks with an adductor injury.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager report states Okafor is out for three weeks ahead of the Liverpool match.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Noah Okafor Leeds manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Daniel Farke confirmed Noah Okafor is ruled out for three weeks with an adductor injury.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.75
+ },
+ {
+  "gw": 17,
+  "name": "Robinson",
+  "club": "Fulham",
+  "read": "out",
+  "headline": "Fulham vs Brighton Lineups and Team News: Robinson and Charles Banned - The False 9",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Robinson is banned for the next match against Brighton due to suspension, as confirmed by team news and preview reports.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Robinson is banned for the next match as stated in the team news.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Antonee Robinson Fulham manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Robinson is banned for the next match against Brighton due to suspension, as confirmed by team news and preview reports.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 17,
+  "name": "Gomes",
+  "club": "Aston Villa",
+  "read": "out",
+  "headline": "Aston Villa Injury Update: Goretzka and Lindelöf latest as Gomes suspended for Leeds - Dave.Sport",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Joao Gomes is suspended for the upcoming match against Leeds after receiving a red card, confirmed by multiple reports.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Story S1 states Gomes is suspended for the upcoming match against Leeds.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Joao Gomes Aston Villa manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Joao Gomes is suspended for the upcoming match against Leeds after receiving a red card, confirmed by multiple reports.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 11,
+  "name": "N.Williams",
+  "club": "Nott'm Forest",
+  "read": "doubtful",
+  "headline": "Nottingham Forest pair Neco Williams and Xaver Schlager doubts for Bournemouth trip - The Athletic - The New York Times",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 71,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Manager Oliver Glasner rates Williams doubtful for the Bournemouth trip following international duty issues and flight chaos.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Neco Williams is listed as a doubt for the Bournemouth trip alongside Xaver Schlager according to a recent report.",
+    "unsure": "Need confirmation from the manager on whether he will be fit to start.",
+    "move": "search",
+    "detail": "Neco Williams manager press conference Nottingham Forest Bournemouth",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Williams is flagged as a doubt for the Bournemouth trip alongside Schlager, but we await further manager updates on his fitness.",
+    "unsure": "Need manager confirmation on whether Williams will be fit to start.",
+    "move": "search",
+    "detail": "Oliver Glasner Neco Williams Bournemouth press conference",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Manager Oliver Glasner rates Williams doubtful for the Bournemouth trip following international duty issues and flight chaos.",
+    "unsure": "Whether Williams has recovered enough to make the starting lineup.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 11,
+  "name": "Brobbey",
+  "club": "Sunderland",
+  "read": "out",
+  "headline": "Sunderland news: Black Cats must 'adapt' without Xhaka and Brobbey - BBC",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Multiple reports confirm Brobbey is ruled out of the Aston Villa clash due to injury.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "BBC reports Sunderland must adapt without injured Brobbey for the next match.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Brian Brobbey Sunderland manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Multiple reports confirm Brobbey is ruled out of the Aston Villa clash due to injury.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 17,
+  "name": "Rudoni",
+  "club": "Coventry City",
+  "read": "doubtful",
+  "headline": "'We'll see how he is': Coventry sweating over Rudoni fitness ahead of Chelsea clash - Flashscore.com",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Manager Mark Robins said 'We'll see how he is' regarding Rudoni's fitness before Chelsea. No newer updates have emerged.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Manager Mark Robins said 'We'll see how he is' regarding Rudoni's fitness ahead of the Chelsea clash.",
+    "unsure": "Whether Rudoni recovered in time and is in the starting lineup.",
+    "move": "search",
+    "detail": "Mark Robins Jack Rudoni fitness injury update Coventry Chelsea",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Manager Mark Robins said 'We'll see how he is' ahead of the Chelsea clash. No further updates are available.",
+    "unsure": "Whether Rudoni recovered in time to start.",
+    "move": "search",
+    "detail": "Mark Robins Jack Rudoni press conference injury update Chelsea",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Manager Mark Robins said 'We'll see how he is' regarding Rudoni's fitness before Chelsea. No newer updates have emerged.",
+    "unsure": "Whether Rudoni recovered in time to start.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 11,
+  "name": "Joelinton",
+  "club": "Newcastle",
+  "read": "out",
+  "headline": "Newcastle vs Arsenal Team News: Saliba Back, Joelinton Out - Dave.Sport",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "S1 states Joelinton is out for the Arsenal match and no other source contradicts it.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "S1 claims Joelinton is out for the Arsenal match, and no other sources or manager quotes are available to contradict this.",
+    "unsure": "Need manager confirmation or squad details",
+    "move": "search",
+    "detail": "Joelinton Cássio Apolinário de Lira Newcastle manager injury update",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "S1 states Joelinton is out for the Arsenal match and no other source contradicts it.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 13,
+  "name": "Maguire",
+  "club": "Man Utd",
+  "read": "out",
+  "headline": "Man United injury, suspension list and return dates vs. Newcastle: Harry Maguire out, Benjamin Sesko, Marcus Rashford latest - Sports Mole",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Maguire is suspended for the Newcastle match due to his fifth booking.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Maguire is ruled out for the next match against Newcastle according to the latest team news.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Harry Maguire Man Utd manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Maguire is suspended for the Newcastle match due to his fifth booking.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 11,
+  "name": "Tel",
+  "club": "Spurs",
+  "read": "out",
+  "headline": "Tottenham’s Mathys Tel out for two to three weeks with ankle injury – Roberto De Zerbi - The New York Times",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Roberto De Zerbi confirmed Mathys Tel is out for two to three weeks with an ankle injury.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager Roberto De Zerbi stated Mathys Tel is out for two to three weeks with an ankle injury.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Mathys Tel Spurs manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Roberto De Zerbi confirmed Mathys Tel is out for two to three weeks with an ankle injury.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 17,
+  "name": "Mateta",
+  "club": "Crystal Palace",
+  "read": "out",
+  "headline": "Huge blow to Crystal Palace's survival hopes! Thomas Frank confirms in-form striker Jean-Philippe Mateta out for 'some weeks' ahead of Arsen",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Thomas Frank confirmed Jean-Philippe Mateta is out for some weeks due to a hamstring injury.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager Thomas Frank confirmed Jean-Philippe Mateta is out for 'some weeks'.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Jean-Philippe Mateta Crystal Palace manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Thomas Frank confirmed Jean-Philippe Mateta is out for some weeks due to a hamstring injury.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 13,
+  "name": "Bogle",
+  "club": "Leeds",
+  "read": "out",
+  "headline": "Jayden Bogle suspended: Leeds lose right-back for 2 Dec trip - Dave.Sport",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Bogle is suspended for Leeds' next match on 2 December, ruling him out entirely.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Bogle is suspended for Leeds' next match on 2 Dec according to the report.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Bogle Leeds manager injury update",
+    "result": "5 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Bogle is suspended for Leeds' next match on 2 December, ruling him out entirely.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 15,
+  "name": "Virgil",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Iraola: Van Dijk a doubt for Leeds after missing training with knee problem - 懂球帝",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Manager Iraola stated Van Dijk missed training with a knee problem and is a doubt/unlikely for the Leeds match.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Iraola claims Van Dijk is a doubt for Leeds due to a knee problem after missing training. Need to verify manager's context.",
+    "unsure": "Confirming manager's exact quote and status.",
+    "move": "search",
+    "detail": "Iraola Van Dijk Liverpool Leeds injury knee",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 30,
+    "belief": "Manager Iraola stated Van Dijk missed training with a knee problem and is a doubt/unlikely for the Leeds match.",
+    "unsure": "Whether he can pass a late fitness test before Saturday's deadline.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.3,
+  "agent": 0.3
+ },
+ {
+  "gw": 15,
+  "name": "Sadiki",
+  "club": "Sunderland",
+  "read": "out",
+  "headline": "Sunderland hit with immediate injury blow as Noah Sadiki forced off minutes into AC Milan clash - Chronicle Live",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "milder",
+  "status": "doubtful",
+  "belief": "Sunderland Echo and Northern Echo indicate Sadiki faces time out after being forced off against Milan, with return dates discussed.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Sadiki forced off injured in a recent clash with AC Milan. Need to check the manager's latest update.",
+    "unsure": "What Regis Le Bris said about Sadiki's fitness.",
+    "move": "search",
+    "detail": "Noah Sadiki Regis Le Bris injury update Sunderland",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 25,
+    "belief": "Sunderland Echo and Northern Echo indicate Sadiki faces time out after being forced off against Milan, with return dates discussed.",
+    "unsure": "Exact extent of Sadiki's injury for the Nottingham Forest match.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.25,
+  "agent": 0.25
+ },
+ {
+  "gw": 13,
+  "name": "Bobb",
+  "club": "Fulham",
+  "read": "out",
+  "headline": "Oscar Bobb ruled out of Fulham action with groin injury - playmakerstats.com",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Alvaro Arbeloa confirmed a groin problem and Bobb awaits scan results after missing the Bournemouth match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Oscar Bobb is ruled out of Fulham action with a groin injury according to playmakerstats.com.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Oscar Bobb Fulham manager injury update",
+    "result": "6 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Alvaro Arbeloa confirmed a groin problem and Bobb awaits scan results after missing the Bournemouth match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 15,
+  "name": "Igor Jesus",
+  "club": "Nott'm Forest",
+  "read": "doubtful",
+  "headline": "Nottingham Forest striker Igor Jesus a doubt for Sunderland game with illness - The Athletic - The New York Times",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Igor Jesus is a doubt due to illness reported by The Athletic, but we lack direct quotes from the manager.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Igor Jesus is flagged as a doubt due to illness reported by The Athletic, but we lack direct quotes from the manager.",
+    "unsure": "What the manager said about Igor Jesus's availability following the illness.",
+    "move": "search",
+    "detail": "Igor Jesus Nottm Forest manager press conference illness Sunderland",
+    "result": "3 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Igor Jesus is a doubt due to illness reported by The Athletic, but we lack direct quotes from the manager.",
+    "unsure": "What the manager said about Igor Jesus's availability following the illness.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 10,
+  "name": "Konsa",
+  "club": "Arsenal",
+  "read": "doubtful",
+  "headline": "Arsenal sweat on fitness Konsa after nervy UCL win ahead of Hull City clash - Hull Live",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "milder",
+  "status": "expected_to_start",
+  "belief": "Arteta mentioned some issues after the UCL win, but Konsa has played every minute and no manager rule-out exists for the Hull clash.",
+  "trail": [
+   {
+    "chance": 85,
+    "belief": "Konsa played 90 mins in the last 5 matches and is a regular starter. S1 mentions a sweat, but no quotes from the manager confirm an injury.",
+    "unsure": "What Arsenal's manager said about Konsa's fitness in the press conference.",
+    "move": "search",
+    "detail": "Arsenal manager press conference Konsa injury Hull City",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 85,
+    "belief": "Arteta confirmed some issues after UCL, but Konsa has played every minute recently and no definitive rule-out has been reported.",
+    "unsure": "Exact update from Arteta's pre-Hull press conference on Konsa's availability.",
+    "move": "search",
+    "detail": "Mikel Arteta press conference Konsa injury Hull City",
+    "result": "1 new stories"
+   },
+   {
+    "chance": 85,
+    "belief": "Manager Mikel Arteta mentioned some issues after the UCL, but Konsa has played every minute and no rule-out is reported.",
+    "unsure": "Exact update from Arteta's pre-match press conference on Konsa's availability.",
+    "move": "search",
+    "detail": "Mikel Arteta press conference Konsa Hull City injury update",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 85,
+    "belief": "Arteta mentioned some issues after the UCL win, but Konsa has played every minute and no manager rule-out exists for the Hull clash.",
+    "unsure": "Exact details from Arteta's Friday press conference regarding Konsa.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.85,
+  "agent": 0.85
+ },
+ {
+  "gw": 10,
+  "name": "Evanilson",
+  "club": "Bournemouth",
+  "read": "rotation_risk",
+  "headline": "Bournemouth line-up vs Sparta Prague: Rodríguez starts as Evanilson and Kluivert make bench - Dave.Sport",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 84,
+  "verdict": "confirmed",
+  "status": "rotation_risk",
+  "belief": "S1 reports Evanilson is on the bench for the upcoming fixture against Sparta Prague. No direct league team news contradicts this rotation.",
+  "trail": [
+   {
+    "chance": 30,
+    "belief": "S1 reports Evanilson is set to be on the bench for the upcoming match against Sparta Prague, indicating rotation risk.",
+    "unsure": "Confirm if this applies to the Premier League fixture as well.",
+    "move": "search",
+    "detail": "Francisco Evanilson de Lima Barbosa Bournemouth manager injury update",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 30,
+    "belief": "S1 indicates Evanilson is set to be on the bench for the upcoming match.",
+    "unsure": "Confirm if this benching applies only to the European fixture or league too.",
+    "move": "search",
+    "detail": "Francisco Evanilson Bournemouth manager press conference team news",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 30,
+    "belief": "S1 reports Evanilson is on the bench for the upcoming fixture against Sparta Prague. No direct league team news contradicts this rotation.",
+    "unsure": "Confirm if this rotation affects the upcoming league match as well.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.3,
+  "agent": 0.3
+ },
+ {
+  "gw": 14,
+  "name": "Barry",
+  "club": "Everton",
+  "read": "doubtful",
+  "headline": "Everton’s Thierno Barry’s shoulder issue may eventually require surgery – David Moyes - The New York Times",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "milder",
+  "status": "expected_to_start",
+  "belief": "Manager David Moyes noted a shoulder issue that may eventually need surgery, but Barry has been starting regularly and remains in contention.",
+  "trail": [
+   {
+    "chance": 75,
+    "belief": "David Moyes noted a shoulder issue that may eventually need surgery, but Barry has been starting regularly and no absence is confirmed.",
+    "unsure": "Whether the shoulder issue keeps him out of this specific match.",
+    "move": "search",
+    "detail": "Thierno Barry David Moyes Everton injury update match",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Manager David Moyes noted a shoulder issue that may eventually need surgery, but Barry has been starting regularly and remains in contention.",
+    "unsure": "Whether the shoulder issue will keep him out of this specific match.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.75
+ },
+ {
+  "gw": 14,
+  "name": "Delap",
+  "club": "Nott'm Forest",
+  "read": "out",
+  "headline": "Nottingham Forest vs Brighton: Delap ban tests hosts’ home revival - www.razonysaber.com",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Delap is out due to a ban for the upcoming match against Brighton.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "The call states Delap is out due to a ban for the upcoming match.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Delap Nott'm Forest manager injury update",
+    "result": "1 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Delap is out due to a ban for the upcoming match against Brighton.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 16,
+  "name": "McBurnie",
+  "club": "Hull City",
+  "read": "doubtful",
+  "headline": "Hull City hopeful Oli McBurnie can be back quicker than expected from injury - Yorkshire Post",
+  "reader": 0.5,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Hull are hopeful McBurnie returns quicker than expected from a 3-4 week injury, but he remains doubtful to face Man City.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Hull City are hopeful he recovers quickly from injury, but his availability for the next match remains unconfirmed.",
+    "unsure": "Whether he has returned to training and is cleared to play.",
+    "move": "search",
+    "detail": "Oli McBurnie Hull City manager press conference injury update December 2026",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 25,
+    "belief": "Hull are hopeful McBurnie returns quicker than expected from a 3-4 week injury, but he remains doubtful to face Man City.",
+    "unsure": "Whether he has passed late fitness tests.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.25,
+  "agent": 0.25
+ },
+ {
+  "gw": 14,
+  "name": "McBurnie",
+  "club": "Hull City",
+  "read": "out",
+  "headline": "Oli McBurnie Suspended for Bournemouth Trip After Fifth Booking - 懂球帝",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "McBurnie is suspended for the Bournemouth match after picking up his fifth yellow card, as confirmed by manager Jakirovic.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "McBurnie is suspended for the Bournemouth trip after picking up his fifth booking.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Oli McBurnie Hull City manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "McBurnie is suspended for the Bournemouth match after picking up his fifth yellow card, as confirmed by manager Jakirovic.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 10,
+  "name": "Caicedo",
+  "club": "Chelsea",
+  "read": "rotation_risk",
+  "headline": "Chelsea news: Martinez and Henderson return but Caicedo absent from training - BBC",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "unresolved",
+  "status": "expected_to_start",
+  "belief": "Caicedo missed training in S1, but has strong recent minutes and no manager quotes confirm he will be benched.",
+  "trail": [
+   {
+    "chance": 80,
+    "belief": "Caicedo was absent from training per S1, but no manager quotes confirm he misses the next match.",
+    "unsure": "What Enzo Maresca said about Caicedo's fitness in the press conference.",
+    "move": "search",
+    "detail": "Chelsea manager press conference Caicedo injury update November 2026",
+    "result": "2 new stories"
+   },
+   {
+    "chance": 80,
+    "belief": "Caicedo was absent from training in S1, but there are no manager quotes ruling him out. Likely still near 80% to start.",
+    "unsure": "Whether Enzo Maresca clarified Caicedo's absence in the press conference.",
+    "move": "search",
+    "detail": "Enzo Maresca press conference Moises Caicedo Sunderland November 2026",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 80,
+    "belief": "Caicedo missed training in S1, but no manager quotes rule him out. Recent minutes show he is a regular starter.",
+    "unsure": "Whether Maresca addressed the training absence in the latest press conference.",
+    "move": "search",
+    "detail": "Enzo Maresca press conference Moises Caicedo training absence November 2026",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 80,
+    "belief": "Caicedo missed training in S1, but has strong recent minutes and no manager quotes confirm he will be benched.",
+    "unsure": "Whether Maresca addressed the training absence.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.8,
+  "agent": 0.5
+ },
+ {
+  "gw": 10,
+  "name": "Baleba",
+  "club": "Man Utd",
+  "read": "doubtful",
+  "headline": "Baleba’s hamstring injury leaves Manchester United short in midfield before the Aston Villa game - LiveScore",
+  "reader": 0.75,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "harsher",
+  "status": "out",
+  "belief": "Manager Michael Carrick confirmed Baleba is out for a number of weeks with a hamstring injury.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Baleba has a hamstring injury making him doubtful for the Aston Villa game according to recent reports.",
+    "unsure": "What the manager said about his fitness in the pre-match press conference.",
+    "move": "search",
+    "detail": "Carlos Baleba Manchester United manager press conference injury update",
+    "result": "4 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Michael Carrick confirmed Baleba is out for a number of weeks with a hamstring injury.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.75
+ },
+ {
+  "gw": 14,
+  "name": "Palacios",
+  "club": "Ipswich Town",
+  "read": "out",
+  "headline": "PALACIOS TO MISS A FEW WEEKS WITH HAMSTRING KNOCK - Ipswich Town FC",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Gary O'Neil confirmed Palacios is out for a few weeks with a hamstring knock.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Palacios is ruled out for a few weeks with a hamstring knock according to the club.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Exequiel Palacios Ipswich Town manager injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Gary O'Neil confirmed Palacios is out for a few weeks with a hamstring knock.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 16,
+  "name": "Scott",
+  "club": "Bournemouth",
+  "read": "rotation_risk",
+  "headline": "Scott faces assessment for 'little problems' before Cherries' Liverpool cup trip - Bournemouth Echo",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 56,
+  "verdict": "confirmed",
+  "status": "rotation_risk",
+  "belief": "Scott faced assessment for minor issues prior to the cup game, with no fresh manager quotes clearing him for the league fixture.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Scott faces assessment for 'little problems' ahead of the cup trip per the Bournemouth Echo, creating uncertainty.",
+    "unsure": "Whether he passed assessment and is fit to start.",
+    "move": "search",
+    "detail": "Alex Scott Bournemouth injury update manager",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Scott faced assessment for little problems before the cup. No newer manager quotes found regarding league fitness.",
+    "unsure": "Whether he is fully recovered and ready to start the next league match.",
+    "move": "search",
+    "detail": "Alex Scott Bournemouth manager press conference injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Scott faced assessment for minor issues prior to the cup. No manager quotes on league fitness since.",
+    "unsure": "Whether he is fully recovered to start the next league match.",
+    "move": "search",
+    "detail": "Andoni Iraola Alex Scott injury update press conference Bournemouth",
+    "result": "5 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Scott faced assessment for minor issues prior to the cup game. No direct manager quotes on his status for the upcoming league match.",
+    "unsure": "Whether he has recovered sufficiently to start the next league game.",
+    "move": "search",
+    "detail": "Andoni Iraola Alex Scott press conference Bournemouth injury",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Scott faced assessment for minor issues prior to the cup game, with no fresh manager quotes clearing him for the league fixture.",
+    "unsure": "Whether he has fully recovered to start the next league match.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 14,
+  "name": "Tavernier",
+  "club": "Bournemouth",
+  "read": "doubtful",
+  "headline": "Kluivert back available and will Tavernier recover from illness? Predicted team - Bournemouth Echo",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 75,
+  "verdict": "milder",
+  "status": "expected_to_start",
+  "belief": "Tavernier was doubtful due to illness, but has been a consistent regular starter when fit. No definitive manager quotes rule him out.",
+  "trail": [
+   {
+    "chance": 75,
+    "belief": "Tavernier was doubtful due to illness ahead of the match, but he is a regular starter when fit.",
+    "unsure": "Confirmation of whether he recovered from the illness.",
+    "move": "search",
+    "detail": "Marcus Tavernier Bournemouth manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 75,
+    "belief": "Tavernier was doubtful due to illness, but has been a consistent regular starter when fit. No definitive manager quotes rule him out.",
+    "unsure": "Final confirmation on recovery from illness.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.75,
+  "agent": 0.75
+ },
+ {
+  "gw": 12,
+  "name": "Dedić",
+  "club": "Newcastle",
+  "read": "doubtful",
+  "headline": "Amar Dedic set for extended spell on the sidelines after Newcastle latest - verdict - Football Insider",
+  "reader": 0.75,
+  "started": 0,
+  "minutes": 6,
+  "verdict": "harsher",
+  "status": "out",
+  "belief": "Amar Dedic is set for an extended spell on the sidelines, missing the upcoming matches.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Amar Dedic is set for an extended spell on the sidelines according to reports following the latest update.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Dedić Newcastle manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Amar Dedic is set for an extended spell on the sidelines, missing the upcoming matches.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.75
+ },
+ {
+  "gw": 14,
+  "name": "Stroud",
+  "club": "Hull City",
+  "read": "out",
+  "headline": "Bournemouth vs Hull City Lineups and Team News: McBurnie Banned, Stroud Out - The False 9",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Story S1 and S2 report Elliot Stroud is out for the Bournemouth match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Story S1 reports Elliot Stroud is out for the match against Bournemouth.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Elliot Stroud Hull City manager injury update",
+    "result": "6 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Story S1 and S2 report Elliot Stroud is out for the Bournemouth match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 16,
+  "name": "Virgil",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Virgil van Dijk unlikely to make Liverpool injury return against Tottenham, says Andoni Iraola - The New York Times",
+  "reader": 0.75,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "harsher",
+  "status": "out",
+  "belief": "Manager Andoni Iraola confirms Virgil van Dijk is unlikely to return from injury against Tottenham.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager Andoni Iraola says Virgil is unlikely to make his injury return against Tottenham.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Virgil van Dijk Liverpool manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Andoni Iraola confirms Virgil van Dijk is unlikely to return from injury against Tottenham.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.75
+ },
+ {
+  "gw": 14,
+  "name": "Gudmundsson",
+  "club": "Leeds",
+  "read": "doubtful",
+  "headline": "'I feel for him' - Farke reveals fresh injury blow and Leeds face Gudmundsson wait - Leeds United | Official Website",
+  "reader": 0.5,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Farke confirmed Gudmundsson is 50-50 for the Ipswich match following a fresh injury blow, making him a true fitness doubt.",
+  "trail": [
+   {
+    "chance": 25,
+    "belief": "Farke revealed a fresh injury blow and Leeds face an anxious wait on Gudmundsson ahead of the next match.",
+    "unsure": "Whether Farke provides a definitive update on his availability before the deadline.",
+    "move": "search",
+    "detail": "Gabriel Gudmundsson Farke Leeds injury update December 2026",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Farke confirmed Gudmundsson is 50-50 for the Ipswich match following a fresh injury blow, making him a true fitness doubt.",
+    "unsure": "Whether he passes late fitness tests to make the starting lineup.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 10,
+  "name": "Calvert-Lewin",
+  "club": "Leeds",
+  "read": "doubtful",
+  "headline": "Fresh Leeds United & Tottenham injury news as Dominic Calvert-Lewin 'setback' leaves 4 out & 6 doubts - Yorkshire Evening Post",
+  "reader": 0.25,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "confirmed",
+  "status": "doubtful",
+  "belief": "Calvert-Lewin faces a doubt after manager Daniel Farke reported a foot setback, leaving his exact starting status uncertain.",
+  "trail": [
+   {
+    "chance": 50,
+    "belief": "Calvert-Lewin is listed as a doubt due to a reported setback in a Yorkshire Evening Post article.",
+    "unsure": "Need manager's direct press conference quotes on his availability.",
+    "move": "search",
+    "detail": "Dominic Calvert-Lewin Leeds manager press conference injury update November 2026",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 50,
+    "belief": "Calvert-Lewin faces a doubt after manager Daniel Farke reported a foot setback, leaving his exact starting status uncertain.",
+    "unsure": "Exact manager quotes on whether he will start against Tottenham.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.5,
+  "agent": 0.5
+ },
+ {
+  "gw": 16,
+  "name": "Williams-Barnett",
+  "club": "Spurs",
+  "read": "rotation_risk",
+  "headline": "Cautious De Zerbi rests teenager Williams-Barnett for Tottenham's Liverpool clash - Reuters",
+  "reader": 0.25,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "rotation_risk",
+  "belief": "Manager De Zerbi is reported to be resting teenager Williams-Barnett for the Liverpool clash.",
+  "trail": [
+   {
+    "chance": 30,
+    "belief": "De Zerbi is reported to be resting teenager Williams-Barnett for the Liverpool clash.",
+    "unsure": "Need confirmation from direct manager quotes.",
+    "move": "search",
+    "detail": "Luca Williams-Barnett Spurs manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 30,
+    "belief": "Manager De Zerbi is reported to be resting teenager Williams-Barnett for the Liverpool clash.",
+    "unsure": "Confirmation from direct manager quotes.",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.3,
+  "agent": 0.3
+ },
+ {
+  "gw": 14,
+  "name": "Bogle",
+  "club": "Leeds",
+  "read": "out",
+  "headline": "Jayden Bogle Suspended as Leeds United Face Manchester City at the Etihad - 懂球帝",
+  "reader": 0.02,
+  "started": 1,
+  "minutes": 90,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Jayden Bogle is suspended for the upcoming match against Manchester City.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Bogle is suspended for the upcoming match against Manchester City, as reported by the club.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Jayden Bogle Leeds manager injury update",
+    "result": "7 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Jayden Bogle is suspended for the upcoming match against Manchester City.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 10,
+  "name": "Joelinton",
+  "club": "Newcastle",
+  "read": "out",
+  "headline": "Newcastle’s Joelinton to miss Fulham trip but Matias Fernandez-Pardo set for return - The New York Times",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager's team news confirms Joelinton will miss the Fulham trip.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager's team news confirms Joelinton will miss the Fulham trip.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Joelinton Cássio Apolinário de Lira Newcastle manager injury update",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager's team news confirms Joelinton will miss the Fulham trip.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 12,
+  "name": "Tarkowski",
+  "club": "Everton",
+  "read": "out",
+  "headline": "James Tarkowski: Games Everton defender will miss as red card leaves David Moyes with “big problem” - Sports Mole",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Tarkowski received a red card against Brentford and is suspended for the upcoming match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Tarkowski received a red card leaving manager David Moyes with games to miss, making him suspended.",
+    "unsure": "",
+    "move": "search",
+    "detail": "James Tarkowski Everton manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Tarkowski received a red card against Brentford and is suspended for the upcoming match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 14,
+  "name": "McAtee",
+  "club": "Nott'm Forest",
+  "read": "out",
+  "headline": "Nottingham Forest’s James McAtee out for around four weeks with hamstring injury - The New York Times",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager confirmed McAtee is out for around four weeks with a hamstring injury.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager's injury report from Dec 4 confirms James McAtee is out for around four weeks with a hamstring injury.",
+    "unsure": "",
+    "move": "search",
+    "detail": "McAtee Nott'm Forest manager injury update",
+    "result": "0 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager confirmed McAtee is out for around four weeks with a hamstring injury.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ },
+ {
+  "gw": 16,
+  "name": "Lindelöf",
+  "club": "Aston Villa",
+  "read": "doubtful",
+  "headline": "Aston Villa News Today: Emery confirms Goretzka & Lindelof injuries before Chelsea - Dave.Sport",
+  "reader": 0.75,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "harsher",
+  "status": "out",
+  "belief": "Emery confirmed Lindelöf is out injured for some weeks ahead of the Chelsea match.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Emery confirmed Lindelof has an injury before the Chelsea match.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Victor Lindelöf Aston Villa manager injury update",
+    "result": "8 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Emery confirmed Lindelöf is out injured for some weeks ahead of the Chelsea match.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.75
+ },
+ {
+  "gw": 12,
+  "name": "Awoniyi",
+  "club": "Coventry City",
+  "read": "out",
+  "headline": "Lampard: Awoniyi has serious ankle injury and will miss Coventry's trip to Leeds - 懂球帝",
+  "reader": 0.02,
+  "started": 0,
+  "minutes": 0,
+  "verdict": "confirmed",
+  "status": "out",
+  "belief": "Manager Frank Lampard confirmed Awoniyi has a serious ankle injury and will miss the trip to Leeds.",
+  "trail": [
+   {
+    "chance": 0,
+    "belief": "Manager Lampard confirmed Awoniyi has a serious ankle injury and will miss the upcoming match.",
+    "unsure": "",
+    "move": "search",
+    "detail": "Taiwo Awoniyi Coventry City manager injury update",
+    "result": "6 new stories"
+   },
+   {
+    "chance": 0,
+    "belief": "Manager Frank Lampard confirmed Awoniyi has a serious ankle injury and will miss the trip to Leeds.",
+    "unsure": "",
+    "move": "decide",
+    "detail": "",
+    "result": ""
+   }
+  ],
+  "own": 0.0,
+  "agent": 0.0
+ }
+]

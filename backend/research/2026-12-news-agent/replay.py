@@ -2,7 +2,7 @@
 Replays the news agent on past gameweeks (PREREGISTRATION.md): what the reader
 flagged on the eve of each deadline, and what the agent made of it.
 
-    python research/2026-12-news-agent/replay.py run <shard> <shards> <out.json>
+    python research/2026-12-news-agent/replay.py run <shard> <shards> <out.json> [<first gw> <last gw>]
     python research/2026-12-news-agent/replay.py score <out.json> [...]
 
 Needs GEMINI_API_KEY, so it runs in GitHub Actions (news-check.yml, mode replay).
@@ -21,7 +21,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from data_engine import news_agent, team_news          # noqa: E402
 
-GAMEWEEKS = range(9, 18)
+GAMEWEEKS = range(9, 18)        # the first test; the second is 5 8
 CASES = 60
 SEED = 20261230
 STOP_AFTER = 100 * 60           # seconds; a stuck free tier shouldn't hold the job
@@ -46,17 +46,18 @@ def _cutoff(deadline):
 
 def load():
     boot = _get("bootstrap-static/")
-    live = {w: {x["id"]: x["stats"] for x in _get(f"event/{w}/live/")["elements"]}
+    live = {w: {x["id"]: x["stats"] for x in _get(f"event/{w}/live/")["elements"]} if w > 0 else {}
             for w in range(GAMEWEEKS[0] - 5, GAMEWEEKS[-1] + 1)}
-    kick = {}
+    teams, kick, match = {t["id"]: t["name"] for t in boot["teams"]}, {}, {}
     for f in _get("fixtures/"):
-        for team in (f["team_h"], f["team_a"]):
-            if f["event"] and f["kickoff_time"]:
+        if f["event"] and f["kickoff_time"]:
+            for team, words in ((f["team_h"], f"home vs {teams[f['team_a']]}"), (f["team_a"], f"away at {teams[f['team_h']]}")):
                 kick.setdefault((team, f["event"]), []).append(_utc(f["kickoff_time"]))
-    return boot, live, kick
+                match[(team, f["event"])] = f"{words}, {f['kickoff_time'][:16].replace('T', ' ')} UTC"
+    return boot, live, kick, match
 
 
-def flagged_in(gw, boot, live, kick):
+def flagged_in(gw, boot, live, kick, match):
     """The reader's flagged calls on that gameweek's regular starters."""
     deadline = _utc(next(e["deadline_time"] for e in boot["events"] if e["id"] == gw))
     team_news._as_of[0] = _cutoff(deadline)
@@ -69,7 +70,7 @@ def flagged_in(gw, boot, live, kick):
             continue
         seen = [k for w in range(gw - 5, gw) if live[w].get(e["id"], {}).get("minutes", 0)
                 for k in kick.get((e["team"], w), []) if k < team_news._now()]
-        clubs.setdefault(e["team"], {"club": teams[e["team"]], "fixture": "next match", "players": []})["players"].append({
+        clubs.setdefault(e["team"], {"club": teams[e["team"]], "fixture": match[(e["team"], gw)], "players": []})["players"].append({
             "player_id": e["id"], "name": f"{e['first_name']} {e['second_name']}", "known_as": e["web_name"],
             "position": "", "last_played": max(seen) if seen else None,
             "minutes": [live[w].get(e["id"], {}).get("minutes", 0) for w in range(gw - 5, gw)], "fpl": "unknown"})
@@ -87,6 +88,7 @@ def flagged_in(gw, boot, live, kick):
         if i["status"] in team_news.CHECKED and i.get("source_url") and i["player_id"] in players:
             s = live[gw].get(i["player_id"], {})
             out.append({"gw": gw, "item": i, "player": players[i["player_id"]], "deadline": deadline,
+                        "fixture": next(c["fixture"] for c in clubs if players[i["player_id"]] in c["players"]),
                         "started": int(s.get("starts", 0) > 0), "minutes": s.get("minutes", 0)})
     print(f"GW{gw}: {len(players)} regulars, {len(out)} flagged, failed: {news['failed_clubs']}", flush=True)
     return out
@@ -100,10 +102,10 @@ def reader_chance(item):
 
 def run(shard, shards, path):
     began = time.monotonic()
-    boot, live, kick = load()
+    boot, live, kick, match = load()
     cases = []
     for gw in list(GAMEWEEKS)[shard::shards]:
-        cases += flagged_in(gw, boot, live, kick)
+        cases += flagged_in(gw, boot, live, kick, match)
     random.Random(SEED).shuffle(cases)
     lessons, rows = news_agent.lessons_of(news_agent.playbook()), []
     for c in cases[:CASES // shards]:
@@ -115,8 +117,8 @@ def run(shard, shards, path):
                "headline": c["item"]["source_title"], "reader": reader_chance(c["item"]),
                "started": c["started"], "minutes": c["minutes"]}
         try:
-            check = news_agent.investigate(news_agent.Case(c["item"], c["player"], "next match", c["deadline"]), lessons)
-            stands = check["verdict"] in ("unresolved", "harsher")
+            check = news_agent.investigate(news_agent.Case(c["item"], c["player"], c["fixture"], c["deadline"]), lessons)
+            stands = check["verdict"] == "unresolved"
             row.update({k: check[k] for k in ("verdict", "status", "belief", "trail", "evidence")},
                        own=check["start_chance"] / 100, agent=row["reader"] if stands else check["start_chance"] / 100)
         except Exception as e:
@@ -149,14 +151,22 @@ def score(paths):
             print(f"  reader said {s}: {len(rs)}, started {sum(r['started'] for r in rs)}, "
                   f"Brier reader {brier('reader', rs):.3f}, agent {brier('agent', rs):.3f}")
     milder = [r for r in done if r["verdict"] == "milder"]
-    ok = (len(done) >= 30, brier("agent") < brier("reader"),
-          len(milder) >= 8 and sum(r["started"] for r in milder) >= 0.6 * len(milder))
-    print("bar:", dict(zip(("30 cases", "lower Brier", "60% of 8+ milder calls started"), ok)), "PASS" if all(ok) else "FAIL")
+    if min(r["gw"] for r in rows) >= 9:
+        ok = (len(done) >= 30, brier("agent") < brier("reader"),
+              len(milder) >= 8 and sum(r["started"] for r in milder) >= 0.6 * len(milder))
+        print("first bar:", ok, "PASS" if all(ok) else "FAIL")
+    moved = [r for r in done if abs(r["agent"] - r["reader"]) >= 0.145]
+    nearer = sum(abs(r["agent"] - r["started"]) < abs(r["reader"] - r["started"]) for r in moved)
+    ok = (len(done) >= 20, brier("agent") < brier("reader"), nearer > len(moved) - nearer)
+    print(f"moved 15+ points: {len(moved)}, {nearer} toward what happened\nsecond bar:", ok, "PASS" if all(ok) else "FAIL")
 
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
     if sys.argv[1] == "run":
+        if len(sys.argv) > 5 and sys.argv[5]:
+            GAMEWEEKS = range(int(sys.argv[5]), int(sys.argv[6]) + 1)
+            CASES = 60 if GAMEWEEKS[0] == 9 else 200     # the second test takes every flagged case
         run(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
     else:
         score(sys.argv[2:])

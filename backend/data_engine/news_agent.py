@@ -21,7 +21,8 @@ Three ideas from recent work on forecasting agents:
 
 What it reads comes from the open web, so code decides what counts, not the
 model (_settle): it can cite only stories it was shown, they must name the
-player, and it can only make a call milder. Whether it may change calls at all
+player, it can never raise one, and it can rule one out only on a headline that
+says so. Whether it may change calls at all
 is config.NEWS_AGENT_ACTS, set by a replay against past gameweeks
 (research/2026-12-news-agent). Free: the reader's Gemini key and news feeds.
 """
@@ -249,7 +250,11 @@ def _settle(case: Case, step: dict) -> dict:
     elif SEVERITY[status] == SEVERITY[read]:
         verdict = "confirmed"
     elif SEVERITY[status] > SEVERITY[read]:
-        verdict = "harsher"                             # saved and graded, never applied
+        last = case.player.get("last_played")
+        says_so = [s for s in evidence if case.about_him(s["title"]) and (not last or s["when"] > last)
+                   and team_news.SAYS_HES_OUT.search(team_news._fold(s["title"]))]
+        verdict = "harsher" if status == "out" and says_so else "unresolved"
+        evidence = says_so or evidence
     elif [s for s in evidence if s["id"] != "S1"] and newest >= case.flagged_on:
         verdict = "milder"
     else:
@@ -322,8 +327,9 @@ def learn(calls: dict, played: dict, finished_gws: set) -> list:
 
 def review(news: dict, clubs: list, deadline: datetime) -> None:
     """Investigate the flagged calls, in place. Each gets item["check"], the
-    agent's finding. With NEWS_AGENT_ACTS, a milder finding replaces the call.
-    One that fails leaves the reader's call as it was."""
+    agent's finding. With NEWS_AGENT_ACTS, a milder or harsher finding replaces
+    the call, and one that agrees he's doubtful sets the chance. Anything else
+    leaves the reader's call as it was."""
     players = {p["player_id"]: (p, c["fixture"]) for c in clubs for p in c["players"]}
     flagged = [i for i in news.get("items", []) if i["status"] in team_news.CHECKED
                and i.get("source_url") and i.get("player_id") in players]
@@ -339,8 +345,13 @@ def review(news: dict, clubs: list, deadline: datetime) -> None:
         item["check"] = check
         logger.info("News agent: %s, %s -> %s (%s, %d%% to start). %s", item["name"], check["read"],
                     check["status"], check["verdict"], check["start_chance"], check["belief"])
-        if check["verdict"] == "milder" and config.NEWS_AGENT_ACTS:
-            best = max((e for e in check["evidence"] if e["url"] != item["source_url"]), key=lambda e: e["date"])
+        if not config.NEWS_AGENT_ACTS:
+            pass
+        elif check["verdict"] == "confirmed":
+            item["start_chance"] = check["start_chance"]
+        elif check["verdict"] in ("milder", "harsher"):
+            best = max((e for e in check["evidence"] if check["verdict"] == "harsher" or e["url"] != item["source_url"]),
+                       key=lambda e: e["date"])
             # Milder only: a cleared player goes back to no news, never up to
             # "expected to start", which would raise his projection.
             status = "no_news" if SEVERITY[check["status"]] == 0 else check["status"]
