@@ -33,13 +33,17 @@ def story(title, hours=5, link=None, **more):
             "when": NOW - timedelta(hours=hours), **more}
 
 
-def reply(move="decide", chance=80, status="expected_to_start", evidence=("S2",), **more):
+def reply(move="decide", chance=85, evidence=("S2",), **more):
     return json.dumps({"start_chance": chance, "belief": "Rose: nothing to worry about", "unsure": "", "move": move,
-                       "status": status, "evidence": list(evidence), **more})
+                       "evidence": list(evidence), **more})
 
 
-def work(replies, it=None, found=()):
-    case = news_agent.Case(it or item(), HILL, "home vs Aston Villa", NOW + timedelta(days=1))
+def work(replies, it=None, found=(), judges=None):
+    """judges: the later judgements' chances; the same as the decision's if not given."""
+    last = json.loads(replies[-1])
+    judges = judges or [last["start_chance"]] * (news_agent.JUDGEMENTS - 1)
+    replies = [*replies, *(j if isinstance(j, Exception) else reply(chance=j, evidence=last["evidence"]) for j in judges)]
+    case = news_agent.Case(it or item("doubtful"), HILL, "home vs Aston Villa", NOW + timedelta(days=1))
     with mock.patch.object(team_news, "_call_gemini", side_effect=replies) as call, \
          mock.patch.object(team_news, "search", return_value=list(found)) as search, \
          mock.patch.object(news_agent, "_feed", return_value=[]), mock.patch.object(news_agent.time, "sleep"):
@@ -50,45 +54,54 @@ ROSE = story("Rose delivers James Hill injury update")
 
 
 class Investigate(unittest.TestCase):
-    def test_searches_then_makes_the_call_milder_on_a_newer_story(self):
-        check, call, search = work([reply("search", 40, query="Hill Rose concussion"), reply()], found=[ROSE])
+    def test_gathers_searches_then_clears_him(self):
+        check, call, search = work([reply("search", 40, words="concussion scan"), reply()], found=[ROSE])
         self.assertEqual((check["read"], check["status"], check["verdict"], check["start_chance"]),
-                         ("out", "expected_to_start", "milder", 80))
+                         ("doubtful", "expected_to_start", "milder", 85))
         self.assertEqual(check["evidence"][0]["title"], ROSE["title"])
-        self.assertIn("Hill Rose concussion", search.call_args[0][0])
-        second = call.call_args_list[1][0][0]             # the next step sees the belief, story and lesson
-        for text in ("40% to start", ROSE["title"], "a lesson"):
+        self.assertEqual([t["move"] for t in check["trail"]], ["gather", "search", "decide"])
+        self.assertIn(ROSE["title"], call.call_args_list[0][0][0])     # gathered before its first move
+        second = call.call_args_list[1][0][0]
+        for text in ("40% to start", "a lesson", "concussion scan"):
             self.assertIn(text, second)
 
-    def test_milder_needs_a_story_that_names_him_and_is_no_older(self):
-        for found in ([story("Bournemouth beat Palace")], [story("Hill fit and firing", hours=24 * 4)], []):
-            check, *_ = work([reply("search", query="q"), reply()], found=found)
-            self.assertEqual(check["verdict"], "unresolved", found)
-        for cited in ("S1", "S9"):                         # the flagged story alone, or one it was never shown
-            check, *_ = work([reply("search", query="q"), reply(evidence=[cited])], found=[ROSE])
+    def test_the_search_is_built_for_it(self):
+        _, _, search = work([reply("search", 40, words="Hill Rose AND concussion Bournemouth scan training bench ban"), reply()],
+                            found=[ROSE])
+        first, second = (c[0][0] for c in search.call_args_list[:2])
+        self.assertIn('"Hill" ("AFC Bournemouth" OR "Bournemouth") when:', first)
+        self.assertIn("(Rose OR concussion OR scan OR training)", second)      # no name, no operators, four at most
+        self.assertIn('"press conference"', search.call_args_list[2][0][0])    # nothing new, so it widened
+
+    def test_judgements_are_averaged_and_one_may_fail(self):
+        check, call, _ = work([reply("search"), reply(chance=50)], found=[ROSE], judges=[75, 85])
+        self.assertEqual((check["chances"], check["start_chance"], check["verdict"]), ([50, 75, 85], 72, "confirmed"))
+        self.assertEqual(call.call_args_list[-1][0][2], 0.8)                   # from scratch, not the same answer again
+        self.assertNotIn("What you believed", call.call_args_list[-1][0][0])
+        check, *_ = work([reply("search"), reply(chance=50)], found=[ROSE], judges=[RuntimeError("503"), 50])
+        self.assertEqual(check["chances"], [50, 50])
+
+    def test_the_status_follows_from_the_number(self):
+        for read, chance, status, verdict in (("doubtful", 5, "out", "harsher"), ("doubtful", 70, "doubtful", "confirmed"),
+                                              ("doubtful", 85, "expected_to_start", "milder"),
+                                              ("rotation_risk", 65, "expected_to_start", "milder"),
+                                              ("rotation_risk", 40, "rotation_risk", "confirmed")):
+            check, *_ = work([reply("search"), reply(chance=chance)], it=item(read), found=[ROSE])
+            self.assertEqual((check["status"], check["verdict"]), (status, verdict), (read, chance))
+
+    def test_nothing_cited_about_him_settles_nothing(self):
+        for found, cited in (([story("Bournemouth beat Palace")], ["S2"]), ([ROSE], []), ([ROSE], ["S9"])):
+            check, *_ = work([reply("search"), reply(chance=0, evidence=cited)], found=found)
             self.assertEqual(check["verdict"], "unresolved", cited)
 
-    def test_it_has_to_search_before_it_decides(self):
-        check, call, search = work([reply("decide"), reply("decide")], found=[ROSE])
-        self.assertEqual(([t["move"] for t in check["trail"]], check["verdict"]), (["search", "decide"], "milder"))
-        self.assertIn("James Hill", search.call_args[0][0])
+    def test_it_has_to_look_further_before_it_decides(self):
+        check, call, _ = work([reply("decide"), reply("decide")], found=[ROSE])
+        self.assertEqual([t["move"] for t in check["trail"]], ["gather", "search", "decide"])
         self.assertNotIn("read,", call.call_args_list[0][0][0].split("Choose one of:")[1][:30])
 
-    def test_ruling_him_out_needs_a_new_headline_that_says_so(self):
-        for found, verdict in ((ROSE, "unresolved"), (story("Hill ruled out for three weeks"), "harsher"),
-                               (story("Hill ruled out for three weeks", hours=30), "unresolved")):  # he has played since
-            check, *_ = work([reply("search", query="q"), reply(status="out", chance=0)], it=item("doubtful", days=2),
-                             found=[found])
-            self.assertEqual(check["verdict"], verdict, found["title"])
-
-    def test_a_likely_starter_is_not_a_rotation_risk(self):
-        for chance, status in ((75, "expected_to_start"), (40, "rotation_risk")):
-            check, *_ = work([reply("search", query="q"), reply(status="rotation_risk", chance=chance)], found=[ROSE])
-            self.assertEqual((check["status"], check["verdict"]), (status, "milder"))
-
     def test_it_must_decide_on_its_last_move(self):
-        check, call, _ = work([reply("search", query=f"q{n}") for n in range(news_agent.MAX_STEPS)], found=[ROSE])
-        self.assertEqual(call.call_count, news_agent.MAX_STEPS)
+        check, call, _ = work([reply("search", words=f"q{n}") for n in range(news_agent.MAX_STEPS)], found=[ROSE])
+        self.assertEqual(call.call_count, news_agent.MAX_STEPS + news_agent.JUDGEMENTS - 1)
         self.assertEqual(check["trail"][-1]["move"], "decide")
 
     def test_first_names_do_not_count_as_naming_him(self):
@@ -96,6 +109,11 @@ class Investigate(unittest.TestCase):
         self.assertFalse(named("Reece James out of Chelsea trip"))
         self.assertTrue(named("Rose calls Hill a warrior"))
         self.assertTrue(news_agent._names("Van Dijk a doubt", "Virgil van Dijk", "Virgil"))
+
+    def test_a_site_called_hill_is_not_about_hill(self):
+        case = news_agent.Case(item(), HILL, "f", NOW)
+        case.add({**story("Betting tips - William Hill News"), "source": "William Hill News"})
+        self.assertFalse(case.stories[1]["names_him"])
 
     def test_opens_only_what_a_site_allows(self):
         case = news_agent.Case(item(), HILL, "f", NOW)
@@ -111,40 +129,48 @@ class Investigate(unittest.TestCase):
             self.assertTrue(case.stories[1]["text"].startswith("Hill has a cut"))
             self.assertEqual(case.read("S2"), "that story can't be opened")    # already read
 
+    def test_a_site_that_says_no_to_ai_is_left_alone(self):
+        for robots, ok in (("User-agent: *\nAllow: /", True), ("# no text and data mining\nUser-agent: *\nAllow: /", False),
+                           ("User-agent: *\nDisallow: /", False)):
+            with mock.patch.dict(news_agent._robots, clear=True), \
+                 mock.patch.object(team_news._feeds, "get", return_value=mock.Mock(ok=True, text=robots)):
+                self.assertEqual(news_agent._allowed("https://site/a"), ok, robots)
+
 
 class Review(unittest.TestCase):
     def _review(self, check, acts, it=None):
-        news = {"items": [it or item(), {**item(), "player_id": 1, "status": "no_news"}]}
+        news = {"items": [it or item("doubtful"), {**item(), "player_id": 1, "status": "no_news"}]}
         clubs = [{"club": "Bournemouth", "fixture": "f", "players": [HILL]}]
         with mock.patch.object(news_agent, "investigate", side_effect=check) as run, \
              mock.patch.object(config, "NEWS_AGENT_ACTS", acts), mock.patch.object(news_agent.time, "sleep"):
             news_agent.review(news, clubs, NOW)
-        self.assertEqual(run.call_count, 1)                # only what was flagged
+        self.assertEqual(run.call_count, len(check))       # only what was flagged and isn't settled
         return news["items"][0]
 
-    MILD = {"read": "out", "verdict": "milder", "status": "expected_to_start", "start_chance": 85, "belief": "fine",
+    MILD = {"read": "doubtful", "verdict": "milder", "status": "expected_to_start", "start_chance": 85, "belief": "fine",
             "evidence": [{"title": "t", "url": "https://x/new", "source": "s", "date": NOW.date().isoformat()}], "trail": []}
 
     def test_shadow_saves_the_finding_and_changes_nothing(self):
         it = self._review([self.MILD], acts=False)
-        self.assertEqual((it["status"], it["check"]["status"]), ("out", "expected_to_start"))
+        self.assertEqual((it["status"], it["check"]["status"]), ("doubtful", "expected_to_start"))
+
+    def test_a_headline_that_says_out_is_not_rechecked(self):
+        self.assertNotIn("check", self._review([], True, item("out", "Hill ruled out for three weeks")))
 
     def test_acting_clears_the_call_without_raising_him(self):
         it = self._review([self.MILD], acts=True)
         self.assertEqual((it["status"], it["source_url"]), ("no_news", "https://x/new"))
 
     def test_acting_rules_him_out_or_sets_the_chance(self):
-        it = self._review([{**self.MILD, "read": "doubtful", "verdict": "harsher", "status": "out", "start_chance": 0}],
-                          True, item("doubtful"))
+        it = self._review([{**self.MILD, "verdict": "harsher", "status": "out", "start_chance": 3}], True)
         self.assertEqual((it["status"], it["source_url"]), ("out", "https://x/new"))
-        it = self._review([{**self.MILD, "verdict": "confirmed", "status": "doubtful", "start_chance": 30}], True,
-                          item("doubtful"))
+        it = self._review([{**self.MILD, "verdict": "confirmed", "status": "doubtful", "start_chance": 30}], True)
         self.assertEqual((it["status"], it["start_chance"], it["source_url"]), ("doubtful", 30, "https://x/flag"))
 
     def test_unresolved_or_failed_leaves_the_reader_alone(self):
-        self.assertEqual(self._review([{**self.MILD, "verdict": "unresolved"}], True)["status"], "out")
+        self.assertEqual(self._review([{**self.MILD, "verdict": "unresolved"}], True)["status"], "doubtful")
         it = self._review([RuntimeError("503")], acts=True)
-        self.assertEqual((it["status"], "check" in it), ("out", False))
+        self.assertEqual((it["status"], "check" in it), ("doubtful", False))
 
 
 class Playbook(unittest.TestCase):

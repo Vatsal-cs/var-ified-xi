@@ -1,0 +1,60 @@
+# The rebuilt news agent, on last season
+
+Written 2026-12-30, before any of 2025-26 was read. The first agent failed both
+its tests (PREREGISTRATION.md). This is a different agent and a bigger test.
+
+## What its 83 graded calls showed (GW5-17 of 2026-27)
+All after the fact, so these are reasons for the changes and not results.
+- "Out" calls need no checking: the reader was right on 36 of 37, and the agent
+  made them slightly worse.
+- On the 46 others it said exactly 50% 20 times. A quarter of its searches found
+  nothing: it typed long sentences, often with a past manager's name in them.
+- The rules overruled its best calls. All 8 times it gave him no chance, he
+  didn't start; 7 of those were thrown away or left at the reader's figure.
+- On those 46: reader 0.284, agent 0.256, its own chance with no rules 0.186.
+
+## What changed
+1. It checks only "doubtful" and "rotation risk".
+2. Code gathers everything recent that names him before its first move, and
+   builds its searches: it picks up to four words, code adds his name and club.
+3. The decision is judged twice more from scratch and the three are averaged in
+   log-odds.
+4. Its number counts, and the status follows from it: 10% or less is out, 80% or
+   more clears a doubt (60% for a rotation risk). With no story about him behind
+   it, the reader's call stands.
+5. It's told how often such players started in GW5-17, and which stories are
+   from before his last match.
+6. Live only: 11 sites whose stories it may open, up from 2.
+
+## Data
+2025-26, read as things stood at midnight before each deadline day, with FPL's
+own flags from before each deadline. Players who started 3 or more of their
+club's last 4 league matches. Every call the reader made "doubtful" or
+"rotation risk". The outcome is whether he started the next league match.
+- GW18-20: to look at and fix things with. Not reported as a result.
+- GW21-37: the test, run once with the agent frozen.
+
+## The bar, all three
+1. at least 40 cases;
+2. a lower Brier score than the reader's;
+3. the whole 95% interval of that difference below zero (10,000 resamples of
+   the cases).
+
+Pass: it replaces the first agent. Fail: it isn't an improvement, and that's
+what gets reported. **Either way it stays in shadow.** What lets it act is still
+its live calls from GW19 on, once there are 30.
+
+## Also reported, deciding nothing
+- FPL's own chance of playing, on the same cases.
+- The first agent on the same cases, if the free quota lasts.
+- The agent with every story taken away. If that does as well, it's remembering
+  last season, or the minutes and FPL's flag were enough, and the searching adds
+  nothing.
+
+## Known limits
+- The model may have read about 2025-26 in training. The no-news arm shows how
+  much that could be worth.
+- Old stories carry a day and no time, so deadline day's news is dropped, and
+  old stories can't be opened. Live it sees more.
+- FPL's flags are from a snapshot between gameweeks, not the last hour.
+- Fewer bad calls, not a points gain. No points claim will be made from it.

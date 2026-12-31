@@ -6,6 +6,7 @@ flagged on the eve of each deadline, and what the agent made of it.
     python research/2026-12-news-agent/replay.py score <out.json> [...]
 
 Needs GEMINI_API_KEY, so it runs in GitHub Actions (news-check.yml, mode replay).
+The agent has been rebuilt since: check out 3c554d0 to repeat these.
 """
 
 import json

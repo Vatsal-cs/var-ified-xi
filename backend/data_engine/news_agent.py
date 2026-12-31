@@ -4,16 +4,18 @@ Path: var-ified-xi/backend/data_engine/news_agent.py
 
 Checks the team-news reader's doubtful calls before the model acts on them.
 
-The reader (team_news.py) reads headlines once. That's enough for "ruled out"
-and not for "covered in blood after horror collision", which it took to mean
-Hill was out. This agent takes each call the reader flagged and investigates:
-it searches the news again in its own words, opens stories where the site
-allows it, and stops when it's sure.
+The reader (team_news.py) reads headlines once. That's enough for "ruled out",
+which it gets right (36 of 37 in GW5-17), and not for "a doubt": 15 of those 39
+started. So this agent takes the calls that aren't settled and investigates.
+Code first gathers everything recent about him; then the agent searches and
+opens stories until it's sure.
 
-Three ideas from recent work on forecasting agents:
+What it's built on, from recent work on forecasting agents:
   * A belief it has to state at every step: the chance he starts, why, and
     what it's still unsure about. The next step sees that and the evidence,
     not a growing pile of raw searches (arXiv 2604.18576).
+  * Several judgements, not one: when it's done looking, the same evidence is
+    judged again from scratch and the chances are averaged (same paper).
   * A playbook of short lessons from its own graded mistakes, added to one at
     a time and never rewritten whole (arXiv 2510.04618).
   * One agent. In a live World Cup study a critic and a combiner on top of a
@@ -21,14 +23,14 @@ Three ideas from recent work on forecasting agents:
 
 What it reads comes from the open web, so code decides what counts, not the
 model (_settle): it can cite only stories it was shown, they must name the
-player, it can never raise one, and it can rule one out only on a headline that
-says so. Whether it may change calls at all
-is config.NEWS_AGENT_ACTS, set by a replay against past gameweeks
+player, and it can never raise one above "no news". Whether it may change calls
+at all is config.NEWS_AGENT_ACTS, set by its record
 (research/2026-12-news-agent). Free: the reader's Gemini key and news feeds.
 """
 
 import json
 import logging
+import math
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -44,12 +46,16 @@ from data_engine import team_news
 logger = logging.getLogger(__name__)
 
 MAX_CASES = 5                   # a refresh; the worst calls first
-MAX_STEPS = 6
+MAX_STEPS = 5
+JUDGEMENTS = 3                  # of the same evidence, averaged
+STORIES_AT_FIRST = 12
 STORIES_PER_SEARCH = 8
+CHECKS = ("doubtful", "rotation_risk")      # a headline that says "out" is right already
 PAUSE = 5                       # seconds between calls, for the free per-minute limit
 SEVERITY = {"out": 3, "doubtful": 2, "rotation_risk": 1, "expected_to_start": 0, "no_news": 0}
 MAX_LESSONS = 12
-LIKELY = 60                     # % to start from which he isn't a rotation risk
+LIKELY = {"doubtful": 80, "rotation_risk": 60}      # % to start from which the call is cleared
+CERTAIN = 10                    # and at or under which he's out
 SURE_AND_WRONG = 0.70           # how far off a chance has to be to teach a lesson
 
 SYSTEM = ("You check Premier League team news for an FPL manager. One player at a time, you work out "
@@ -59,9 +65,24 @@ SYSTEM = ("You check Premier League team news for an FPL manager. One player at 
           "Use only the stories you are shown. Your own memory of managers and squads is out of date: a club's "
           "manager is whoever these stories say he is.")
 
+# What the reader's calls on regular starters came to in GW5-17 of 2026-27
+# (research/2026-12-news-agent/results).
+FOR_SCALE = ("For scale: of 39 regular starters called doubtful, 15 started. When nothing newer was found it was "
+             "about half. When the manager or club had given weeks out, surgery or a ban, none of 8 started. "
+             "Regulars with no bad news start about 85% of the time.")
+
 # Feeds that link straight to the story (Google News's links don't), from sites
-# whose robots.txt allows it. Checked again before anything is opened.
-STORY_FEEDS = ("https://www.fantasyfootballscout.co.uk/feed", "https://www.standard.co.uk/sport/football/rss")
+# whose robots.txt allows it and says nothing against AI reading them (checked
+# 2026-12-30, and again before anything is opened).
+STORY_FEEDS = (
+    "https://www.fantasyfootballscout.co.uk/feed", "https://www.standard.co.uk/sport/football/rss",
+    "https://www.sportsmole.co.uk/football/rss.xml", "https://www.skysports.com/rss/11661",
+    "https://www.espn.com/espn/rss/soccer/news", "https://www.independent.co.uk/sport/football/rss",
+    "https://www.football.london/?service=rss", "https://www.thisisanfield.com/feed/",
+    "https://www.manchestereveningnews.co.uk/sport/football/?service=rss",
+    "https://www.liverpoolecho.co.uk/sport/football/?service=rss", "https://www.90min.com/posts.rss")
+SAYS_NO_AI = re.compile(r"text and data mining|machine learning|artificial intelligence|\bllms?\b|ai-input\s*=\s*no", re.I)
+PRESS = re.compile(r"\b(press conference|presser|confirms?|reveals?|update|says|team news)\b")
 _robots: dict = {}
 
 
@@ -71,7 +92,8 @@ def _allowed(url: str) -> bool:
         rules = RobotFileParser()
         try:
             r = team_news._feeds.get(f"https://{host}/robots.txt", timeout=15)
-            rules.parse(r.text.splitlines() if r.ok else ["User-agent: *", "Disallow: /"])
+            fine = r.ok and not SAYS_NO_AI.search(r.text)
+            rules.parse(r.text.splitlines() if fine else ["User-agent: *", "Disallow: /"])
         except requests.RequestException:
             rules.parse(["User-agent: *", "Disallow: /"])
         _robots[host] = rules
@@ -117,20 +139,54 @@ class Case:
         key = team_news._fold(story["title"])[:60]
         if any(team_news._fold(s["title"])[:60] == key for s in self.stories):
             return False
+        # Google News ends a title with the site's name, and "William Hill News"
+        # is not a story about James Hill.
+        story = {**story, "title": story["title"].removesuffix(f" - {story['source']}")}
         self.stories.append({**story, "id": f"S{len(self.stories) + 1}", "text": None,
                              "names_him": self.about_him(story["title"])})
         return True
 
-    def search(self, query: str) -> str:
-        query = re.sub(r"\b(when|after|before|site):\S*", " ", query)[:120].strip()
-        found = team_news.search(f"{query} {team_news._within(team_news.NEWS_DAYS)}") if query else []
+    def _worth(self, story: dict) -> tuple:
+        """Sort key: what can be opened, then headlines that name him and say
+        something about whether he plays, then the newest."""
+        headline = story["title"].removesuffix(f" - {story['source']}")
+        title, his = team_news._fold(headline), self.about_him(headline)
+        says = any(p.search(title) for p in (team_news.A_FITNESS_PROBLEM, team_news.SAYS_HES_OUT,
+                                             team_news.SAYS_HE_STARTS, PRESS))
+        return not story.get("opens"), not (his and says), not his, not says, -story["when"].timestamp()
+
+    def _take(self, found: list, limit: int) -> int:
         for feed in (() if team_news._as_of[0] else STORY_FEEDS):
-            found += [{**s, "opens": True} for s in _feed(feed) if self.about_him(s["title"])]
-        fresh = team_news._recent(found, 40, set())
-        fresh.sort(key=lambda s: (not s.get("opens"), not self.about_him(s["title"])))
+            found = found + [{**s, "opens": True} for s in _feed(feed) if self.about_him(s["title"])]
         new = 0
-        for s in fresh:
-            new += self.add(s) if new < STORIES_PER_SEARCH else 0
+        for s in sorted(team_news._recent(found, 100, set()), key=self._worth):
+            new += self.add(s) if new < limit else 0
+        return new
+
+    def _query(self, words: list, about: str = "player") -> str:
+        """The search, built here: left to write its own, the agent typed whole
+        sentences with last season's managers in them, and a quarter found nothing."""
+        club = team_news.FULL_NAME.get(self.item["club"], self.item["club"])
+        where = f'("{club}" OR "{self.item["club"]}")' if club != self.item["club"] else f'"{club}"'
+        who = f'"{self.known_as}" ' if about != "club" else ""
+        return f"{who}{where}{' (' + ' OR '.join(words) + ')' if words else ''} {team_news._within(team_news.NEWS_DAYS)}"
+
+    def gather(self) -> str:
+        """Everything recent that names him, before the agent's first move."""
+        new = self._take(team_news.search(self._query([])), STORIES_AT_FIRST)
+        return f"{new} new stories"
+
+    def search(self, words: str, about: str = "player") -> str:
+        """Up to four words, any of which may match, about him or his club's
+        press conference. Too few stories, and it widens."""
+        his = set(re.findall(r"[a-z]+", team_news._fold(f"{self.item['name']} {self.known_as} {self.item['club']}")))
+        words = [w for w in re.findall(r"[^\W\d_]{3,}", words) if team_news._fold(w) not in his and w not in ("AND", "NOT", "OR")]
+        words = list(dict.fromkeys(words))[:4]
+        if about == "club":
+            words = list(dict.fromkeys([*words, "injury", "fitness", '"team news"', '"press conference"']))
+        new = self._take(team_news.search(self._query(words, about)), STORIES_PER_SEARCH)
+        if new < 2 and about != "club":
+            new += self._take(team_news.search(self._query(['"press conference"', '"team news"'], "club")), STORIES_PER_SEARCH)
         return f"{new} new stories"
 
     def read(self, story_id: str) -> str:
@@ -149,50 +205,66 @@ class Case:
         return f"opened {story['id']}" if story["text"] else f"{story['id']} doesn't say anything about him"
 
     def moves(self, left: int) -> list:
-        """What it may do next. It has to search before it decides: on its first
-        tries it asked for a story that couldn't be opened, then gave up."""
+        """What it may do next. It has to look further before it decides: on
+        its first tries it asked for a story that couldn't be opened, then gave up."""
         if left <= 1:
             return ["decide"]
         can_open = any(s.get("opens") and s["text"] is None for s in self.stories)
-        searched = any(t["move"] == "search" for t in self.trail)
-        return ["search"] + ["read"] * can_open + ["decide"] * searched
+        looked = any(t["move"] in ("search", "read") for t in self.trail)
+        return ["search"] + ["read"] * can_open + ["decide"] * looked
 
-    def prompt(self, left: int, lessons: list) -> str:
+    def evidence(self, lessons: list) -> list:
+        """The case so far, as every step and every judgement sees it."""
         it, p = self.item, self.player
+        last = p.get("last_played")
         lines = [f"Today is {team_news._now():%A %d %B %Y, %H:%M} UTC. FPL deadline: {self.deadline:%A %d %B, %H:%M} UTC.",
                  f"Player: {it['name']} (known as {self.known_as}), {it['club']}. Next match: {self.fixture}.",
-                 f"Minutes in his last matches, newest last: {', '.join(map(str, p.get('minutes') or [])) or 'unknown'}.",
+                 f"Minutes in his last matches, newest last: {', '.join(map(str, p.get('minutes') or [])) or 'unknown'}."
+                 + (f" He last played on {last:%d %B}." if last else ""),
                  f"FPL's own flag: {p.get('fpl') or 'unknown'}.",
-                 f"The call to check: \"{it['status']}\", made from story S1.", ""]
+                 f"The call to check: \"{it['status']}\", made from story S1.", FOR_SCALE, ""]
         if lessons:
             lines += ["Lessons from past mistakes:", *[f"- {l}" for l in lessons], ""]
         lines.append("Stories so far:")
-        for s in self.stories:
-            lines.append(f"  [{s['id']}] {s['when']:%d %b %H:%M} | {s['source']} | {s['title'][:160]}"
+        for s in sorted(self.stories, key=lambda s: s["when"], reverse=True):
+            before = " | before his last match" if last and s["when"] < last else ""
+            lines.append(f"  [{s['id']}] {s['when']:%a %d %b} | {s['source']} | {s['title'][:160]}{before}"
                          + (" | can be opened" if s.get("opens") and s["text"] is None else ""))
             if s["text"]:
                 lines.append(f"      It says: {s['text']}")
-        if self.trail:
-            t = self.trail[-1]
-            lines += ["", f"What you believed last step: {t['chance']}% to start. {t['belief']}",
-                      f"Still unsure about: {t['unsure'] or 'nothing'}",
-                      "Your moves so far: " + "; ".join(f"{x['move']} {x['detail']} ({x['result']})" for x in self.trail)]
+        return lines
+
+    RULES = ["Look for the newest thing his manager or club said about him. If stories disagree, find out which",
+             "is newer and who is speaking. A website's guess at the line-up is weak evidence; a ban, surgery or",
+             "weeks out is strong. Don't say 50 because you're unsure: say how often a player in this",
+             "position starts."]
+
+    def prompt(self, left: int, lessons: list) -> str:
+        lines = self.evidence(lessons)
+        t = self.trail[-1]
+        lines += ["", "Your moves so far: " + "; ".join(f"{x['move']} {x['detail']} ({x['result']})" for x in self.trail)]
+        if t["chance"] is not None:
+            lines += [f"What you believed last step: {t['chance']}% to start. {t['belief']}",
+                      f"Still unsure about: {t['unsure'] or 'nothing'}"]
         lines += ["", f"Moves left: {left}. Choose one of: {', '.join(self.moves(left))}.",
-                  "search: new words for a news search, such as his name with his manager's or a specific",
-                  "  question. Don't repeat a search. read: open a story marked \"can be opened\"; do it",
-                  "  before deciding if one might settle the question.",
-                  "decide: when more searching is unlikely to change your mind.",
-                  "Look for the newest thing his manager or club said about him. If stories disagree, find",
-                  "out which is newer and who is speaking. No news about a regular starter is a good sign.",
-                  "Statuses: out = ruled out, banned or certain to miss it; doubtful = a real fitness doubt;",
-                  f"rotation_risk = fit but probably rested or benched (under {LIKELY}% to start); expected_to_start =",
-                  "fit and probably starting; no_news = nothing that bears on this match.",
+                  "search: up to four single words that would settle it, such as training, scan, bench, ban. His name",
+                  "  and club are added for you, so never include a name. about: \"player\", or \"club\" for what his",
+                  "  manager told the press. Don't repeat a search. read: open a story marked \"can be opened\"; do",
+                  "  it before deciding if one might settle the question.",
+                  "decide: when more looking is unlikely to change your mind.", *self.RULES,
                   "Return JSON:",
                   '{"start_chance": <0-100, the chance he starts>, "belief": "<why, in at most 160 characters>",',
                   ' "unsure": "<what you still need to know, or empty>", "move": "<one of the moves>",',
-                  ' "query": "<for search>", "story": "<id, for read>",',
-                  ' "status": "<for decide>", "evidence": ["<ids of the stories your belief rests on>"]}']
+                  ' "words": "<for search>", "about": "<player or club, for search>", "story": "<id, for read>",',
+                  ' "evidence": ["<ids of the stories your belief rests on>"]}']
         return "\n".join(lines)
+
+    def judge_prompt(self, lessons: list) -> str:
+        return "\n".join([*self.evidence(lessons), "",
+                          "Judge it from scratch. First the best reason he starts, then the best reason he doesn't,",
+                          "then the chance.", *self.RULES, "Return JSON:",
+                          '{"for": "<at most 100 characters>", "against": "<at most 100 characters>",',
+                          ' "start_chance": <0-100, the chance he starts>, "evidence": ["<ids it rests on>"]}'])
 
 
 _feed_cache: dict = {}
@@ -205,64 +277,76 @@ def _feed(url: str) -> list:
     return _feed_cache[url]
 
 
-def _step(case: Case, left: int, lessons: list) -> dict:
-    reply = team_news._json_from(team_news._call_gemini(case.prompt(left, lessons), SYSTEM))
+def _chance(reply: dict) -> int:
     try:
-        chance = max(0, min(100, int(float(reply.get("start_chance")))))
+        return max(0, min(100, int(float(reply.get("start_chance")))))
     except (TypeError, ValueError):
         raise ValueError("no start chance in the agent's reply")
+
+
+def _cited(reply: dict) -> set:
+    ids = reply.get("evidence")
+    return {str(i) for i in ids} if isinstance(ids, list) else set()
+
+
+def _step(case: Case, left: int, lessons: list) -> dict:
+    reply = team_news._json_from(team_news._call_gemini(case.prompt(left, lessons), SYSTEM))
     move, allowed = str(reply.get("move", "")).strip().lower(), case.moves(left)
     if move not in allowed:
         move = "decide" if "decide" in allowed else "search"
-    if move == "search" and not str(reply.get("query") or "").strip():
-        reply["query"] = f"{case.item['name']} {case.item['club']} manager injury update"
-    return {**reply, "chance": chance, "belief": str(reply.get("belief") or "")[:200],
-            "unsure": str(reply.get("unsure") or "")[:160],
-            "move": move}
+    return {"chance": _chance(reply), "belief": str(reply.get("belief") or "")[:200],
+            "unsure": str(reply.get("unsure") or "")[:160], "move": move, "cited": _cited(reply),
+            "words": str(reply.get("words") or "")[:80], "story": str(reply.get("story") or "")[:8],
+            "about": "club" if str(reply.get("about", "")).strip().lower() == "club" else "player"}
+
+
+def average(chances: list) -> int:
+    """The mean in log-odds, so that 2% and 10% differ and 0% can't drown the rest."""
+    logits = [math.log(p / (1 - p)) for p in (min(0.98, max(0.02, c / 100)) for c in chances)]
+    mean = sum(logits) / len(logits)
+    return round(100 / (1 + math.exp(-mean)))
 
 
 def investigate(case: Case, lessons: list) -> dict:
     """Work one case to a decision. Raises if the model can't be reached."""
+    case.trail.append({"chance": None, "belief": "", "unsure": "", "move": "gather", "detail": "everything about him",
+                       "result": case.gather()})
     for left in range(MAX_STEPS, 0, -1):
         step = _step(case, left, lessons)
-        detail = str(step.get("query") if step["move"] == "search" else step.get("story") or "")[:120] \
-            if step["move"] != "decide" else ""
-        entry = {"chance": step["chance"], "belief": step["belief"], "unsure": step["unsure"],
-                 "move": step["move"], "detail": detail, "result": ""}
+        detail = {"search": f"{step['words']} ({step['about']})", "read": step["story"], "decide": ""}[step["move"]]
+        entry = {**{k: step[k] for k in ("chance", "belief", "unsure", "move")}, "detail": detail, "result": ""}
         case.trail.append(entry)
         if step["move"] == "decide":
             break
-        entry["result"] = case.search(detail) if step["move"] == "search" else case.read(detail)
+        entry["result"] = case.search(step["words"], step["about"]) if step["move"] == "search" else case.read(detail)
         time.sleep(PAUSE)
-    return _settle(case, step)
+    chances, cited = [step["chance"]], set(step["cited"])
+    for _ in range(JUDGEMENTS - 1):
+        time.sleep(PAUSE)
+        try:                                            # a spare judgement; the decision stands without it
+            reply = team_news._json_from(team_news._call_gemini(case.judge_prompt(lessons), SYSTEM, 0.8))
+            chances.append(_chance(reply))
+            cited |= _cited(reply)
+        except (ValueError, RuntimeError, requests.RequestException) as e:
+            logger.info("News agent: one judgement lost (%s)", e)
+    return _settle(case, step, chances, cited)
 
 
-def _settle(case: Case, step: dict) -> dict:
+def _settle(case: Case, step: dict, chances: list, cited: set) -> dict:
     """What the decision counts for. The rules are here and not in the prompt,
-    so nothing the agent reads can talk it past them."""
-    read, status = case.item["status"], str(step.get("status", "")).strip().lower()
-    cited = step.get("evidence")
-    cited = {str(c) for c in cited} if isinstance(cited, list) else set()
+    so nothing the agent reads can talk it past them. Its number is the claim,
+    and the status follows from it."""
+    read, chance = case.item["status"], average(chances)
     evidence = [s for s in case.stories if s["id"] in cited and s["names_him"]]
-    newest = max((s["when"].date() for s in evidence), default=None)
-    if status == "rotation_risk" and step["chance"] >= LIKELY:      # it said both; the number is the claim
-        status = "expected_to_start"
-    if status not in SEVERITY:
+    status = "out" if chance <= CERTAIN else "expected_to_start" if chance >= LIKELY.get(read, 80) else read
+    if not evidence:                                    # nothing about him behind it
         verdict = "unresolved"
-    elif SEVERITY[status] == SEVERITY[read]:
+    elif status == read:
         verdict = "confirmed"
-    elif SEVERITY[status] > SEVERITY[read]:
-        last = case.player.get("last_played")
-        says_so = [s for s in evidence if case.about_him(s["title"]) and (not last or s["when"] > last)
-                   and team_news.SAYS_HES_OUT.search(team_news._fold(s["title"]))]
-        verdict = "harsher" if status == "out" and says_so else "unresolved"
-        evidence = says_so or evidence
-    elif [s for s in evidence if s["id"] != "S1"] and newest >= case.flagged_on:
-        verdict = "milder"
     else:
-        verdict = "unresolved"                          # no newer story behind it
-    return {"read": read, "verdict": verdict, "status": status if status in SEVERITY else read,
-            "start_chance": step["chance"], "belief": step["belief"],
+        verdict = "harsher" if SEVERITY[status] > SEVERITY[read] else "milder"
+    return {"read": read, "verdict": verdict, "status": status, "start_chance": chance, "chances": chances,
+            "belief": step["belief"],
             "evidence": [{"title": s["title"][:140], "url": s["link"], "source": s["source"],
                           "date": s["when"].date().isoformat()} for s in evidence],
             "trail": case.trail}
@@ -331,9 +415,10 @@ def review(news: dict, clubs: list, deadline: datetime) -> None:
     """Investigate the flagged calls, in place. Each gets item["check"], the
     agent's finding. With NEWS_AGENT_ACTS, a milder or harsher finding replaces
     the call, and one that agrees he's doubtful sets the chance. Anything else
-    leaves the reader's call as it was."""
+    leaves the reader's call as it was, and so does a call it doesn't check:
+    a headline that says he's out."""
     players = {p["player_id"]: (p, c["fixture"]) for c in clubs for p in c["players"]}
-    flagged = [i for i in news.get("items", []) if i["status"] in team_news.CHECKED
+    flagged = [i for i in news.get("items", []) if i["status"] in CHECKS
                and i.get("source_url") and i.get("player_id") in players]
     flagged.sort(key=lambda i: -SEVERITY[i["status"]])
     lessons = lessons_of(playbook())
@@ -352,8 +437,7 @@ def review(news: dict, clubs: list, deadline: datetime) -> None:
         elif check["verdict"] == "confirmed":
             item["start_chance"] = check["start_chance"]
         elif check["verdict"] in ("milder", "harsher"):
-            best = max((e for e in check["evidence"] if check["verdict"] == "harsher" or e["url"] != item["source_url"]),
-                       key=lambda e: e["date"])
+            best = max(check["evidence"], key=lambda e: e["date"])
             # Milder only: a cleared player goes back to no news, never up to
             # "expected to start", which would raise his projection.
             status = "no_news" if SEVERITY[check["status"]] == 0 else check["status"]
@@ -380,8 +464,8 @@ if __name__ == "__main__":
         c = it.get("check")
         if c:
             print(f"\n{it['name']}: the reader said {c['read']}, the agent says {c['status']} "
-                  f"({c['verdict']}, {c['start_chance']}% to start)")
+                  f"({c['verdict']}, {c['start_chance']}% to start, from {c['chances']})")
             for n, t in enumerate(c["trail"], 1):
-                print(f"  {n}. {t['chance']}% | {t['belief']} | unsure: {t['unsure']} | {t['move']} {t['detail']} -> {t['result']}")
+                print(f"  {n}. {'--' if t['chance'] is None else t['chance']}% | {t['belief']} | unsure: {t['unsure']} | {t['move']} {t['detail']} -> {t['result']}")
             for e in c["evidence"]:
                 print(f"     evidence: {e['date']} {e['source']}: {e['title']}")

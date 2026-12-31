@@ -232,12 +232,12 @@ READER = ("You extract Premier League team news from the headlines you are given
           "Never guess beyond them.")
 
 
-def _call_gemini(prompt: str, system: str = READER) -> str:
+def _call_gemini(prompt: str, system: str = READER, temperature: float = 0.1) -> str:
     """One call to a free Gemini model (no tools). Tries the models in
     config.TEAM_NEWS_GEMINI_MODELS in order — all free-tier text models."""
     body = {"systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 8192,
+            "generationConfig": {"temperature": temperature, "maxOutputTokens": 8192,
                                  "responseMimeType": "application/json"}}
     headers = {"x-goog-api-key": os.environ["GEMINI_API_KEY"], "content-type": "application/json"}
     # The model that last answered goes first, the others stay as a fallback:

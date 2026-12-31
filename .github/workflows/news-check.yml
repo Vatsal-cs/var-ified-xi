@@ -6,25 +6,26 @@ name: Check team news
 #   read:   fetches a few clubs' headlines and reads them, about a minute.
 #   agent:  reads your squad's news and investigates what's flagged (clubs:
 #           saved checks the last refresh's flagged calls instead).
-#   replay: the agent on past gameweeks (research/2026-12-news-agent).
+#   replay: the first agent on past gameweeks (research/2026-12-news-agent).
+#   last-season: the rebuilt one on 2025-26 (same folder).
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "read, agent or replay"
+        description: "read, agent, replay or last-season"
         type: choice
-        options: [read, agent, replay]
+        options: [read, agent, replay, last-season]
         default: read
       clubs:
         description: "For read: clubs (FPL names, space-separated), or squad"
         default: "Arsenal Liverpool Chelsea"
       gameweeks:
-        description: "For replay: first and last gameweek, such as 5 8"
+        description: "For replay and last-season: first and last gameweek, such as 5 8"
         default: "9 17"
 
 jobs:
   check:
-    if: inputs.mode != 'replay'
+    if: inputs.mode == 'read' || inputs.mode == 'agent'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +52,7 @@ jobs:
 
   # Two at a time: more would only wait on the free per-minute limit.
   replay:
-    if: inputs.mode == 'replay'
+    if: inputs.mode == 'replay' || inputs.mode == 'last-season'
     runs-on: ubuntu-latest
     timeout-minutes: 130
     strategy:
@@ -72,7 +73,7 @@ jobs:
         working-directory: backend
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -u research/2026-12-news-agent/replay.py run ${{ matrix.shard }} 2 replay-${{ matrix.shard }}.json ${{ inputs.gameweeks }}
+        run: python -u research/2026-12-news-agent/${{ inputs.mode == 'replay' && 'replay' || 'last_season' }}.py run ${{ matrix.shard }} 2 replay-${{ matrix.shard }}.json ${{ inputs.gameweeks }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
