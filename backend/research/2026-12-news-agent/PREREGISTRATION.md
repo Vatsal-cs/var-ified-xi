@@ -95,3 +95,20 @@ is the live calls it makes from GW19 on, once there are 30.
 
 A small test: about 25 cases can show it isn't doing harm, not how much it
 helps. Both replays will be reported together.
+
+## Result of the second replay (2026-12-30): FAIL, stays in shadow
+30 cases, 8 started. Brier: reader 0.161, agent 0.176, a difference of +0.015
+[-0.026, +0.058]. It moved 7 calls by 15 points or more, 3 of them toward what
+happened. Every case is in `results/gw5-8.json`.
+
+The gain in the first replay did not hold up. The one costly mistake was
+putting Munoz from "out" back to 50% on a story that
+only said he had missed training; he didn't start. The
+calls it ruled out were right (1 in 1), and the headline rule stopped two more
+that were also right.
+
+As written above, the next test is its live calls from GW19 on, once there are
+30. No more replays on these weeks.
+
+After this replay, one small fix: when it asks to open a story that can't be
+opened, it now opens one that can.
