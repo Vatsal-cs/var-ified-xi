@@ -28,7 +28,7 @@ It predicts every player's points, plans transfers, lineup and captain six gamew
 | **~87,000** | real gameweek results the model learns from |
 | **6 gameweeks** | of transfers, lineups and captains planned at once by a mixed-integer solver |
 | **40 studies** | run on the model, each judged on a pass/fail rule written before the result; for 34 the plan is in the history first. All of them, failures included, are on the [research lab](https://var-ified-xi.vercel.app/lab) page |
-| **236 tests** | guarding FPL's rules, both test harnesses, the planner and the team-news reader |
+| **251 tests** | guarding FPL's rules, both test harnesses, the planner and the team-news reader |
 | **$0 a month** | free public data, a free AI model, GitHub Actions and Vercel |
 
 ---
@@ -242,8 +242,8 @@ The most useful things this project taught me came from bugs that never crashed 
 | `news-check.yml` | Manual | A one-minute check that the team-news reader works |
 | `simulate.yml` | Manual | Runs a season-long policy race in the cloud and posts the result table |
 
-- **Tests.** 236 unit tests cover each season's transfer rules, both harnesses, the planner, chip timing, the deadline gate, Wildcard/Free Hit handling and the news parser.
-- **Team news with guardrails.** Within 48 hours of a deadline, Google News and BBC Sport headlines, searched by club and by player, are read by a free Gemini model. A call only counts if it cites a headline that names the player, and an injury story has to be newer than his last match; "out" and "doubt" can lower a projection, "starts" can raise one the model had as a doubtful starter, while "rotation" stays display-only until it's been right 60% of the time over 30 checked calls.
+- **Tests.** 251 unit tests cover each season's transfer rules, both harnesses, the planner, chip timing, the deadline gate, Wildcard/Free Hit handling and the news parser.
+- **Team news with guardrails.** Within 48 hours of a deadline, Google News and BBC Sport headlines, searched by club and by player, are read by a free Gemini model. A call only counts if it cites a headline that names the player, and an injury story has to be newer than his last match. An agent then checks each doubtful call: it searches again in its own words, opens stories where a site allows it, states what it believes at every step, and keeps lessons from its own graded mistakes. For now it runs in shadow (`research/2026-12-news-agent`); "out" and "doubt" can lower a projection, "starts" can raise one the model had as a doubtful starter, while "rotation" stays display-only until it's been right 60% of the time over 30 checked calls.
 - **Your chip team.** FPL hides a Wildcard or Free Hit team until the deadline, so `backend/overrides.json` can hold the team you've set; the dashboard shows it and keeps re-checking it, suggesting any change worth a point or more.
 - **Run now.** The dashboard can trigger a fresh run through a server-side route with a scoped token, limited to one run at a time, 10 minutes apart and 6 a day.
 - **Free by design.** Every dependency is a free tier: FPL's public API, ESPN's public feed, Gemini's free tier in a project with no billing, GitHub Actions and Vercel.
@@ -333,7 +333,7 @@ var-ified-xi/
 │   │   ├── season_sim.py            # harness 2: decision quality
 │   │   └── evaluation.py            # multi-seed verdicts with confidence intervals
 │   ├── research/                    # one folder per study: pre-registration, code, results
-│   └── tests/                       # 236 unit tests
+│   └── tests/                       # 251 unit tests
 ├── frontend/
 │   ├── app/                         # This week · Plan & chips · League · Other games · How it works · Lab
 │   ├── components/                  # pitch, captain odds, coin flips, team news…
