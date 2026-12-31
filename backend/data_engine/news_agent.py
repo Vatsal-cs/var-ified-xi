@@ -178,10 +178,11 @@ class Case:
 
     def search(self, words: str, about: str = "player") -> str:
         """Up to four words, any of which may match, about him or his club's
-        press conference. Too few stories, and it widens."""
+        press conference. No words, and it asks about his fitness. Too few
+        stories, and it widens."""
         his = set(re.findall(r"[a-z]+", team_news._fold(f"{self.item['name']} {self.known_as} {self.item['club']}")))
         words = [w for w in re.findall(r"[^\W\d_]{3,}", words) if team_news._fold(w) not in his and w not in ("AND", "NOT", "OR")]
-        words = list(dict.fromkeys(words))[:4]
+        words = list(dict.fromkeys(words))[:4] or ["injury", "fitness", "training", "update"]
         if about == "club":
             words = list(dict.fromkeys([*words, "injury", "fitness", '"team news"', '"press conference"']))
         new = self._take(team_news.search(self._query(words, about)), STORIES_PER_SEARCH)

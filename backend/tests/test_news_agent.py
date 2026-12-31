@@ -72,6 +72,8 @@ class Investigate(unittest.TestCase):
         self.assertIn('"Hill" ("AFC Bournemouth" OR "Bournemouth") when:', first)
         self.assertIn("(Rose OR concussion OR scan OR training)", second)      # no name, no operators, four at most
         self.assertIn('"press conference"', search.call_args_list[2][0][0])    # nothing new, so it widened
+        _, _, search = work([reply("decide"), reply()], found=[ROSE])           # sent back to look, with no words
+        self.assertIn("(injury OR fitness OR training OR update)", search.call_args_list[1][0][0])
 
     def test_judgements_are_averaged_and_one_may_fail(self):
         check, call, _ = work([reply("search"), reply(chance=50)], found=[ROSE], judges=[75, 85])

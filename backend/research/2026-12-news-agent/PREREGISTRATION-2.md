@@ -58,3 +58,22 @@ its live calls from GW19 on, once there are 30.
   old stories can't be opened. Live it sees more.
 - FPL's flags are from a snapshot between gameweeks, not the last hour.
 - Fewer bad calls, not a points gain. No points claim will be made from it.
+
+## Addendum, 2026-12-30, after the practice weeks and before the test
+GW18-20 gave 13 calls and the agent reached 9 of them before the day's free
+quota ran out. Reader 0.188, agent 0.181 on those 9: too few to mean anything,
+and not a result. What they changed:
+- A search with no words in it (it was sent back to look, and hadn't said for
+  what) now asks about injury, fitness, training or an update. Nothing else in
+  the agent changed, and it is frozen from this commit.
+- About 500 calls a day are free, and GW19's own news comes first. So the test
+  runs in two parts, GW21-29 on 31 December and GW30-37 after the GW19 deadline
+  on 1 January. Both run whatever the first one shows, and it's scored once,
+  on the two together.
+- There's no room for the first agent on the same cases, so that comparison is
+  dropped. The no-news arm stays.
+- A call the agent never reached because the quota ran out is left out for
+  everyone.
+- The rebuilt agent takes over in shadow from GW19, before this result: the
+  first one had failed twice, and a shadow changes nothing. Its 30 live calls
+  are its own and start there.

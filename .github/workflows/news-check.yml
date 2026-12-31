@@ -22,6 +22,9 @@ on:
       gameweeks:
         description: "For replay and last-season: first and last gameweek, such as 5 8"
         default: "9 17"
+      start_after:
+        description: "For replay and last-season: wait for this time (UTC, such as 08:05, when the day's free quota resets)"
+        default: ""
 
 jobs:
   check:
@@ -54,7 +57,7 @@ jobs:
   replay:
     if: inputs.mode == 'replay' || inputs.mode == 'last-season'
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
@@ -69,6 +72,14 @@ jobs:
       - name: Install dependencies
         working-directory: backend
         run: pip install -r requirements.txt
+      - name: Wait for the start time
+        if: inputs.start_after != ''
+        env:
+          START: ${{ inputs.start_after }}
+        run: |
+          wait=$(( $(date -u -d "$START" +%s) - $(date -u +%s) ))
+          echo "Waiting $wait seconds"
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
       - name: Replay past gameweeks
         working-directory: backend
         env:

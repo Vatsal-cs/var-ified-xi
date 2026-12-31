@@ -1,7 +1,7 @@
 """
 The rebuilt news agent on 2025-26 (PREREGISTRATION-2.md): the calls the reader
 flagged as doubtful or a rotation risk on the eve of each deadline, judged by
-the agent, the first agent, and the agent with no news at all.
+the agent, and by the same model with no news at all.
 
     python research/2026-12-news-agent/last_season.py run <shard> <shards> <out.json> <first gw> <last gw>
     python research/2026-12-news-agent/last_season.py score <out.json> [...]
@@ -22,8 +22,7 @@ import pandas as pd
 import requests
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parents[1]), str(HERE)]
-import agent_v1                                             # noqa: E402
+sys.path.insert(0, str(HERE.parents[1]))
 import config                                               # noqa: E402
 from data_engine import availability_data, historical_data, news_agent, team_news      # noqa: E402
 
@@ -118,12 +117,7 @@ def no_news(c: dict, lessons: list) -> dict:
     return {"p": news_agent._chance(reply) / 100}
 
 
-def first_agent(c: dict, lessons: list) -> dict:
-    check = agent_v1.investigate(agent_v1.Case(c["item"], c["player"], c["fixture"], c["deadline"]), lessons)
-    return {"verdict": check["verdict"], "p": None if check["verdict"] == "unresolved" else check["start_chance"] / 100}
-
-
-ARMS = {"agent": agent, "no_news": no_news, "first_agent": first_agent}
+ARMS = {"agent": agent, "no_news": no_news}
 
 
 def run(shard: int, shards: int, path: str, first: int, last: int) -> None:
@@ -171,7 +165,7 @@ def score(paths: list) -> None:
     every = [r for p in paths for r in json.loads(Path(p).read_text())]
     rows = [r for r in every if "agent" in r]
     print(f"{len(every)} cases, {len(rows)} judged, {sum(r['started'] for r in rows)} started")
-    for who in ("reader", "agent", "fpl", "no_news", "first_agent"):
+    for who in ("reader", "agent", "fpl", "no_news"):
         has = [r for r in rows if who in r]
         if has:
             print(f"  {who}: Brier {brier(has, who):.3f} on {len(has)}"
