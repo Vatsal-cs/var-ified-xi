@@ -35,6 +35,7 @@ from data_engine import (
     chip_planner,
     chips,
     distributions,
+    news_agent,
     other_matches,
     rivals,
     team_news,
@@ -812,6 +813,10 @@ def _news_record(history_df, bootstrap: dict) -> dict | None:
         path = config.TEAM_NEWS_CALLS_PATH
         calls = json.loads(path.read_text()) if path.exists() else {}
         finished = {e["id"] for e in bootstrap["events"] if e.get("finished")}
+        if config.NEWS_AGENT:                       # its lessons are ready for the next read
+            real = history_df.groupby(["player_id", "round"])[["minutes", "starts"]].sum()
+            for lesson in news_agent.learn(calls, {k: tuple(v) for k, v in zip(real.index, real.values)}, finished):
+                logger.info("News agent learned: %s", lesson)
         return team_news.judge(calls, history_df, finished)
     except Exception as e:
         logger.warning("Team news record skipped: %s", e)

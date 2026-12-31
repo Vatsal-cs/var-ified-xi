@@ -55,6 +55,7 @@ logger = logging.getLogger(__name__)
 STATUSES = ("out", "doubtful", "rotation_risk", "expected_to_start", "no_news")
 APPLIED = ("out", "doubtful")
 RAISES = ("expected_to_start",)
+CHECKED = ("out", "doubtful", "rotation_risk")      # what the agent looks into (news_agent.py)
 CLUBS_PER_CALL = 3
 
 
@@ -641,6 +642,27 @@ def apply(predict_df, news: dict | None, gameweek: int, max_age_days: int = 4,
     return applied
 
 
+def squad_clubs() -> tuple:
+    """(clubs, gameweek, deadline) for the players in the last refresh's news:
+    fetch()'s input without running the whole refresh. For checks by hand."""
+    from data_engine.fetch_data import fetch_bootstrap_static, fetch_element_summary
+    plan = json.loads(config.FRONTEND_JSON_PATH.read_text())
+    short = {p["player_id"]: p for p in plan["projections"]}
+    flags = {e["id"]: e.get("news") for e in fetch_bootstrap_static()["elements"]}
+    by_club = {}
+    for it in json.loads(config.TEAM_NEWS_PATH.read_text())["items"]:
+        if it.get("player_id") not in short:
+            continue
+        p = short[it["player_id"]]
+        history = fetch_element_summary(it["player_id"])["history"]
+        played = [m["kickoff_time"] for m in history if m["minutes"]]
+        by_club.setdefault(p["team"], []).append({
+            "player_id": it["player_id"], "name": it["name"], "known_as": p["name"], "position": p["position"],
+            "last_played": datetime.fromisoformat(max(played).replace("Z", "+00:00")) if played else None,
+            "minutes": [m["minutes"] for m in history[-5:]], "fpl": flags.get(it["player_id"]) or "no injury flag"})
+    clubs = [{"club": c, "fixture": "next match", "players": ps} for c, ps in sorted(by_club.items())]
+    return clubs, plan["gameweek"], plan["deadline"]
+
 
 if __name__ == "__main__":
     # python -m data_engine.team_news Arsenal Chelsea — reads those clubs now
@@ -651,19 +673,7 @@ if __name__ == "__main__":
     clubs = [{"club": c, "fixture": "next match", "players": []} for c in (sys.argv[1:] or ["Arsenal"])]
     gw, deadline = 0, "next deadline"
     if sys.argv[1:] == ["squad"]:
-        plan = json.loads(config.FRONTEND_JSON_PATH.read_text())
-        gw, deadline = plan["gameweek"], plan["deadline"]
-        short = {p["player_id"]: p for p in plan["projections"]}
-        by_club = {}
-        from data_engine.fetch_data import fetch_element_summary
-        for it in json.loads(config.TEAM_NEWS_PATH.read_text())["items"]:
-            if it.get("player_id") in short:
-                p = short[it["player_id"]]
-                played = [m["kickoff_time"] for m in fetch_element_summary(it["player_id"])["history"] if m["minutes"]]
-                by_club.setdefault(p["team"], []).append({
-                    **it, "known_as": p["name"], "position": p["position"],
-                    "last_played": datetime.fromisoformat(max(played).replace("Z", "+00:00")) if played else None})
-        clubs = [{"club": c, "fixture": "next match", "players": ps} for c, ps in sorted(by_club.items())]
+        clubs, gw, deadline = squad_clubs()
     for c in clubs:
         print(f"{c['club']}: {len(headlines(c['club'], c['players']))} headlines in the last {NEWS_DAYS} days")
     if provider():
