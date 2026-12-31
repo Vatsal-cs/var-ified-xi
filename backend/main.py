@@ -783,6 +783,8 @@ def _news_targets(d: dict, team_state, bootstrap: dict, fixtures: list, gameweek
     played = history_df[(history_df["minutes"] > 0) & history_df["player_id"].isin(ids)]
     last = {pid: k.tz_localize("UTC").to_pydatetime()          # kickoffs are UTC with the zone dropped
             for pid, k in played.groupby("player_id")["kickoff_time"].max().items()}
+    recent = {pid: [int(m) for m in g.sort_values("kickoff_time")["minutes"].tail(5)]
+              for pid, g in history_df[history_df["player_id"].isin(ids)].groupby("player_id")}
     matches = {}
     for f in fixtures:
         if f.get("event") != gameweek:
@@ -799,7 +801,8 @@ def _news_targets(d: dict, team_state, bootstrap: dict, fixtures: list, gameweek
                                          "fixture": "; ".join(matches[e["team"]]), "players": []})
         c["players"].append({"player_id": pid, "name": f"{e['first_name']} {e['second_name']}",
                              "known_as": e["web_name"], "position": config.POSITIONS.get(e["element_type"]),
-                             "last_played": last.get(pid)})
+                             "last_played": last.get(pid), "minutes": recent.get(pid, []),
+                             "fpl": e.get("news") or "no injury flag"})
     return sorted(clubs.values(), key=lambda c: c["club"])
 
 

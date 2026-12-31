@@ -79,6 +79,12 @@ TEAM_NEWS_LOG_PATH = DATA_DIR / "team_news_log.json"
 # The last call per player per gameweek, kept for the whole season (the log
 # above keeps only recent reads): what team_news.judge() scores.
 TEAM_NEWS_CALLS_PATH = DATA_DIR / "team_news_calls.json"
+# The agent that checks what the reader flags (data_engine/news_agent.py).
+# NEWS_AGENT_ACTS: whether it may make a call milder, or only have its findings
+# saved. Its bar: research/2026-12-news-agent/PREREGISTRATION.md.
+NEWS_AGENT = True
+NEWS_AGENT_ACTS = False
+NEWS_AGENT_PLAYBOOK_PATH = DATA_DIR / "news_agent_playbook.json"
 
 # ---------------------------------------------------------------------------
 # Deadline reminder (deadline_reminder.py)

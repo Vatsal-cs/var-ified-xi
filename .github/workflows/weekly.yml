@@ -115,6 +115,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add frontend/public/optimized_team.json backend/data/injury_log.json
           git add backend/data/team_news.json backend/data/team_news_log.json backend/data/team_news_calls.json 2>/dev/null || true
+          git add backend/data/news_agent_playbook.json 2>/dev/null || true
           git add backend/data/deadline 2>/dev/null || true
           git add frontend/public/record.json 2>/dev/null || true
           if git diff --staged --quiet; then
