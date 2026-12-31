@@ -653,19 +653,21 @@ def squad_clubs() -> tuple:
     fetch()'s input without running the whole refresh. For checks by hand."""
     from data_engine.fetch_data import fetch_bootstrap_static, fetch_element_summary
     plan = json.loads(config.FRONTEND_JSON_PATH.read_text())
-    short = {p["player_id"]: p for p in plan["projections"]}
-    flags = {e["id"]: e.get("news") for e in fetch_bootstrap_static()["elements"]}
+    boot = fetch_bootstrap_static()
+    teams = {t["id"]: t["name"] for t in boot["teams"]}
+    els = {e["id"]: e for e in boot["elements"]}
     by_club = {}
     for it in json.loads(config.TEAM_NEWS_PATH.read_text())["items"]:
-        if it.get("player_id") not in short:
+        e = els.get(it.get("player_id"))
+        if not e:
             continue
-        p = short[it["player_id"]]
         history = fetch_element_summary(it["player_id"])["history"]
         played = [m["kickoff_time"] for m in history if m["minutes"]]
-        by_club.setdefault(p["team"], []).append({
-            "player_id": it["player_id"], "name": it["name"], "known_as": p["name"], "position": p["position"],
+        by_club.setdefault(teams[e["team"]], []).append({
+            "player_id": it["player_id"], "name": it["name"], "known_as": e["web_name"],
+            "position": config.POSITIONS.get(e["element_type"]),
             "last_played": datetime.fromisoformat(max(played).replace("Z", "+00:00")) if played else None,
-            "minutes": [m["minutes"] for m in history[-5:]], "fpl": flags.get(it["player_id"]) or "no injury flag"})
+            "minutes": [m["minutes"] for m in history[-5:]], "fpl": e.get("news") or "no injury flag"})
     clubs = [{"club": c, "fixture": "next match", "players": ps} for c, ps in sorted(by_club.items())]
     return clubs, plan["gameweek"], plan["deadline"]
 

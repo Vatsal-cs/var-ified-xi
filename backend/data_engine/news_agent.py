@@ -340,9 +340,14 @@ def review(news: dict, clubs: list, deadline: datetime) -> None:
 if __name__ == "__main__":
     # python -m data_engine.news_agent — reads your squad's news now, has the
     # agent check what's flagged and prints how it got there. Changes nothing.
+    # With "saved" it checks the last refresh's flagged calls instead.
+    import sys
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     clubs, gw, deadline = team_news.squad_clubs()
-    news = team_news.fetch(clubs, gw, deadline)
+    if "saved" in sys.argv[1:]:
+        news = {"items": json.loads(config.TEAM_NEWS_PATH.read_text())["items"], "model": "saved calls", "errors": []}
+    else:
+        news = team_news.fetch(clubs, gw, deadline)
     print("model:", news["model"], "| errors:", news["errors"])
     review(news, clubs, datetime.fromisoformat(deadline.replace("Z", "+00:00")))
     print("the reader:", "; ".join(f"{i['name']} {i.get('check', {}).get('read') or i['status']}" for i in news["items"]))

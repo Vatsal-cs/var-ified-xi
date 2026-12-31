@@ -4,7 +4,8 @@ name: Check team news
 # checks it (data_engine/news_agent.py) with the repo's Gemini key. Prints what
 # they say and changes nothing.
 #   read:   fetches a few clubs' headlines and reads them, about a minute.
-#   agent:  reads your squad's news and investigates what's flagged.
+#   agent:  reads your squad's news and investigates what's flagged (clubs:
+#           saved checks the last refresh's flagged calls instead).
 #   replay: the agent on past gameweeks (research/2026-12-news-agent).
 on:
   workflow_dispatch:
@@ -43,7 +44,7 @@ jobs:
         working-directory: backend
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -m data_engine.news_agent
+        run: python -m data_engine.news_agent ${{ inputs.clubs }}
 
   # Two at a time: more would only wait on the free per-minute limit.
   replay:
