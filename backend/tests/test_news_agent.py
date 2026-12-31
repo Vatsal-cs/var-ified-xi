@@ -64,10 +64,15 @@ class Investigate(unittest.TestCase):
         for found in ([story("Bournemouth beat Palace")], [story("Hill fit and firing", hours=24 * 4)], []):
             check, *_ = work([reply("search", query="q"), reply()], found=found)
             self.assertEqual(check["verdict"], "unresolved", found)
-        check, *_ = work([reply(evidence=["S1"])])         # the flagged story alone clears nobody
-        self.assertEqual(check["verdict"], "unresolved")
-        check, *_ = work([reply(evidence=["S9"])])         # nor one it was never shown
-        self.assertEqual(check["verdict"], "unresolved")
+        for cited in ("S1", "S9"):                         # the flagged story alone, or one it was never shown
+            check, *_ = work([reply("search", query="q"), reply(evidence=[cited])], found=[ROSE])
+            self.assertEqual(check["verdict"], "unresolved", cited)
+
+    def test_it_has_to_search_before_it_decides(self):
+        check, call, search = work([reply("decide"), reply("decide")], found=[ROSE])
+        self.assertEqual(([t["move"] for t in check["trail"]], check["verdict"]), (["search", "decide"], "milder"))
+        self.assertIn("James Hill", search.call_args[0][0])
+        self.assertNotIn("read,", call.call_args_list[0][0][0].split("Choose one of:")[1][:30])
 
     def test_harsher_is_noted_and_not_applied(self):
         check, *_ = work([reply("search", query="q"), reply(status="out", chance=0)], it=item("doubtful"), found=[ROSE])

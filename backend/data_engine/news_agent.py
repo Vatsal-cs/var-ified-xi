@@ -145,6 +145,15 @@ class Case:
         story["names_him"] = story["names_him"] or bool(story["text"])
         return "opened" if story["text"] else "it doesn't say anything about him"
 
+    def moves(self, left: int) -> list:
+        """What it may do next. It has to search before it decides: on its first
+        tries it asked for a story that couldn't be opened, then gave up."""
+        if left <= 1:
+            return ["decide"]
+        can_open = any(s.get("opens") and s["text"] is None for s in self.stories)
+        searched = any(t["move"] == "search" for t in self.trail)
+        return ["search"] + ["read"] * can_open + ["decide"] * searched
+
     def prompt(self, left: int, lessons: list) -> str:
         it, p = self.item, self.player
         lines = [f"Today is {team_news._now():%A %d %B %Y, %H:%M} UTC. FPL deadline: {self.deadline:%A %d %B, %H:%M} UTC.",
@@ -165,8 +174,7 @@ class Case:
             lines += ["", f"What you believed last step: {t['chance']}% to start. {t['belief']}",
                       f"Still unsure about: {t['unsure'] or 'nothing'}",
                       "Your moves so far: " + "; ".join(f"{x['move']} {x['detail']} ({x['result']})" for x in self.trail)]
-        moves = ["decide"] if left <= 1 else ["search", "read"] + (["decide"] if self.trail else [])
-        lines += ["", f"Moves left: {left}. Choose one of: {', '.join(moves)}.",
+        lines += ["", f"Moves left: {left}. Choose one of: {', '.join(self.moves(left))}.",
                   "search: new words for a news search, such as his name with his manager's or a specific",
                   "  question. Don't repeat a search. read: open a story marked \"can be opened\"; do it",
                   "  before deciding if one might settle the question.",
@@ -200,10 +208,14 @@ def _step(case: Case, left: int, lessons: list) -> dict:
         chance = max(0, min(100, int(float(reply.get("start_chance")))))
     except (TypeError, ValueError):
         raise ValueError("no start chance in the agent's reply")
-    move = str(reply.get("move", "")).strip().lower()
+    move, allowed = str(reply.get("move", "")).strip().lower(), case.moves(left)
+    if move not in allowed:
+        move = "decide" if "decide" in allowed else "search"
+    if move == "search" and not str(reply.get("query") or "").strip():
+        reply["query"] = f"{case.item['name']} {case.item['club']} manager injury update"
     return {**reply, "chance": chance, "belief": str(reply.get("belief") or "")[:200],
             "unsure": str(reply.get("unsure") or "")[:160],
-            "move": move if move in ("search", "read") and left > 1 else "decide"}
+            "move": move}
 
 
 def investigate(case: Case, lessons: list) -> dict:

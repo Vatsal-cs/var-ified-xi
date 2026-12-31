@@ -12,7 +12,8 @@ One agent, not several (`data_engine/news_agent.py`). It gets only the calls
 the reader flagged: out, doubtful or rotation risk. At each step it states the
 chance he starts, why, and what it's still unsure about, then picks one move:
 search the news again in its own words, open a story, or decide. At most six
-steps. It is also given lessons from past mistakes.
+steps, with at least one search before it decides. It is also given lessons
+from past mistakes.
 
 Code, not the model, decides what counts:
 - it can only cite stories it was shown this time, and they must name him;
