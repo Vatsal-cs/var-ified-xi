@@ -69,6 +69,13 @@ class Bagging(unittest.TestCase):
         out = train_model.predict_points(self.bag, flagged)["predicted_points"]
         self.assertTrue((out == 0).all())
 
+    def test_a_fit_player_isnt_cut_for_old_injuries(self):
+        fit = train_model.predict_points(self.bag, self.pred)
+        often = {int(p): 40 for p in self.pred["player_id"]}      # flagged on 40 days
+        for col in ("predicted_points", "ceiling_points"):
+            np.testing.assert_allclose(
+                train_model.predict_points(self.bag, self.pred, often)[col], fit[col])
+
     def test_start_floor_only_raises(self):
         base = train_model.predict_points(self.bag, self.pred)
         floored = train_model.predict_points(self.bag, self.pred.assign(start_floor=0.9))

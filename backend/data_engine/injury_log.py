@@ -18,9 +18,9 @@ Deliberately NOT used as a trained XGBoost feature (see config.py's
 REPEAT_FLAG_THRESHOLD comment) — we don't have this history for past
 gameweeks retroactively, so folding it into training would create a
 train/predict skew where every historical row shows "0 flags" and only
-live predictions ever show a nonzero count. Instead it's applied as an
-extra dampening multiplier at prediction time only, alongside the
-existing status/chance_of_playing dampening in train_model.py.
+live predictions ever show a nonzero count. It was applied as an extra
+15% cut at prediction time until January 2027, when it turned out to make
+projections worse (config.REPEAT_FLAG_DAMPEN_FACTOR). The log is still kept.
 """
 
 import json
