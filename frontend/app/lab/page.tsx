@@ -45,6 +45,11 @@ const IN_USE: { label: string; title: string; body: string }[] = [
     title: "Averaged five copies of it",
     body: "Kept because its picks are steadier. The points gain alone could be luck.",
   },
+  {
+    label: "Plan transfers and chips together",
+    title: "Planned transfers and chips together",
+    body: "Kept because the old way contradicted itself. The points gain could be luck.",
+  },
 ];
 
 /** One line of the small print, folded until asked for. */

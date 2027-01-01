@@ -639,6 +639,18 @@ HORIZON_DECAY = 0.85
 # Stays 0.12. The live team's expensive bench came from the squad builder's
 # HORIZON_SQUAD_WEIGHT at team creation, not from this.
 BENCH_WEIGHT = 0.12
+# Plan the transfers and the chips together (planner.plan_around_chips) rather
+# than transfers first, so a Bench Boost week's transfers are chosen with the
+# bench counting in full. On since January 2027: +3 [-40, +44] on the tuning
+# seasons and +35 [-26, +94] on the held-back ones, so no detectable effect on
+# points. It's live because the old order planned transfers for a team the chip
+# then changed (research/2027-01-chip-aware-plan).
+PLAN_AROUND_CHIPS = True
+# Play a chip only in a week worth at least this many times a normal one, or
+# when it would otherwise expire (chip_planner.assign). None plays it in the
+# best-looking week, however little that stands out. Off until it passes its
+# test (research/2027-01-chip-bar).
+CHIP_BAR = None
 CAPTAIN_MULTIPLIER = 1.0  # extra points added on top of base (captain scores 2x total)
 
 # How heavily squad membership is rewarded for its whole-horizon value on top

@@ -96,6 +96,8 @@ const P = {
   pointsByPart: { plan: c("57e84ca", "2026-11-21T14:35:31-06:00"), result: c("55ac535", "2026-11-21T15:20:38-06:00") },
   haulDampen: { plan: c("2fc51ea", "2026-11-21T14:48:45-06:00"), result: c("55ac535", "2026-11-21T15:20:38-06:00") },
   factorWeights: { plan: c("541bc6e", "2026-12-20T12:19:46-06:00"), result: c("9b4daa3", "2026-12-20T13:42:47-06:00") },
+  chipAwarePlan: { plan: c("5258baa", "2027-01-01T09:13:40-06:00"), result: c("e6a3e5b", "2027-01-01T11:03:35-06:00") },
+  repeatFlags: both("2d49188", "2027-01-01T08:56:44-06:00"),
 } satisfies Record<string, Proof>;
 
 export const LAB_TESTS: LabTest[] = [
@@ -143,6 +145,21 @@ export const LAB_TESTS: LabTest[] = [
     finding:
       "Shipped on its own test, written down first: steadier picks at no cost. The starting XIs of independently trained versions agreed 86–88% of the time, up from 75–78%, in all four seasons, and points weren't worse (held back: +23 [−34, +82]).",
     harness: BACKTEST, proof: P.seedAveraging,
+  },
+  {
+    label: "Plan transfers and chips together",
+    short: "Plan transfers and chips together",
+    plain: "Kept because the old way contradicted itself, not for points: it picked transfers first, then played a chip that changed the team.",
+    note: "simulator",
+    est: 3, lo: -40, hi: 44, seasons: [0, 3], heldBack: [5, 30],
+    verdict: "shipped",
+    question:
+      "A Bench Boost counts all 15 players, but the planner chose that week's transfers as if the bench barely mattered. Should the transfers be planned around the chips?",
+    finding:
+      "No detectable effect on points: +3 on the tuning seasons, +35 [−26, +94] on the held-back ones, 14 of 20 runs ahead. The rule written first was to ship it unless it fell behind, because it removes a contradiction.",
+    harness:
+      "Season simulator with chips: each version plays its own transfers and chips all season, 5 seeds a season.",
+    proof: P.chipAwarePlan,
   },
 
   // ---- Worse ----
@@ -659,6 +676,13 @@ export const LAB_CHECKS: LabCheck[] = [
     result:
       "It searches again, opens stories and gives its own chance that a player starts. On 53 past calls it was more accurate than the reader (Brier score 0.147 against 0.174; lower is better) but missed one part of its pass mark. On 30 calls it hadn't seen, it was no better (0.176 against 0.161). It keeps running without touching the picks, and its next 30 live calls are the third test.",
     proof: P.newsAgent,
+  },
+  {
+    title: "Should a player with a history of injury flags be marked down once they're fit?",
+    outcome: "Bug fixed",
+    result:
+      "A 15% cut, in the live model but never in a backtest, hit 205 of 483 available players by gameweek 19. It counted days flagged, not injuries, so one three-day knock cost a player all season. Players with the cut were projected 2.69 points and scored 3.29. Without it they'd have been projected 3.17, so it's gone.",
+    proof: P.repeatFlags,
   },
 ];
 

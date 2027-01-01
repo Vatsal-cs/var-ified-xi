@@ -21,7 +21,7 @@ export const GROUPS: { verdict: Verdict; name: string; blurb: string }[] = [
   {
     verdict: "shipped",
     name: "In the model",
-    blurb: "Three clearly gained points, then gained again on two seasons they had never seen. The fourth, averaging five models, makes the picks steadier at no cost.",
+    blurb: "Three clearly gained points, then gained again on two seasons they had never seen. The other two are in for other reasons: averaging five models makes the picks steadier, and planning transfers around the chips fixed a contradiction. Neither cost points.",
   },
   {
     verdict: "worse",

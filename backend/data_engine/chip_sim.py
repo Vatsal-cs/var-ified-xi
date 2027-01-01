@@ -25,6 +25,7 @@ Chip rules as in 2025-26 and 2026-27: one of each per half, the first half's
 by FIRST_HALF_DEADLINE. The Wildcard changes the squad, so it isn't here.
 """
 
+import statistics
 from dataclasses import dataclass, field
 
 import pandas as pd
@@ -150,6 +151,28 @@ def xp_by_gw(per_gw: pd.DataFrame) -> dict:
     out = {}
     for r in per_gw.itertuples():
         out.setdefault(int(r.player_id), {})[int(r.target_gw)] = float(r.predicted_points)
+    return out
+
+
+def club_matches(season_df: pd.DataFrame) -> dict:
+    """{(club, gw): matches}."""
+    return (season_df.drop_duplicates(["round", "team", "kickoff_time"])
+            .groupby(["team", "round"]).size().to_dict())
+
+
+def hide_calendar(xp: dict, players: pd.DataFrame, matches: dict, gw: int, last_gw: int,
+                  visible: int) -> dict:
+    """The projections a manager could have made before the fixture changes were
+    announced. In weeks more than `visible` after gw, a club without exactly
+    one match has its players' projections replaced with their own median
+    single-match week, so later doubles and blanks don't show."""
+    club = players.set_index("player_id")["team"].to_dict()
+    out = {}
+    for pid, weeks in xp.items():
+        single = [v for g, v in weeks.items() if matches.get((club.get(pid), g), 0) == 1]
+        normal = statistics.median(single) if single else weeks.get(gw, 0.0)
+        out[pid] = {**weeks, **{g: normal for g in range(gw + visible + 1, last_gw + 1)
+                                if matches.get((club.get(pid), g), 0) != 1}}
     return out
 
 

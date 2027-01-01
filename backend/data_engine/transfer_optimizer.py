@@ -42,6 +42,12 @@ from config import (
 
 logger = logging.getLogger(__name__)
 
+# What a squad's own points count for in a week a chip is played. Just under a
+# full share for a boosted bench, and just over nothing for a squad sitting out
+# a Free Hit, so the solver still has a reason to pick the best XI and armband.
+BOOSTED_BENCH = 0.99
+FREE_HIT_SHARE = 0.01
+
 
 def build_candidate_pool(players_df: pd.DataFrame, must_include: list) -> pd.DataFrame:
     """Trims the player pool to a tractable size for the MILP.
@@ -87,6 +93,7 @@ def plan_transfers(
     wildcard: bool = False,
     locked_first_week: bool = False,
     horizon_decay: float = None,
+    chips: dict = None,
 ) -> dict:
     """Solves the multi-gameweek transfer problem.
 
@@ -125,6 +132,12 @@ def plan_transfers(
                 hides until the deadline). Week 0 still picks the XI.
     horizon_decay: weight of each later gameweek relative to the one before.
                 Defaults to config.HORIZON_DECAY. Research knob.
+    chips:      {gameweek: "bboost" | "3xc" | "freehit"} — chips already placed
+                (planner.plan_around_chips). A Bench Boost week counts the bench
+                in full, a Triple Captain week the captain once more. In a Free
+                Hit week this squad doesn't play: it makes no transfers, its
+                points count for next to nothing, and the saved free transfers
+                carry over as they were.
 
     Returns the full plan: transfers per gameweek, the resulting squad, and
     the starting XI and captain for the immediate gameweek.
@@ -206,6 +219,7 @@ def plan_transfers(
     # state, which can genuinely have none left. Forcing week 0 to >= 1 gave
     # that check a free transfer that doesn't exist, so a one-move hit read as
     # no hit at all and a two-move hit as -4 instead of -8.
+    chips = chips or {}
     bank_cap = rules.max_free_transfers if rules else MAX_FREE_TRANSFERS
     topups = rules.topups if rules else {}
     unlimited = rules.unlimited_gws if rules else ()
@@ -269,6 +283,8 @@ def plan_transfers(
         # --- Transfers, free transfers and hits ---
         prob += transfers[t] == pulp.lpSum(buy[i, t] for i in ids)
         prob += hits[t] >= transfers[t] - free[t]
+        if chips.get(t) == "freehit":
+            prob += transfers[t] == 0
 
         if idx == 0:
             prob += free[t] == (SQUAD_SIZE if wildcard else team_state.free_transfers)
@@ -287,6 +303,9 @@ def plan_transfers(
         elif gameweeks[idx - 1] in unlimited:
             # An unlimited week banks nothing; the next starts from one.
             prob += free[t] <= 1
+        elif chips.get(gameweeks[idx - 1]) == "freehit":
+            # Like the Wildcard's week: nothing spent, none added.
+            prob += free[t] <= free[gameweeks[idx - 1]]
         else:
             prev = gameweeks[idx - 1]
             used = transfers[prev] - hits[prev]
@@ -314,11 +333,15 @@ def plan_transfers(
     objective = []
     for idx, t in enumerate(gameweeks):
         weight = decay ** idx
+        chip = chips.get(t)
+        played = weight * (FREE_HIT_SHARE if chip == "freehit" else 1.0)
+        armbands = 2 if chip == "3xc" else 1
+        bench = BOOSTED_BENCH if chip == "bboost" else bench_weight
         for i in ids:
             points = obj_xp(i, t)
-            objective.append(weight * points * start[i, t])
-            objective.append(weight * captain_xp(i, t) * tilt(i) * cap[i, t])
-            objective.append(weight * bench_weight * points * (squad[i, t] - start[i, t]))
+            objective.append(played * points * start[i, t])
+            objective.append(played * armbands * captain_xp(i, t) * tilt(i) * cap[i, t])
+            objective.append(played * bench * points * (squad[i, t] - start[i, t]))
         objective.append(-weight * (TRANSFER_HIT_COST + hit_margin) * hits[t])
         # Transfers not paid for with points still aren't free: banking one is
         # worth something, and a sub-noise projected gain is worth nothing.
@@ -340,7 +363,7 @@ def plan_transfers(
         )
 
     return _extract_plan(gameweeks, ids, squad, start, cap, vice, buy, sell,
-                         transfers, hits, free, bank, xp, df, team_state)
+                         transfers, hits, free, bank, xp, df, team_state, chips)
 
 
 def _chosen(var_dict, ids, t):
@@ -348,7 +371,7 @@ def _chosen(var_dict, ids, t):
 
 
 def _extract_plan(gameweeks, ids, squad, start, cap, vice, buy, sell,
-                  transfers, hits, free, bank, xp, df, team_state) -> dict:
+                  transfers, hits, free, bank, xp, df, team_state, chips) -> dict:
     """Turns the solved variables back into a readable plan."""
     names = df.set_index("player_id")["web_name"].to_dict()
     costs = df.set_index("player_id")["now_cost"].to_dict()
@@ -363,8 +386,20 @@ def _extract_plan(gameweeks, ids, squad, start, cap, vice, buy, sell,
         squad_ids = _chosen(squad, ids, t)
 
         n_hits = int(round(hits[t].value() or 0))
+        captain_points = xp(captains[0], t) if captains else 0
+        hit_cost = n_hits * TRANSFER_HIT_COST
+        points = sum(xp(i, t) for i in starters) + captain_points - hit_cost
+        # What the week is worth to this plan, chip included: plans with
+        # different transfers are compared on it (planner.horizon_score). A
+        # Free Hit week scores the same whatever squad sits it out.
+        chip = chips.get(t)
+        score = {"bboost": points + sum(xp(i, t) for i in squad_ids if i not in starters),
+                 "3xc": points + captain_points,
+                 "freehit": -hit_cost}.get(chip, points)
         weeks.append({
             "gameweek": t,
+            "chip": chip,
+            "score": round(score, 2),
             "transfers_in": [
                 {"player_id": i, "name": names.get(i, str(i)),
                  "cost_m": round(costs.get(i, 0) / 10, 1),
@@ -380,18 +415,14 @@ def _extract_plan(gameweeks, ids, squad, start, cap, vice, buy, sell,
             "transfer_count": int(round(transfers[t].value() or 0)),
             "free_transfers": int(round(free[t].value() or 0)),
             "hits": n_hits,
-            "hit_cost": n_hits * TRANSFER_HIT_COST,
+            "hit_cost": hit_cost,
             "bank_m": round((bank[t].value() or 0) / 10, 1),
             "squad_ids": squad_ids,
             "starting_ids": starters,
             "captain_id": captains[0] if captains else None,
             "vice_captain_id": vices[0] if vices else None,
-            "predicted_points": round(
-                sum(xp(i, t) for i in starters)
-                + (xp(captains[0], t) if captains else 0)
-                - n_hits * TRANSFER_HIT_COST,
-                2,
-            ),
+            # Without the chip, which the dashboard shows on its own line.
+            "predicted_points": round(points, 2),
         })
 
     return {"weeks": weeks, "immediate": weeks[0] if weeks else None}
