@@ -648,8 +648,9 @@ BENCH_WEIGHT = 0.12
 PLAN_AROUND_CHIPS = True
 # Play a chip only in a week worth at least this many times a normal one, or
 # when it would otherwise expire (chip_planner.assign). None plays it in the
-# best-looking week, however little that stands out. Off until it passes its
-# test (research/2027-01-chip-bar).
+# best-looking week, however little that stands out. Tested at 1.5: -33
+# [-90, +24], behind in both seasons, because waiting mostly meant playing the
+# chip at its deadline (research/2027-01-chip-bar). Stays None.
 CHIP_BAR = None
 CAPTAIN_MULTIPLIER = 1.0  # extra points added on top of base (captain scores 2x total)
 
