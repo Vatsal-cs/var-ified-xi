@@ -1,0 +1,20 @@
+Copyright (c) 2026-2027 Vatsal-cs (https://github.com/Vatsal-cs)
+All rights reserved.
+
+This repository is public so that the work can be read and evaluated. You may
+read the code, and run it on your own computer to evaluate it. GitHub's Terms of
+Service also let GitHub users view and fork public repositories on GitHub.
+
+Any other use needs written permission from the copyright holder first. That
+includes copying, modifying, redistributing, hosting or selling this software or
+any part of it, and using it in another product or service.
+
+Third-party material is not covered by this notice and stays under its own terms:
+- the fonts in frontend/app/fonts, under the SIL Open Font License 1.1 (see
+  frontend/app/fonts/licenses);
+- data from Fantasy Premier League and other providers;
+- open-source packages this project depends on.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.

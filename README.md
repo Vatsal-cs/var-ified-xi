@@ -375,6 +375,8 @@ For the full story — the train/predict window asymmetry, every config knob and
 
 Built by [Vatsal Jain](https://github.com/Vatsal-cs) to beat the group chat.
 
+<sub>© 2026–2027 Vatsal-cs. All rights reserved: read it and try it, but ask before reusing it ([license](LICENSE)).</sub>
+
 <sub>Not affiliated with the Premier League, Fantasy Premier League or the real VAR. Projections are estimates, not guarantees.</sub>
 
 </div>
