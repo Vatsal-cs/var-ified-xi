@@ -97,6 +97,8 @@ const P = {
   haulDampen: { plan: c("2fc51ea", "2026-11-21T14:48:45-06:00"), result: c("55ac535", "2026-11-21T15:20:38-06:00") },
   factorWeights: { plan: c("541bc6e", "2026-12-20T12:19:46-06:00"), result: c("9b4daa3", "2026-12-20T13:42:47-06:00") },
   chipAwarePlan: { plan: c("5258baa", "2027-01-01T09:13:40-06:00"), result: c("e6a3e5b", "2027-01-01T11:03:35-06:00") },
+  chipBar: { plan: c("a24135a", "2027-01-01T10:15:03-06:00"), result: c("35499fb", "2027-01-01T13:29:24-06:00") },
+  newsAgentRebuilt: { plan: c("1b9f910", "2026-12-30T23:15:14-06:00"), result: c("8b093f2", "2027-01-01T13:28:44-06:00") },
   repeatFlags: both("2d49188", "2027-01-01T08:56:44-06:00"),
 } satisfies Record<string, Proof>;
 
@@ -351,6 +353,21 @@ export const LAB_TESTS: LabTest[] = [
     finding:
       "The archive keeps only FPL's end-of-season ratings, which made fresh ratings look worth about 100 points a season. Rated with the versions published before each kickoff, the gap vanished: it was hindsight (+202 [+42, +367]). Team-ratings work stopped here.",
     harness: BACKTEST, proof: P.ratingsHindsight,
+  },
+  {
+    label: "Chips only in a week worth 1.5 normal ones",
+    short: "Only play a chip when the week clearly stands out",
+    plain: "Few weeks stand out that much, so the chips sat unused and were played at the deadline instead.",
+    note: "simulator",
+    est: -33, lo: -90, hi: 24, seasons: [-5, -28],
+    verdict: "none",
+    question:
+      "The planner plays a chip in its best-looking week, even if that week is barely better than the rest. Should it wait for one that clearly beats a normal week?",
+    finding:
+      "Behind in both seasons. Every second-half Bench Boost waited until gameweek 38 and scored 9.5 a play instead of 12.8. It also didn't stop the early Free Hit it was partly meant for: the model rated those weeks highly, so they cleared the bar and still lost 11 points.",
+    harness:
+      "Season simulator with chips, where later double and blank gameweeks stay hidden until four weeks before, 5 seeds a season.",
+    proof: P.chipBar,
   },
   {
     label: "Free Hit saved for the biggest blank",
@@ -674,8 +691,15 @@ export const LAB_CHECKS: LabCheck[] = [
     title: "Does an AI agent that checks the news reader's doubtful calls get more of them right?",
     outcome: "Failed twice, watch-only",
     result:
-      "It searches again, opens stories and gives its own chance that a player starts. On 53 past calls it was more accurate than the reader (Brier score 0.147 against 0.174; lower is better) but missed one part of its pass mark. On 30 calls it hadn't seen, it was no better (0.176 against 0.161). It keeps running without touching the picks, and its next 30 live calls are the third test.",
+      "It searches again, opens stories and gives its own chance that a player starts. On 53 past calls it was more accurate than the reader (Brier score 0.147 against 0.174; lower is better) but missed one part of its pass mark. On 30 calls it hadn't seen, it was no better (0.176 against 0.161). So it was rebuilt, and the new version has its own test below.",
     proof: P.newsAgent,
+  },
+  {
+    title: "Does the rebuilt AI agent judge doubtful players better than the news reader?",
+    outcome: "Passed, still watch-only",
+    result:
+      "On 58 calls from last season that it had never seen, its Brier score was 0.190 against the reader's 0.296 (−0.107 [−0.174, −0.039]; lower is better). That met the bar, but it isn't shown to beat FPL's own percentage (0.237), and with every news story taken away it still scored 0.209, so the searching may add little. It can't touch the picks until it beats the reader and FPL's flag together on 30 live calls.",
+    proof: P.newsAgentRebuilt,
   },
   {
     title: "Should a player with a history of injury flags be marked down once they're fit?",
