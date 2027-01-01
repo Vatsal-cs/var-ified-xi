@@ -257,8 +257,14 @@ def plan_transfers(
         for etype, quota in SQUAD_POSITION_LIMITS.items():
             prob += pulp.lpSum(squad[i, t] for i in ids if pos[i] == etype) == quota
 
+        # A real-life transfer can leave you with four from one club. FPL lets
+        # you keep them until your next transfer, so a first week that can't
+        # make one isn't held to the limit: there'd be no legal plan at all.
+        stuck = idx == 0 and (locked_first_week or chips.get(t) == "freehit")
         for c in set(club.values()):
-            prob += pulp.lpSum(squad[i, t] for i in ids if club[i] == c) <= MAX_PLAYERS_PER_CLUB
+            held = sum(club[i] == c for i in owned) if stuck else 0
+            prob += (pulp.lpSum(squad[i, t] for i in ids if club[i] == c)
+                     <= max(MAX_PLAYERS_PER_CLUB, held))
 
         # --- Starting XI, captain, vice ---
         for i in ids:
