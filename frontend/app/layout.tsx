@@ -2,31 +2,27 @@
 // Path: var-ified-xi/frontend/app/layout.tsx
 
 import type { Metadata } from "next";
-import { Barlow_Semi_Condensed, Big_Shoulders, Bricolage_Grotesque, Caveat, Geist_Mono, Schibsted_Grotesk } from "next/font/google";
+import { preload } from "react-dom";
+import "./fonts/fonts.css";
 import "./globals.css";
 
-// Signage, labels and big figures: condensed, heavy, stadium boards.
-const display = Big_Shoulders({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-display" });
-
-// Headlines: a narrow grotesque with ink traps, in sentence case, like a
-// back page rather than a scoreboard.
-const headline = Bricolage_Grotesque({ subsets: ["latin"], axes: ["wdth", "opsz"], variable: "--font-headline" });
-
-// Everything you read: a newspaper grotesk with some character.
-const sans = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-sans" });
-
-// Tabular figures for the small measurements.
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
-
-// The shirt-number face: condensed, bold, sporty.
-const kit = Barlow_Semi_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-kit",
-});
-
-// The coach's hand: notes chalked on the board behind the page.
-const chalk = Caveat({ subsets: ["latin"], weight: ["700"], variable: "--font-chalk" });
+// The six typefaces live in app/fonts, so a build never waits on Google Fonts:
+//   --font-display   Big Shoulders: signage, labels and big figures, stadium boards
+//   --font-headline  Bricolage Grotesque: headlines, a narrow grotesque with ink traps
+//   --font-sans      Schibsted Grotesk: everything you read
+//   --font-mono      Geist Mono: tabular figures for the small measurements
+//   --font-kit       Barlow Semi Condensed: the shirt-number face
+//   --font-chalk     Caveat: the coach's hand, chalked on the board
+// These are fetched before the styles ask for them, so text doesn't jump.
+const PRELOAD = [
+  new URL("./fonts/schibsted-grotesk-latin.woff2", import.meta.url),
+  new URL("./fonts/barlow-semi-condensed-700-latin.woff2", import.meta.url),
+  new URL("./fonts/barlow-semi-condensed-600-latin.woff2", import.meta.url),
+  new URL("./fonts/big-shoulders-latin.woff2", import.meta.url),
+  new URL("./fonts/bricolage-grotesque-latin.woff2", import.meta.url),
+  new URL("./fonts/geist-mono-latin.woff2", import.meta.url),
+  new URL("./fonts/caveat-latin.woff2", import.meta.url),
+].map((u) => u.pathname);
 
 export const metadata: Metadata = {
   title: "VAR-ified XI — your FPL week, decided",
@@ -41,12 +37,9 @@ export const metadata: Metadata = {
 const THEME_SCRIPT = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('vx-theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t}catch(e){d.dataset.theme='light'}d.classList.add('js-reveal');setTimeout(function(){if(!window.__vxReveal)d.classList.remove('js-reveal')},4000)})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  PRELOAD.forEach((href) => preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" }));
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${display.variable} ${headline.variable} ${sans.variable} ${mono.variable} ${kit.variable} ${chalk.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
