@@ -1,0 +1,4504 @@
+[
+ {
+  "gw": 21,
+  "name": "Sánchez",
+  "club": "Chelsea",
+  "read": "doubtful",
+  "headline": "Chelsea injury update: Fofana, Sanchez, Cucurella latest return dates - London Evening Standard",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.64,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 64,
+   "chances": [
+    38,
+    75,
+    75
+   ],
+   "belief": "Sanchez missed the recent match against Man City due to a muscle injury and is flagged doubtful. No manager update confirms fitness for Fulham.",
+   "evidence": [
+    {
+     "title": "Chelsea injury update: Fofana, Sanchez, Cucurella latest return dates - London Evening Standard",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYmxKSDlRSUhkcHVMUXFLUDNDcXAwMUxzLXVqZGtFWWJCNjhrUUxUVHdlc2o0Mld4UWlQYmVHeUQ5YVBhdUhNYlRCYTlDanRFNVJvX2VrcHNMT2NURngzMHpjQTdqQW9DV2RKZ3J1UjVsZWlHQ2h1VldMdHZ4WkVVZkNXRTBYU3MwTlBRNXZTTXI4YmQzOXFkSWlHa3l1SzVtRmVMenJhc0lhRTh3WGdTVFZlQmpzbE02TzNzb3dPczVrTW4tTlQ2eVJn?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-04"
+    },
+    {
+     "title": "Why Robert Sanchez Isn’t Playing for Chelsea vs. Man City",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPekM2ZGZua052YUpqbFVJdWpUdjZSNGFRYy1yLVlsNjhYZFlRNGcxZDRTc0dUc2lJanNqdE92VnJrS01hb3ZZNnowSFVUNUZURXVZVW4tcDNieDMyUjNXX1F2bDZSSXkweUc5a2pxVWdFNlNfNU1FNUNrVzQ2MnNsQTdSWFh0VDRWXzg3dw?oc=5",
+     "source": "Sports Illustrated",
+     "date": "2026-01-04"
+    },
+    {
+     "title": "Sanchez, Fofana, Cucurella - Chelsea injury news and return dates after Man City draw",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPLXZzTE8tVXkwQm1lN0pXVEZLa2xVdHhWdWVPLUpSb2g0b1NWU0ZFQy02eTlfdDJseFcyYXdidU1hX0M1bXBkelpLSTB1S3pjZ0YtTFNJQlpDUFE5MFdCdldWczBpVnZQb01qRkZmd2dBbnlONEZ0aVpwYzZ4aFI0anFjNjNzM1RpSWtZd2NqX19yNFljdHlqRk5uU1U3UWFKb0HSAacBQVVfeXFMT2lYZVBuZXlFbGtaOG5zTU5QSzh0dHU3djhoNTREQmlhVDRFRnJFQUhidjFmbnpYbmRVYktDTVdzMFFEYVZpckJWc09jWGhRT3g3R1RySnpFNmhFbFlZWnh0UkZXZ2dpd1RES3lGamVIT0t2ekphTmVzbVQ2QVo3WDhBa1RfN3ptZzZqSHlBd2tBS3RBbjdBUms0MU9lY0ZlVVNYZ1FTX2s?oc=5",
+     "source": "Football London",
+     "date": "2026-01-04"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Sanchez was flagged doubtful in recent updates and missed the Man City match. No manager quote confirms his return for Fulham.",
+     "unsure": "What the manager said about his fitness for the Fulham match",
+     "move": "search",
+     "detail": "press conference injury (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Sanchez missed the recent match and is flagged doubtful. No manager update confirms his return for Fulham.",
+     "unsure": "What the manager said about his fitness for the Fulham match",
+     "move": "search",
+     "detail": "sanchez press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Sanchez missed the recent match with a muscle issue and is flagged doubtful. No manager update confirms his return for Fulham.",
+     "unsure": "What the manager said about his fitness for the Fulham match",
+     "move": "search",
+     "detail": "manager press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Sanchez missed the recent match against Man City due to a muscle injury and is flagged doubtful. No manager update confirms fitness for Fulham.",
+     "unsure": "What the manager said about his fitness for the Fulham match",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 21,
+  "name": "Ekitiké",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Hugo Ekitike injury confirmed as Arne Slot explains doubt for Arsenal - This Is Anfield",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.53,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 53,
+   "chances": [
+    75,
+    45,
+    38
+   ],
+   "belief": "Arne Slot addressed Ekitiké's injury doubt ahead of the Arsenal clash, but no definitive ruling out has been given yet.",
+   "evidence": [
+    {
+     "title": "Hugo Ekitike injury confirmed as Arne Slot explains doubt for Arsenal - This Is Anfield",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZ1VqV2RPcjFIdjEwTzNGVk5sMEJHUV9NbGFjcXJXTy01WXQxUTBiQTYzUDNZUjIwOEJGUEp2NkdrR2dGa25fU3RoaUhSYWhSc0ZhakdibEVnOE1Ua2cyN1o4QVR2SFcyWXlrQnJJQVk3ajVVZ01lTUhGNVo1bHBKTFRDRUpPVGpPczRQcWI0c1E?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-04"
+    },
+    {
+     "title": "Arne Slot provides Hugo Ekitike Liverpool injury update ahead of Arsenal showdown",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWlF0SUxDeGlXMVpIbDNvY2tidW5TSzUtYTFIQzlwaTdlTVRDZnlIZUc0aElZWURUUEM3S1ltRUN3QnEzeWhQc0t2WnpsOUY0aUtjRTVPRU83TXExZE1QazFkdk9BOFBDbmk5SkY4Mk9mV0JGMkF4UXBhemZSYmVaRnpOR1c5dWIzalZsc25send1SUxf0gGaAUFVX3lxTE5wTmVzb1lSaUJmV2s1Q3IyWVR6YUpQZWh5UVQ3MHJYVHR4YlQtOExCc0RZU2g2eTRiNG4zSjNwOTNuNHdpdjR5WU1iUDJkU1RmX3oxdll4STlwRm5OdW8zX0VTS09rTU9HX29hV2FTOG1fNUJnTEpPWnROaEx4bmJDQVVMOTlhSDZIU0ZOazI2X2VBYi1iX2tlRkE?oc=5",
+     "source": "Football London",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Arne Slot issues Hugo Ekitike injury update after Liverpool forward misses Fulham clash",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVVlJSTQzZWh5S2J2WjliSVR2RUZUUHJEeU1kVFJXZVhyVkVlOGxYWGgtYlFjcEo2eThxT3BwdkI2ZGVZNzhGVWxpTWJiZGtUN3M3YWhGTGd0NmFPcUU1aVFJb3haUmJGbzRVVVhQY3VkSzJQaUJPckQyWC1aaGM1YkZCS0t0Zw?oc=5",
+     "source": "talkSPORT",
+     "date": "2026-01-04"
+    },
+    {
+     "title": "Arne Slot issues Hugo Ekitike injury update as Liverpool striker misses Fulham trip",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUnNxRXZaZUhxZUJkb0k1RU1oRmx0S19tV2RoNFZucDRiLWNxd1VmNEtWT2psaEc3dFZTTUFHRE1oeTNLTzNVdGR4THRFUFlJdmVNZTlCeElKZm13LXZ2OVpjcnNna0JkMUtpWk52eGhJYzlFM1VJbUZ5cnVaZlhsSUZmMnA4M1NGS0M0UnMxTjlzUHdGZVd6U0ZsVUFWU0J1ck52d0l2TXhHMEx5ZUUyTw?oc=5",
+     "source": "The Independent",
+     "date": "2026-01-04"
+    },
+    {
+     "title": "Slot gives Ekitike injury update ahead of Liverpool’s game with Arsenal",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWGNWNnlKVzhKLXZGMG1EVC1oUm96YnlNc3BsWEc1UlMyT0N3d3lVdW1RTGhxRXQtLXRCM1M3cHFOaEtqa0pSNGRweTJnMkxjQ1U4V0V3UU82Y01tcFZ4cDFRaHM1bVd2bnBJMWYxcWdlWWR4cTI4SHFOdXhSVnU3WXB0OVozYUZzR3J1bndfSGpfTkRoVC1YN3JIQkFkVTA?oc=5",
+     "source": "The Independent",
+     "date": "2026-01-04"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Arne Slot expressed doubt due to an injury diagnosis ahead of the Arsenal clash, but no definitive absence has been confirmed.",
+     "unsure": "What Arne Slot specifically said about Ekitiké's availability in the latest press conference.",
+     "move": "search",
+     "detail": "slot press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Arne Slot addressed Ekitiké's injury doubt ahead of the Arsenal clash, but no definitive ruling out has been given yet.",
+     "unsure": "What Arne Slot specifically said about Ekitiké's availability in the latest press conference.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 21,
+  "name": "Gvardiol",
+  "club": "Man City",
+  "read": "doubtful",
+  "headline": "Josko Gvardiol suffers broken leg as Manchester City injury crisis deepens after Chelsea draw - TNT Sports",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.0,
+  "reader": 0.75,
+  "agent": 0.02,
+  "agent_found": {
+   "verdict": "harsher",
+   "status": "out",
+   "start_chance": 2,
+   "chances": [
+    0,
+    0,
+    0
+   ],
+   "belief": "Club confirmed Josko Gvardiol suffered a broken leg/tibial fracture and requires surgery.",
+   "evidence": [
+    {
+     "title": "Josko Gvardiol: Injury update",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBiNUpEWnBMRDJ2NEJCdGNYV0RUSDd5MEJ5U1NSeS1fQnIzT0tyTVpkekRMTVQ2TGhYOXZKQ0s0b0NwWFhkaDFBLWdUTXlHVU1SRkJUNkR5Z2ppb2tDLVNoNjRzT3U2QW1nN1hZcWNZbEZGd01JU29YUXdicThQNjA?oc=5",
+     "source": "Manchester City FC",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Man City:Josko Gvardiol to have surgery on broken shinbone",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBITFVLLTVkWkxMYnFvb2JBY04zSkhQTzdfYVZJaURRbm1pN0tyZWRvVjA2ZDBWTlpacTUyUTZNUzcyX3NsSW84SFNlaG03cjZ2TWhYeDVIcEl6c3lxVlBhenBlenJidEk?oc=5",
+     "source": "BBC",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Manchester City suffer injury blow with Josko Gvardiol set for leg surgery",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPb3lvZ3FGaFVFdTdsMmdzM3U0Q255Z3BoV1g0RzJZc2JPcmg2MG5DU2ZTVG5BUm9BLW9fZkJIU01hNTUxZ1htWjhqX2hnZWthblRoaTE4TElqYkZoSmw2WWZycjd6UFFxWmtXc0ZLUHdkZWRnZHpLMTVVa1RSQzRuMko1aUd4NFYzM0JmcDRiZjNnNkw3ZVJxQ0Y4aF8?oc=5",
+     "source": "The Independent",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Manchester City defender Josko Gvardiol to have surgery on broken leg",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWmdQdjBrYWpDZThOcXNWaGp3cHVsZ3hXeE5Fd0czU2tTTUE4cGtLOEhsQkloenJMY19aLUxjVnoxZ1hHamRlUElCTWlfSlBJcFJmZjBmdTZaREdtZzk3UEhRVVhrVTA5ZXBYcmc5VUg3WGN6ZG9SQjV5NDdwUERNN085RkgzeENrUXNYR19udjduQWZnRDg2TUxQbEJrbWNSU0t3eUxEbWJvcmtFTGkzMlJUbmFycWdi?oc=5",
+     "source": "East London and West Essex Guardian Series",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Manchester City’s Josko Gvardiol to undergo surgery after tibial fracture",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQaUdYRjgxWW91QkMxSjB4WEdxX3pNUmZTWDFFaEJVX0VCUERIRm4yVkhqMEdwWWdwb2ZfUkFoeVl0WVAzamNDcEdtLW54MGh6YV9aeWszSUM3eUJaUzVKTE1ISV9adkJKYy1GSFpmXzFCX1RQcFNId20xV0VLXzlYY3Jha2N4SWU4ZXFLVGZFd2dnaUtxNlE?oc=5",
+     "source": "The New York Times",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Man City confirm Josko Gvardiol leg break as Pep Guardiola's side consider January transfer for Marc Guehi",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQXzNGQWliTVV1dXJXRlJzeGduZlJKMDVuVk94SkVkQ19NRW5YSUQyWUZrNnlyWEdvSktHRzFjcHFGQ09VT3NSX2lKYzBMVElDY2tlemdwdXJjSzlVTzZ4dWVVUEZFbHprSW9JUHZUZE1SQk82UmdaMnI1d09XOE5NMg?oc=5",
+     "source": "The Sun",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Pep Guardiola rues Manchester City injury crisis after Gvardiol and Dias blow",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOeVhFX1BkeG9xeHpPQ2xhZ0o3Z05TWWxBMEs4X1ZLODZDRV9CdTFPOFVpQ1NUMXlCNXBPWUV3WXh2Q2RTSHZjN0tJYjR0Q0p5ZUlVVjhWcnpaQXg4aHdzS2ZhdXVsYV9IX1JuODJBRkJrenc0cGVMcl9sVjdCeW1BVWJHQlJOaXVzeGkzd093SF9uQTN4OWplYU10c3Rjb2RIMEtJVzk3UTJXRWNwLVVpS3ZwbHZMb2M3VEd0aW96TGZrMUItc3c?oc=5",
+     "source": "The Guardian",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Josko Gvardiol injury update: Manchester City, Croatia star to have surgery on broken leg",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWTMtRXhYSXRhWlJpVkVhNGdHTi1yTE83bWpKdnJtM3ZjeVhKVFZMckQzUFRtdldkZEd0M3ZPcVYyRDAyNUxDQUVVNEJKWUFsMHJQdFBENWcyOTNqVW0wejV1bkJzeWNZdklmRXJuTUtIU1BldVk1OUtPNzkxeWxjZjVhaU5MTmZiQmQ4eXJnYw?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Man City plunged into defensive crisis after learning full extent of the injury that forced Josko Gvardiol out of Chelsea draw",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNU1ZrXzAxTERmZFNOblNUbjZyc3gxNzVBa2tPM09tVmVTNFNyM1BvTFdmdDMwUEswUWs0UDVEdS0xWVdGdHNZWTNhbVR4Z0ZYZVR0VGZUREl2VTRuZWlrUTVHeklCVUdFc1NDTGFkUk0yaE9ycGdGU0tvVlNYRDYxcmZqX295NzdXWlpCMkIzYzduSHRCZGpLakhqR3pSZS1yVGUyZ0lwaUZVRnM1YVlNa2JjVFdEc3hlcWJFREVqZUxzSmM4NVlpUDh3ZzFFM0J3ZVJfS3B5SlNQa0tCQ05TTGs0NFBWX01FbW9SaTZaY0pDOEl5dmJnTUJ2c1c?oc=5",
+     "source": "FOX Sports",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Manchester City confirm Josko Gvardiol leg fracture, return time unknown",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOakJOb3ViaUNORHE5S1VUYlVma0R1UGFDUGFnZ3NXLUhGeDFsb2F5S1JtU1YxMTQyQy1OWlh3WThrV09qcWROYnBXSl8tRlpqQ1NWYngtaXpYZXFiaFJva1RaMS1RUGhWVGphNVl3QW9ZSlUtVGlzSWMxT2VHaWxYUlNxMlMwdlVjb2c2UE5NMTIwenhFdXdFLWJFTU02SVFJbm52RlhxeHBvbU9YV3V0M04zWHU?oc=5",
+     "source": "ESPN",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Josko Gvardiol: Injury update",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9EaDBDS2xaaGozTWNEOGs4TmtqVldsU1ZheHR2TFQ4dmxOQmVEZ05iQ1lFNHNYazhrLVFTOHl3b2FWU3NHMFFHWkFfZDZ0YVU2Y2U5aTI0NkxMNW9KSkJKZEx2OEpycjllN3ctTjBnd0ZPNkxfTWYwV0ln?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Josko Gvardiol hints at worst-case scenario absence in statement on Manchester City injury",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxON1otSVFIV1RES29MYWYzbTVXQ2RsVkZjY2tFR09tcjhFdUxGajVjVURuQUZ3eXdWWTAwOUF2MU84MWI1RkRyZlV4VzVPSHZIMi1xcHgwMERwUE13QTRYVTdPMW5jdlJQMDM1RjZyY2c4SnliaHdXNGZrUjA1dGdabnduV2p0OXI3ejhUcHZRdEo0REVTcTJnbl9QbGxfUENORV82MTFYV0pHQk5QWFBRemZWWmxmbHlIV0E?oc=5",
+     "source": "City Xtra",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Josko Gvardiol: Injury update",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBiNUpEWnBMRDJ2NEJCdGNYV0RUSDd5MEJ5U1NSeS1fQnIzT0tyTVpkekRMTVQ2TGhYOXZKQ0s0b0NwWFhkaDFBLWdUTXlHVU1SRkJUNkR5Z2ppb2tDLVNoNjRzT3U2QW1nN1hZcWNZbEZGd01JU29YUXdicThQNjA?oc=5",
+     "source": "Manchester City FC",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Man City:Josko Gvardiol to have surgery on broken shinbone",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBITFVLLTVkWkxMYnFvb2JBY04zSkhQTzdfYVZJaURRbm1pN0tyZWRvVjA2ZDBWTlpacTUyUTZNUzcyX3NsSW84SFNlaG03cjZ2TWhYeDVIcEl6c3lxVlBhenBlenJidEk?oc=5",
+     "source": "BBC",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Josko Gvardiol: Injury update",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9EaDBDS2xaaGozTWNEOGs4TmtqVldsU1ZheHR2TFQ4dmxOQmVEZ05iQ1lFNHNYazhrLVFTOHl3b2FWU3NHMFFHWkFfZDZ0YVU2Y2U5aTI0NkxMNW9KSkJKZEx2OEpycjllN3ctTjBnd0ZPNkxfTWYwV0ln?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Manchester City confirm leg fracture sustained by Josko Gvardiol",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSGVyRW5iLURCYmUwMkhUUEVlZkNIZUNHVFlHQ1NSUDRPeldVRUhLVGlTY09wZFRtUU9TaE92VXRQZEpQYXhNSlZfNUtYZVpUdEdvX0gwMFI3XzdGd1MxUF95WVFPSzlmMmVFY09zUmwtSXg3a2ZwenkwX0Rsb2pWalBGajMzNFd3WmtNTUx2TWVGekxSZzN3?oc=5",
+     "source": "City Xtra",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Manchester City weigh up move for Guéhi after Gvardiol breaks shinbone",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOWWNpbXBEYU1sNkNUUFlfTmtKYVpEcWZ6QUpjYWxUQmRpaEh1aDJIR25XdkE2UnpXYk9YeGZ2LU1XMGZnZ3VfUW1JTnAxLWV1MzRieDB6bnRDZ0JLS2V1MEZKWnNkaFlMS0ktWTljTWJORkNaZlR1VjRYTk10OGthZXlSUFlkRWpjQlJKSXpaa3ZTVjl0R0ZLdFU1VU1lWEt1OHU5R2E4V2NzbXpRQTR3T2hEVW84dk5POV9oMUdudDFIT294OU44Y1hIREQ?oc=5",
+     "source": "The Guardian",
+     "date": "2026-01-05"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Club confirmed Josko Gvardiol suffered a broken leg/tibial fracture and will undergo surgery.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Club confirmed Josko Gvardiol suffered a broken leg/tibial fracture and requires surgery.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 21,
+  "name": "Hudson-Odoi",
+  "club": "Nott'm Forest",
+  "read": "rotation_risk",
+  "headline": "Callum Hudson-Odoi's Nottingham Forest absence vs Aston Villa explained - Nottingham Post",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.75,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 75,
+   "chances": [
+    75,
+    75,
+    75
+   ],
+   "belief": "Hudson-Odoi missed the Aston Villa game on 3 ஜன. No severe injury or lengthy absence has been reported by Sean Dyche for the West Ham match.",
+   "evidence": [
+    {
+     "title": "Callum Hudson-Odoi's Nottingham Forest absence vs Aston Villa explained - Nottingham Post",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdFV1TzN5dGxubm1VN0JMdTdlNnJRX3p3S2FYUlg1NzBOMUV3WmdLSmw4THA3dFU0OG5IWWVabnU0LVNNUXhIS3lUX1hGWWpaZ2dhVEs1eXJqN3hHUi0tZklrY2VWX3hyVzdHUG5XVGNpdHM2RGo2ZGNGMmpMT3QzUE1tOGdXQUZjLVU5ckJyZmRPRHBHZ3dJR3lfMGNzYTRPVWl6OVJTQdIBrAFBVV95cUxPTVBNZEFIcVZCQjQ4QmdPN3p1UjFqaDN5amNCaE1oNTVnV09ZdzR6allyN1ctWHN5TkxuX0s4b2stLU84d2l6YzFfT18ycUNPMFp2aWdwaG1PYXZqMGhIeEdLNDdEZjIxWmw0emdHbzFxY0RjV2lQUUhmWnFxd25nSEpGQ1ZURlZqakYyaExuaXhuY0F5aER1Z05PUWVWTTdxWEQ5VEhXU1ViSDdH?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-03"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Hudson-Odoi missed the Aston Villa match due to an injury concern, but has played 90 minutes recently. Need club news on his fitness for West Ham.",
+     "unsure": "What Sean Dyche said about Hudson-Odoi's availability for the West Ham match.",
+     "move": "search",
+     "detail": "injury update (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Hudson-Odoi missed the Aston Villa match, but no new club update confirms a lengthy absence for the West Ham game.",
+     "unsure": "What Sean Dyche said about Hudson-Odoi's fitness.",
+     "move": "search",
+     "detail": "Hudson-Odoi Dyche injury (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Hudson-Odoi missed the Aston Villa game on 3 ஜன. No severe injury or lengthy absence has been reported by Sean Dyche for the West Ham match.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 21,
+  "name": "Kudus",
+  "club": "Spurs",
+  "read": "doubtful",
+  "headline": "Tottenham’s Mohammed Kudus likely to miss Bournemouth game with leg injury - The New York Times",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.25,
+  "reader": 0.25,
+  "agent": 0.25,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 25,
+   "chances": [
+    25,
+    25,
+    25
+   ],
+   "belief": "Frank gave an injury update on Kudus after he went off early against Sunderland. Reports state he is likely to miss the Bournemouth match.",
+   "evidence": [
+    {
+     "title": "Tottenham’s Mohammed Kudus likely to miss Bournemouth game with leg injury - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNLUVWUzVMcjhSX3hrRnJ1bnhsNElMVXJpREN4RTBxdkFkZDdDT3FDaW9seUNrcFN2eFpfOWduLUtfQUQ5U3pWUHBrb3JmWHZEY0xiZnhObTVnaGxCdm5SMDAzeFI4V1NoQnlFNElxVnFRYy0yQ1ppR3RaU1RZWC12NVA4ZXkyUmcweFVnbHQ3YU1hNjZTUkE?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Frank reveals Kudus injury latest in new four-man Spurs update",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSmhPczBVWnpUS3N5SXFDYTh3YTg5Uk1fbWh0QmdqQVl0LUhWbDR0VnU2eFppamY5SDJoVUhpWEVGMGh2S0hoZFFBc0dodDFDdlI0M3hiRnRSdUgyTFNNcUhDdURsQ1RyMjBCdXNTaWlWbU1RV2ZRcm5VZ2hJTE1ySldCQm1vdnNQN1BtRThqT3M5SEh6dHc?oc=5",
+     "source": "London Evening Standard",
+     "date": "2026-01-05"
+    },
+    {
+     "title": "Tottenham 1 Sunderland 1: Rare Davies goal, Kudus injury and frustration for Frank - The Athletic",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQSGp4TUZFMWhraWJpTl9oNFdlQ1N1QXpnblltUkFfSG5aMDdXM0FlSDNiamNJYWJqZzJOOEZHcDdHSkVIVGpWLXNVMDdBaFlYaGlXOHFKNGViUjhSNGNudUtDZjhOdXZxSThPSEFqcHByb1AzX3ItTmVqZmpyS3BIUGU2ejF3eU9qX3FOTXkwdktYQkJZaWlpLVZQZmVGUQ?oc=5",
+     "source": "The New York Times",
+     "date": "2026-01-04"
+    },
+    {
+     "title": "Injury blow for Spurs as Mohammed Kudus suffers early exit against Sunderland",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWHZMRE5LYnlXV2R6a2RKX1huMEppWGNLcThoTFJySDdXTy00bU5tZDJMTEVSenZDTWt5ZElRLWFKOWtpd0d0TGNOLTFnV19GcndBaUNiOE14c0tjUDFoM0ZKZ2I5YWxMR1pKWVNTR19kTEhOVTlfVzFKeTFpSE9SQ3YyNXJLdlhoOVRCZ0dQNXZvcnF0Q2kyWEVLckN4VVl3S2dFNHdRMTkwWWhkZFVvRw?oc=5",
+     "source": "3News",
+     "date": "2026-01-04"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "10 new stories"
+    },
+    {
+     "chance": 25,
+     "belief": "Frank gave an injury update after the Sunderland match where Kudus went off early. Reports state he is likely to miss Bournemouth.",
+     "unsure": "Exact recovery timeline from the manager's press conference.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 25,
+     "belief": "Frank gave an injury update on Kudus after he went off early against Sunderland. Reports state he is likely to miss the Bournemouth match.",
+     "unsure": "Exact recovery timeline from the manager's press conference.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.25,
+  "no_news_found": {}
+ },
+ {
+  "gw": 21,
+  "name": "Todibo",
+  "club": "West Ham",
+  "read": "rotation_risk",
+  "headline": "Team News | Todibo being assessed - West Ham United",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.75,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 75,
+   "chances": [
+    75,
+    75,
+    75
+   ],
+   "belief": "Todibo played 90 minutes recently on Dec 30. FPL flags a groin injury at 75%, and no manager quotes explicitly rule him out.",
+   "evidence": [
+    {
+     "title": "Team News | Todibo being assessed - West Ham United",
+     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1ZVGNKM0k5SGJUSVBrZXJYVEhDZmxEc2Y5WEpoYUE3WnhsSldRSnpkUDVVRjgtUDRqYzhfX1YxdVVKeG5zRWVQTjJ6YkFvWDVmd1FpMWtXVkZwWWttYWMtYno5RDRqN2lidzRHMHpxdWR5dw?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-02"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Todibo was assessed after an injury concern, but no recent updates suggest he is ruled out, though FPL flags a 75% chance.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Todibo played 90 minutes recently on Dec 30. FPL flags a groin injury at 75%, and no manager quotes explicitly rule him out.",
+     "unsure": "manager comments on Todibo's fitness",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 21,
+  "name": "L.Paquetá",
+  "club": "West Ham",
+  "read": "doubtful",
+  "headline": "Big blow for West Ham as Lucas Paqueta a major doubt for Wolves clash - Yahoo Sports",
+  "started": 1,
+  "minutes": 62,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.79,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 79,
+   "chances": [
+    85,
+    75,
+    75
+   ],
+   "belief": "Paqueta played 88 minutes on Dec 30. The doubtful tag S1 was for the Wolves match on Jan 3 which he started, playing 81 mins. No new news.",
+   "evidence": [
+    {
+     "title": "Big blow for West Ham as Lucas Paqueta a major doubt for Wolves clash - Yahoo Sports",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5SaU1KblV2MGxnUDdKcHlxR0k3bk9sOGEwSDV0Q3VyU01TWFNhaXhOS3NFWE9pU3RwWHhQb0pHT0VoWTg0aVh2TXhUVk1FX1A3by1KSUNlQzdOaWh0a3FZclBabmtVZHZ4V2tTTkxfYTRIVVJtRW5nTnlIS24?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-03"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "FPL flags a back injury with a 75% chance, and he has played heavily recently despite a doubtful tag from a past match.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Paqueta played 88 minutes on Dec 30. The doubtful tag S1 was for the Wolves match on Jan 3 which he started, playing 81 mins. No new news.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 23,
+  "name": "Hall",
+  "club": "Newcastle",
+  "read": "doubtful",
+  "headline": "Newcastle United issue 'careful' Lewis Hall fitness update ahead of Aston Villa clash - Shields Gazette",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.83,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 83,
+   "chances": [
+    85,
+    80,
+    85
+   ],
+   "belief": "Lewis Hall has been a regular starter recently. The 'careful' fitness update in S1 needs checking via reading to see if he is actually a doubt.",
+   "evidence": [
+    {
+     "title": "Newcastle United issue 'careful' Lewis Hall fitness update ahead of Aston Villa clash - Shields Gazette",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUzNjRGJQTHhIWXlXOGhLNzlDOFRiT3M3WGlQeFhUdjg0ZUh5bUUyaHlVaXQzMGdRdGFqX2FYNUFBTHlhaW5fNW0xOGJQRmhqckZIWm1HQkhEa1JqdDJSeDlmdVRoRVplWXRxVE9uczZFNVpuY01yTGFlS3BkSklSeTd4bFR1MFU5TVU5c0dWT09iazNqM0JrcWtoeWFnTE1IRWlLbjVvS2QzTzc2aHFIcFNYN1FPODdGSXRNbG9udWk?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-23"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Lewis Hall has played full matches recently and the fitness update from Shields Gazette requires reading to check.",
+     "unsure": "What the fitness update actually says.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Lewis Hall has been a regular starter recently. The 'careful' fitness update in S1 needs checking via reading to see if he is actually a doubt.",
+     "unsure": "What the fitness update in S1 actually says.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 23,
+  "name": "Bruno G.",
+  "club": "Newcastle",
+  "read": "doubtful",
+  "headline": "Bruno Guimaraes' injury status 'still unknown' ahead of Aston Villa clash - DAZN",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.55,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 55,
+   "chances": [
+    75,
+    50,
+    38
+   ],
+   "belief": "Manager Eddie Howe hopes Bruno will be available for Aston Villa, though injury status remains a talking point.",
+   "evidence": [
+    {
+     "title": "Bruno Guimaraes' injury status 'still unknown' ahead of Aston Villa clash - DAZN",
+     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQY3JQMk9mc2dlSjc2VzJFazhZb0xwa3pNVFoySjBTREpPWXFhT1p0ek93N0pTdEt4MHdZYjRtQy1DX0ZIYV9KVk9fek1DRUpPVEs5LWt6NUExeDhjTm40OXBNVG1NRDBXYmVMQVZyVndEUFMySVFzLXh0aTFVZVdqa29JVFFCSndzVkQxUHRZanctZHlwVy1pMGp2SjZqS2UzV25GSVVpbzkzdDFGdHJLQ0hBRWFqUzB5WTh6ZHFfR2R2dWh0YURDUGhVSVZVQVJNRVRwWTAxcS1PdEw2SEZ5QXg5TFVnSVZwZEZJdENSVEtlQ1E?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-23"
+    },
+    {
+     "title": "Eddie Howe's team news update: Bruno Guimarães injury l...",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQblBVWlF0aWtMeFB2NHdHYlVYUnJWclhVMlJwX01xR0FvdmlvNW9tQTBqTTNGdjFMVDdNMFhzUVk1SVpaaHJrTmxuT1pudGQxLTRBbHBQcWwzZGYxTnUya2l2QURUcGxtang2bGV0SHpkUWp1Mks2aHd0TEE3SHhJLTU3cERGXzBES2UwVnBteVQycUxWNFA1NldnNXVxWF8zeWRtdg?oc=5",
+     "source": "Newcastle United",
+     "date": "2026-01-23"
+    },
+    {
+     "title": "Newcastle United issue statement as Bruno Guimaraes suffers 'immense' blow",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPeHFBRlBrMXlPTjBNQ1FNYUFWblRycHo2bFdOWU91QjdWV21hN3pvM1I3aXZsZENOM2V0NG9SLS00TVdqcWo2Q1JqUi1TdERqQTY0MlRpTEc1emNNeFlvWmxobTdRVHRfRGtxUW42VHYydjFSNldYRlk1S1RXVUo0ZHhTMzNnQWNIUWlELVlNQUhwSmZFTERV0gGcAUFVX3lxTE5RMUplQlVkRC1qUVBHTkpoc3pCMmRObl9ya2d0RVFNbmVwYjR3Yk5NR3BXbWVfVW9sN2tueXp3TExpT1EyT1BfekNYSVl5X0NZQnQxVkdncGQ3MkVQS2J3dGcxbmhtTnNjMU5oNjVXR0RhVFN0cTRaVG5TQUpJZ3FwWEctNjU3cGlyanRNQU9UaF9QTmxmRThROHlSdA?oc=5",
+     "source": "The Mirror",
+     "date": "2026-01-23"
+    },
+    {
+     "title": "Newcastle ‘hope’ to have Bruno Guimaraes for Aston Villa game, Dan Burn could return",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTGFlbG5JbWZKa3ZEalFzZk9sMjN0dFFrTnFRTUhlaElXZHV4YVYySDVOM3FwaWZnXzhEYk56Y1pGV3RlOHVuRnVxMXRUNVFTbEpVLVJVYmRBWEt6UktKREZRa2dfcXFzT1FJTXQ5SUxtSkYxQ3VHeUhpaTY5X250Wmg3LU5lZWJERndhb3BURQ?oc=5",
+     "source": "The New York Times",
+     "date": "2026-01-23"
+    },
+    {
+     "title": "Newcastle United issue Bruno Guimaraes injury statement after star's 'immense' blow",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMi1MUENhZ1pBbHd1Z3BDdDQyMllOSDU2NHd5aklmM1hVYUtycjVTR1lpS1pLYy1KeXRIQmphTFp4UmtvQmN0dnVjdW5EZm9hYmhQMktwRkozckI3SFVtOGwxVEFqdTM3N1QxaGZiVkNKdDRqZDhDYUhqcEwwLUhPVUt3SG05cHJXT1Y5QmdIbHVaeUdQZzRKWVNBM0E1SEtiQmZrSk9CX01yd18t0gGyAUFVX3lxTE5XS3N3WnZ1Zjl3N1Juei1KVmVvQm9KU2V3RnZWNnJEQU1KYTcwTGV6eHhFVDE1SkJhTl91dzZtSnFacFAtZUF6dHBoOXhlVHFHeWpTeVYyaHN6eXo2NEkzV1RIdUdMZjJIN1NMTVJ1eHBTeC1BREp6OWlWYnF4XzNZRVpkc0VVYjllRTNWUFlOOUtJZl85RFRMa2NQenNmTkRqc2FtQmNMc0pOTHJkQ0dCWEE?oc=5",
+     "source": "Chronicle Live",
+     "date": "2026-01-23"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "0 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager has not given a definitive update; injury status described as still unknown for Aston Villa.",
+     "unsure": "What Eddie Howe said in his press conference regarding Bruno's ankle.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Eddie Howe hopes Bruno will be available for Aston Villa, though injury status remains a talking point.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 23,
+  "name": "Igor Jesus",
+  "club": "Nott'm Forest",
+  "read": "doubtful",
+  "headline": "Igor Jesus a doubt for Nottingham Forest European tie – who could start up front? - The New York Times",
+  "started": 1,
+  "minutes": 67,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.75,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 75,
+   "chances": [
+    75,
+    75,
+    75
+   ],
+   "belief": "Igor Jesus started recently and has no concrete manager quotes ruling him out for Brentford, though FPL flags a hip doubt.",
+   "evidence": [
+    {
+     "title": "Igor Jesus a doubt for Nottingham Forest European tie – who could start up front? - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNYm8wOU1mR0tHdGVrRmZKQVlBdTkxZHFMZi1IblVvNlctT1U2TmFpUHZFRTlQYUVfNEwxVFEzNHYxMWd5blY3aTd2Zk5FdUhCTDM5QS1PUnc0djY2cTZUVHJmYmM1TGJ5Yy1lMGtrN0hIVVg3TkFock9LLXNERUMzd2R0ODBuVm1rOGhz?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-22"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "0 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Igor Jesus is flagged with a hip injury and called doubtful for a European tie, but no manager update confirms he misses the league match.",
+     "unsure": "What the manager said in the latest press conference about his availability for Brentford.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Igor Jesus is flagged with a hip injury and called doubtful for a European tie from S1, with no new manager update ruling him out for Brentford.",
+     "unsure": "Manager quotes on his fitness for the Brentford match.",
+     "move": "search",
+     "detail": "injury press conference (club)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Igor Jesus was called doubtful for a European tie in S1, but there are no manager quotes ruling him out of the Brentford match.",
+     "unsure": "Manager quotes on his fitness for the Brentford match.",
+     "move": "search",
+     "detail": "Dyche Jesus (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Igor Jesus started recently and has no concrete manager quotes ruling him out for Brentford, though FPL flags a hip doubt.",
+     "unsure": "Manager quotes on his fitness for this match.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 25,
+  "name": "J.Timber",
+  "club": "Arsenal",
+  "read": "doubtful",
+  "headline": "Arsenal injury update: Saka, Odegaard, Timber latest return dates - London Evening Standard",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 1.0,
+  "reader": 0.25,
+  "agent": 0.77,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 77,
+   "chances": [
+    85,
+    70,
+    75
+   ],
+   "belief": "Timber missed training Thursday, but there are no quotes from Arteta confirming an injury.",
+   "evidence": [
+    {
+     "title": "Bukayo Saka, Martin Odegaard and Jurrien Timber all miss Arsenal training",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPY3Z5azR2amhpdnluRXNzeFZjQ09NM2M2N2xZRnFsX040S3doanotaWM3SE5jV2ZjZ1M1QnJkSXU0MkxLeHZLbUstbUZsUVhZeHdOa0ZSMEk5QU5DSUdPLUM0QkFFbWd1SUViRXU3ejdVUkJ2a0Z2aDJpcGdfTzB5SDY4MmNTa2N2ZTdxMDZqUDIwOXFLZzZzSExINlVWaGpQV3hjVUc3S3ZNaEVLT1c5Rkt5RDA5eVdvVU1xVk9Icw?oc=5",
+     "source": "Sky Sports",
+     "date": "2026-02-05"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Timber missed training on Thursday creating a doubt, but no manager quotes confirm an injury. Regulars without bad news typically start.",
+     "unsure": "What Mikel Arteta said in his press conference about Timber's fitness.",
+     "move": "search",
+     "detail": "Arteta press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Timber missed training Thursday, but no manager quotes confirm an injury. Regulars without bad news usually start.",
+     "unsure": "What Mikel Arteta said in his pre-match press conference about Timber.",
+     "move": "search",
+     "detail": "Arteta press conference injury (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Timber missed training Thursday, but no manager quotes confirm an injury. Regulars without bad news start about 85% of the time.",
+     "unsure": "What Mikel Arteta said in his pre-match press conference about Timber.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Timber missed training Thursday, but there are no quotes from Arteta confirming an injury.",
+     "unsure": "What Arteta said about Timber in the presser.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 25,
+  "name": "Ødegaard",
+  "club": "Arsenal",
+  "read": "doubtful",
+  "headline": "Arsenal injury update: Saka, Odegaard, Timber latest return dates - London Evening Standard",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.25,
+  "agent": 0.51,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 51,
+   "chances": [
+    75,
+    38,
+    38
+   ],
+   "belief": "Arteta gave updates earlier in the week, and recent reports highlight training doubts, but he remains a 75% chance to start.",
+   "evidence": [
+    {
+     "title": "Arsenal injury update: Saka, Odegaard, Timber latest return dates - London Evening Standard",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOd3JGNXBPOU5BeDVodlgyWDUtNHlGYy1pYWx5djcydzcycm1BSWp1aHdGRWNEOVJTZU5HUWNyRFc1OGN1V3RFd2tSb2RISjg3MV90bHp0NTRSVlZfSEdjU1Jka2FqSGxsMFgwTGJQLWx4MHQxbWRpbmpNRHFXb0lDRjc1eXp2anE3bm4tUzlqaW8zUzRfSkFnMS1wejJjQ0RjRUJpdEdESm5fdEVROFk0WVJwSDZ3eUdRbkJLTU5B?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-05"
+    },
+    {
+     "title": "Is Martin Odegaard injured this weekend? Arsenal injury news and fitness latest on Gunners skipper",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPbm1VXzZremxDR0dKWTRXWWNnOU5hYjVLZ0I4UHZkYUxKTWVRcXo3eUJsTjE3enU1YVFLckdVMzRESGhNUlFtaE5ad19TX3pxZ1VvNUtVTDZDc25tZl96NkJOV2hDUUFqRjhleHhWcUtVcFM1OTVKYnZONFlvaUtjb1lUV3BpUkJXbUpmV2lOVDZBbENqMXhRSmt5V1ZXc2dVVHdEOVRsbmNzbElicjMwNllJZkhEVVhEd0hWSkpIUlpLVzQ5QzM3QmdJVFF5SnlRVmRTdnpR?oc=5",
+     "source": "FourFourTwo",
+     "date": "2026-02-05"
+    },
+    {
+     "title": "Arteta reveals Saka, Odegaard injury update as one Arsenal star set ‘deadline’ to be back fit",
+     "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1kTmFBSUlKc1ZSYjU2Si1FSTIxYjZJeVVKOFlnaEhFYklnUnlTZV85RnBfTFFCUzRXTkwtMUlIOHItTnJpN0hhR1VWWFFzUQ?oc=5",
+     "source": "Football365",
+     "date": "2026-02-04"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "FPL flags 75% chance due to muscle injury. S1 mentions a doubtful return date, but no direct Arteta quote on this match has been found yet.",
+     "unsure": "What Mikel Arteta said in his press conference about Odegaard's fitness.",
+     "move": "search",
+     "detail": "Arteta press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Arteta gave updates earlier in the week, but checking the latest presser details is key.",
+     "unsure": "Arteta's exact quotes on Odegaard for Sunderland",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Arteta gave updates earlier in the week, and recent reports highlight training absence doubts, leaving his exact starting status uncertain.",
+     "unsure": "Arteta's exact quotes on Odegaard for Sunderland",
+     "move": "search",
+     "detail": "Arteta update (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Arteta gave updates earlier in the week, and recent reports highlight training doubts, but he remains a 75% chance to start.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 25,
+  "name": "Neto",
+  "club": "Chelsea",
+  "read": "doubtful",
+  "headline": "Reece James and Pedro Neto injury latest after missing Arsenal vs Chelsea - Metro.co.uk",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.79,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 79,
+   "chances": [
+    85,
+    75,
+    75
+   ],
+   "belief": "Manager Liam Rosenior provided team news on 5 Feb ahead of Wolves with no fresh doubts for Neto.",
+   "evidence": [
+    {
+     "title": "Reece James and Pedro Neto injury latest after missing Arsenal vs Chelsea - Metro.co.uk",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNV0l3ZzVyYVZ6WnJqd21wVTNTelQtcUZMLUxRVVVaYVoxOFoyQTRaZ3VjVzNaZjVjX21xNkdYZS1BWGQ0QTRLXzIwU1BBSDBSeF80QUlTeGtsTGtQOEZEYWczR0N6NWV1b0VjM1doUGVXRGFVN2xwNFRNdXdHWmdaYldiLXh6cjBZVm1CTUpIQUdiRGM2Y0JSUVFIQW1uUEkwdHFfVjZxONIBrAFBVV95cUxQWFltb0NzSHJWWVFKREZrczA4V0d1NHMwU0FqeFYxOEFmNml4Y1BSZjI2YVltcEdKeVV6QlJ5ME96MVdpYks3bEF2RjFHVV9zcGtjRGFybE5qeXBIQmpzb3FoUWdiZmpiZENEdDF2TXpPWjg3NUJ4Vzd0OXhiNzFFbF81Q1Frb1cwYW5zUkZMVG5IQU9EWVlnLURXYVE1eXAwQUpYRlFINGNpVEJ4?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-03"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Manager Liam Rosenior provided the latest team news ahead of Wolves on 5 Feb, with no fresh doubts reported for Neto.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "9 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Manager Liam Rosenior provided team news on 5 Feb ahead of Wolves with no fresh doubts for Neto.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 25,
+  "name": "Mateta",
+  "club": "Crystal Palace",
+  "read": "doubtful",
+  "headline": "Jean-Philippe Mateta: Crystal Palace striker considering knee surgery after failed winter move to AC Milan - Sky Sports",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.58,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 58,
+   "chances": [
+    85,
+    40,
+    40
+   ],
+   "belief": "No manager quotes confirm injury absence. Knee issues reported from failed transfer, but no official club update.",
+   "evidence": [
+    {
+     "title": "Jean-Philippe Mateta: Crystal Palace striker considering knee surgery after failed winter move to AC Milan - Sky Sports",
+     "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPT05XU0cwWTFMcmlTc2ZNZVJsempvb3FBT1NSUmY5Q2pOazF5S2k5ZzdXOHhHXzRRUGJBNkdFN2R1WVpfdEhmT0k3c0pQeVhhNm9iX1M3S1BTR2NYLXg2M0U1dDgwczBfS0FyWi12MEdUVGZHVm1SZHRQUXVLaV9PMl8wS3BYYWw4cjRsOU51VVlWNVdkNFhSREZxN1RYbzlhZ3hOZkRwNERrbGtVN1ZDbjlxc0NmbXplZV82ZTVyR0w2dWZPeXpkNHJoZnc5WlgwV2JPYTlORzFiSWlManRiU1U1LVdNYTdpTnc?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-03"
+    },
+    {
+     "title": "Jean-Philippe Mateta considering knee surgery following collpased AC Milan move",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOQ0drbzJGRG84aC1ELTZqRWtTR1dhNzYtbnZycFdkc0NBMllQY3NqZEtBbkJEMm13N0sxbGJaSnpscTk3dEVKY3RaZGJMTTBScGFvSmVqaWdNdzlLZzdKS094TWpIU1JFc0dEYlFVMTBYdnFHNlZGdVBqcFB1bERneWNRSURuN3ZQWURJU25vYw?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-02-03"
+    },
+    {
+     "title": "Crystal Palace news: Knee issue could cost Mateta Milan move",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9CQTF5RXUtcUJQYUVyelg5NjVOU2Itb0RkTmZHR3k3TXhRRzNuX2c2bEFnZzFLV3FkVmY1MzhhaHl2bHFKbFY5SmV2M3VfUlJDdkVUSGM1QWpQSzU2d09xX2VFTXhQZUE?oc=5",
+     "source": "BBC",
+     "date": "2026-02-02"
+    },
+    {
+     "title": "Crystal Palace news: Opinion - Jean-Philippe Mateta 'drama' adds to 'unstable few weeks'",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE16QUhCbjdXbUM1TmE3d21ybnJ2YkRBbkgyaTkwNWxGT0lJb1FkMFRNd1ZJMFpzZERJMUpUTTY4bG9LNXRnWk5IelJzVWFTZEEzYXRaYnJxRkNFS1NRcnBTQ3RoLW1CbzA?oc=5",
+     "source": "BBC",
+     "date": "2026-02-05"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "No bad news from the manager for this match. Transfer collapse and knee concerns reported, but no official absence or surgery confirmed.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Transfer to AC Milan failed due to reported knee issues and surgery consideration, but no manager quotes or club statements confirm a match absence.",
+     "unsure": "manager's press conference comments regarding fitness for the Brighton match",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "No manager quotes confirm injury absence. Knee issues reported from failed transfer, but no official club update.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 25,
+  "name": "Gruev",
+  "club": "Leeds",
+  "read": "rotation_risk",
+  "headline": "Gruev dropped, Okafor starts, injury boost confirmed - Leeds United Predicted XI vs Nottingham Forest - Yorkshire Evening Post",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 1.0,
+  "reader": 0.25,
+  "agent": 0.85,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 85,
+   "chances": [
+    85,
+    85,
+    85
+   ],
+   "belief": "Gruev played recently and has no injury flag. S1 is just a predicted XI guess, which is weak evidence.",
+   "evidence": [
+    {
+     "title": "Gruev dropped, Okafor starts, injury boost confirmed - Leeds United Predicted XI vs Nottingham Forest - Yorkshire Evening Post",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOG9UYjB0dTctSE1XV0JqdVB5YmIxc0QyY0JTZkdmTENVZE9LcUN2NS11OHlrQXlWQmdiSDlBMEtCcHgyeG0xY3R3S0djbTBiY1MwZzJRbFN4cEhXcE0ydFozNk5WVlkwZEI5ZlBRQnNSZjR6UlFuajZYVTRDUHpYYW10aUswa28zSDM5WnYyMjNuN0cyZ1FFWUw0YzhpUk9sREszYnhmNDF4RmNSOV9Fb0pBNFJGR1hfc3RHbDB2TzFaYzdyaGNfY3hLbXVjMDRIUkFuWWNibGs?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-05"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "1 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Gruev has no injury flag and played regularly recently. S1's predicted XI is just a website guess, which is weak evidence.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Gruev played recently and has no injury flag. S1 is just a predicted XI guess, which is weak evidence.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 25,
+  "name": "Gordon",
+  "club": "Newcastle",
+  "read": "doubtful",
+  "headline": "Eddie Howe 'strange' response to tactics poser as Newcastle admit Anthony Gordon injury fear - Chronicle Live",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.51,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 51,
+   "chances": [
+    75,
+    38,
+    38
+   ],
+   "belief": "Gordon has a hamstring concern reported after the cup match, but no definitive ruling from Howe has ruled him out yet.",
+   "evidence": [
+    {
+     "title": "Eddie Howe 'strange' response to tactics poser as Newcastle admit Anthony Gordon injury fear - Chronicle Live",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbFp4X29vekxGbVRhbzctNi1wcjR2Z2JZSTFLMVV1b1BLdERnY0hhazl0R1lPaTVEVHRwZElXNnAzb3hmbElMUUJFT01abDVlOGl5NzNZM3JuUVRkQjQ4aTdLaTg5UHJiN2t5MUFtb2t1d2wwbWc0QkhzUzNyaHRvelQtcXI5NW8zQkxzZlNjYVZFWFJmb0dVOXpFOTdiT0hsbVZoZUh0TmjSAa4BQVVfeXFMTVk2TmpoTnFYcEMwWkZ6OXdYWnY0QTE2aEhnMVgxU1BRY2plNll1MnBCeFE4N2wya0RLWE9IQ3pWZ0tJLTZielVnUDZQVmlNNUZyYTRyR19KN1B6X2tnbGxLUWtOVkRsRFBJREJLdkx2TFNiZDR4QTdYYjVPZGVhYmE0bDctcE5iZlpRRXIxVmg3THhPMGU4MXhtN1llekZTUGpkYThfTEZKWUV3b1hB?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-05"
+    },
+    {
+     "title": "Anthony Gordon goes off with worrying injury in major blow to Newcastle and England",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPdTFlc0Nub04yOWlueHFFRWh2akxJNkxnUzc4Vk5PUjlzWlhCMksxSTFTMXFXZVJQbUI2aHRrOWNRXzVhQ0Y2MEVsZXBZbDQ0QlAyeWR6dXJ2UXlkdDAzc2VxYnQyOE1OQjlzWnZMbkpZUk1Ya1FsOWg0LWlZcmxENzA3YVhqOVk?oc=5",
+     "source": "talkSPORT",
+     "date": "2026-02-04"
+    },
+    {
+     "title": "Newcastle rocked by latest injury crisis as Anthony Gordon picks up hamstring issue",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOS3FOM01PRkZIMUhIc0NHcGtyeV9oM3J5a3hpVVZJVHdwb29vV3ZWOHVnbkxPcGF4bGRsSFFvbE5vbVpuOXc5LXJKSWlHWktsVEVWd1NNWXpsZDYzaXc4bEZEVkxjV0ZXRWhuVmY5TVhxU1ZZWm55RUNlNDJZUll6MHJLTVZvWVItQkhPcnAzd0lRdW1TcjBrWkVUREhBTi1DNzNxVjdSWVI4WVlOOXc?oc=5",
+     "source": "The Independent",
+     "date": "2026-02-04"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 50,
+     "belief": "Gordon picked up a hamstring issue in the midweek EFL Cup game after playing Liverpool, leading to an injury fear flagged by Eddie Howe.",
+     "unsure": "What Eddie Howe said in his pre-Brentford press conference about Gordon's availability.",
+     "move": "search",
+     "detail": "press conference Howe hamstring (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Gordon has a hamstring issue from the EFL Cup game, but no definitive ruling of being out has been given by Howe.",
+     "unsure": "What Eddie Howe said in his pre-Brentford press conference about Gordon.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Gordon has a hamstring issue reported after the EFL Cup match, but no definitive ruling from Howe has confirmed him out.",
+     "unsure": "What Eddie Howe said in his pre-Brentford press conference about Gordon.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Gordon has a hamstring issue from the EFL Cup match, but no definitive ruling from Howe has confirmed him out.",
+     "unsure": "What Eddie Howe said in his pre-Brentford press conference about Gordon.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Gordon has a hamstring concern reported after the cup match, but no definitive ruling from Howe has ruled him out yet.",
+     "unsure": "Eddie Howe's exact update on Gordon's fitness",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 27,
+  "name": "Trossard",
+  "club": "Arsenal",
+  "read": "rotation_risk",
+  "headline": "Arteta's update on Havertz, Odegaard and Trossard - Arsenal.com",
+  "started": 1,
+  "minutes": 75,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.79,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 79,
+   "chances": [
+    85,
+    80,
+    70
+   ],
+   "belief": "Arteta gave an update in S1 and Trossard has played heavily recently. Regular starters without bad news have a high chance.",
+   "evidence": [
+    {
+     "title": "Arteta's update on Havertz, Odegaard and Trossard - Arsenal.com",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaC1kdVU5ZW1jNHN2ZlhSZ3ZKRFVRS0wwdUFvSTZ0cHpzcHRGb19Vamg4ZnRWSThEMXhVLUQyTFZHVE9Sb0FOVS1BY3BEZFBaRzBOZ2RKekR3cVdIZEN5NHRrbnhmVjBMSlYxcnlrQjQ4cnMxVXlYd1dwTjg2NjBHZVViN1RqQ3BIajFyOXU2ZGxZQ2M?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-20"
+    },
+    {
+     "title": "Saka, Trossard - Latest Arsenal injury news as Mikel Arteta dealt double worry before Tottenham",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRjA0LW1nUkZxT2lUSmVBcWFlbDB5WHY4dXZlY0xJSWRBVkxoX1hZQ1dxVFZZcmNydnV4TWtrdFFxamdKNk9GSHpkNFItTF9KMzZmU1ZDSzl0X1QyVUJpaUpGaXh5WkRmRHNuS25hdE9WY0s5NmF6WnNHVmRiZlRCYzh6eTFmRmg1THRZOVNWTjctU1VIU3c3dNIBngFBVV95cUxQOWl0b0laWUpkejZnRjRDeUNRUTE1VzF6WEMyY2xkRGF6LUhnTzlVRG4xZXA3YXhjYUR5SmJkNXNNeFJfcDJZc1Y1bUMxNENsMWdMaDl6WV9iWnhVM193WW1hU3MzazVEZmw4Y29iTzRTV2hMaVdoS1piV0c1UG5jTUtscDVKY0N3azIxRk9wa0RLVENnQXdFU0hweUkwZw?oc=5",
+     "source": "Football London",
+     "date": "2026-02-19"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "9 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Arteta gave an update on Trossard (S1) ahead of Spurs. He has featured heavily recently and has no injury flag. Expect him to start.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "9 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Arteta gave an update in S1 and Trossard has played heavily recently. Regular starters without bad news have a high chance.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 27,
+  "name": "Cucurella",
+  "club": "Chelsea",
+  "read": "doubtful",
+  "headline": "Chelsea still unable to put timeframe on Marc Cucurella injury, says Liam Rosenior - The New York Times",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.0,
+  "reader": 0.75,
+  "agent": 0.02,
+  "agent_found": {
+   "verdict": "harsher",
+   "status": "out",
+   "start_chance": 2,
+   "chances": [
+    0,
+    0,
+    0
+   ],
+   "belief": "Manager Liam Rosenior confirmed Chelsea are still unable to put a timeframe on Cucurella's hamstring injury.",
+   "evidence": [
+    {
+     "title": "Chelsea still unable to put timeframe on Marc Cucurella injury, says Liam Rosenior - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPalNSRDdpVVFqcXpkWDNYX0EzUUhqc1IwTS12bjgwZGxjOERBa2stUzdxTWZFTDdOUGltLTB4SktCbEcxZ0RXVndtc0Z1dXItMU9ZeTVxUW9hb1RVaXVORkFwWlVBU1pkMmdqSW1nUTR6V1BEblh4aGNVQkY4U0R6NWlqSkZ1dWZybEdtQTVGY3NtVzRzeFE?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-19"
+    },
+    {
+     "title": "Rosenior on Cucurella’s injury and his decision to give Chelsea players a break",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPeEFiQjhVTHBGeXdYSUZIempUa0lNVUNoUWFpTHpSTV84RzJWRlJHamUzSDlxVDktbVpzZW9vQmpYY3diSHRJREJLVmdhdmhzczlrNFgwQmZKSUE0TGZCWUJHQVdSemM0dUVGbFJzREpYT1dTNjNIZnpPMkoyMnFiSlRGNVFrZWZ0WUd3V01NaUpkUVoxX2Z5N2d6eGE3UVVf0gGmAUFVX3lxTE0xU0Z2OUJ3X3JOM3B3SGxrNzQ0a2JpNE9mbW1zQWhOVldGUG5OWmk0ZndJM1pNalh1ckRhUGNtSmJkTWJiNVhpUG9TQTlieThBOGdpUVRuZmdBd3V0blNIWDIxU1RKRy1zQjRIcThyRWQ3SE90eHM5cEhKb201RldZNnJzM01YYVhaTXNiempxbnFvNzhHNnpfd0FOLXpDdF91SXEtWkE?oc=5",
+     "source": "Hayters",
+     "date": "2026-02-19"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Liam Rosenior stated Chelsea are still unable to put a timeframe on Cucurella's hamstring injury.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Liam Rosenior confirmed Chelsea are still unable to put a timeframe on Cucurella's hamstring injury.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 27,
+  "name": "Haaland",
+  "club": "Man City",
+  "read": "doubtful",
+  "headline": "Little boost for Arsenal? Pep Guardiola reveals Man City are sweating on Erling Haaland's fitness - Goal.com",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.85,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 85,
+   "chances": [
+    85,
+    85,
+    85
+   ],
+   "belief": "Pep Guardiola gave a positive injury update ahead of Newcastle, with reports indicating he is expected to return.",
+   "evidence": [
+    {
+     "title": "Pep Guardiola gives Erling Haaland injury news ahead of Man City clash with Newcastle",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU0kwa3ROMHFhN2RiUnFxdVNOTDNuMmJDXzMzUGRTUmZaOTc0Vlk4aDdCXzRGTUhOQnpFYUc3R3d6Z01LVnZqN1RnX2QtNWE4RnNZeGpZcGF4b3liRGJFTWVuSlYtcTZJbkZaZnljWGkxcVdRSnVFbVNTMURfZ0lNM3JrQ2NZWndkTU4wNG1oblBBVUNIdnFPTEpVM05EbzIyYUt0QU13ZWRiWElyZEg3YjA4YUtIMFJwZmc?oc=5",
+     "source": "The Independent",
+     "date": "2026-02-20"
+    },
+    {
+     "title": "Pep Guardiola gives Erling Haaland injury update ahead of Man City vs Newcastle",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUXdoOFl2ZUJtSkRhVVZOcTFNS3NrWFFkMkRaMXQzbGJlR25UbHZCXzVNTUxuZ1MyWk5zTTB3dklmYTlfUml1VFp4UXdWMk1Gb2pWZ29aM1J0XzVOX09qQmtoU0NBenZqcHotS0VkaEJ0S2VsdmZYcnRwWTdOaFVkM09lWFJkbXpWb1ZGVTNtbmlnd3pld1VueHM0QUJYM2NGVmFPUTdxY3pMRWxtamRSc1ZSUmY2aXlG0gG-AUFVX3lxTE01NzBQM1pZZkc1RFRTMHo0NFltSEJ2QVJxeDhJcklTTmZyaGVtV25RY2JRRU83enYzeTJjZlFPaVI4bFRkV3dac0RGWXhpZE5FN2d5UGl6WU5LeDY1WDBDMjVhSXFEOEFUdWpYN3k0elQtUzV1SFRXNVBhVDdva2oyY0dnR0NZakhFelp5Rm5NZTB3ZGZ1amFMNzZnVXJEaVp1b1RFSFZpbEQ3Ym43MTNtZXVhYVZNRTByVjFSdWc?oc=5",
+     "source": "Metro.co.uk",
+     "date": "2026-02-20"
+    },
+    {
+     "title": "News | Erling Haaland among Man City stars expected to return versus Newcastle",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPTXNxaGJZbmVJV0tHWWlFTzRpRXBMb3RfTWZFVzFocEgzSTJaV0FMajZTbkdBTEY5OTE1T0k4YXItTWRzRGQ2dEwwa21MNWVXRjJsaWRzRi1POF9keUlhRTk2ODZEZE12cUFCel90aEJIaDZ3MGlRY1B2aGZrcm5rYUx6TnUzTmEwRTBjNEt5ZDVnMGNpel95SHpwbnlsSHR1Z2pWOQ?oc=5",
+     "source": "Vodacom Soccer",
+     "date": "2026-02-18"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Manager Pep Guardiola gave injury updates ahead of the Newcastle match in the newest stories, and he is expected to return.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Pep Guardiola gave a positive injury update ahead of Newcastle, with reports indicating he is expected to return.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 29,
+  "name": "Rice",
+  "club": "Arsenal",
+  "read": "doubtful",
+  "headline": "Mikel Arteta delivers Declan Rice injury update after Arsenal star asks to be substituted in win over Chelsea - Goal.com",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.79,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 79,
+   "chances": [
+    75,
+    85,
+    75
+   ],
+   "belief": "Rice suffered a scare and asked to be substituted vs Chelsea, but recent updates suggest no severe injury. 75% aligns with FPL flag.",
+   "evidence": [
+    {
+     "title": "Mikel Arteta delivers Declan Rice injury update after Arsenal star asks to be substituted in win over Chelsea - Goal.com",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNbjR5U2xjU0c1Tm0xNVZvWGNDZzJCU3ZhXzQ2Y2ZoWkhfR25GU3d2Z2hORkJiRENSM2FGVnNOR1FjdzAwODBEMG5McVpuQWpPVlVlek0yMmQ4SUQ3dFRhcUxMTnJTVTBoRUlleGJBeERoR3pRZ1NWSTV3S0JHMVZPZDR5T05saTVxNWFZRDBsbnhKSUNwXzBYUGhaa1RuVWZrY3Z3dFZHMi1leF9pazVhZUdYbkFzMVEyeFFJTUZwS0NYU2s2RVhXcDgtdzR6QVpKd2hCclZzTzFaOVRB?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "Arsenal star Declan Rice gives two-word update after suffering injury scare vs Chelsea",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSEEtRXB5dlB6UkdfdkNEWFgxeGxYdUhrX1JFOTBaTWhzVExPVFNDbk5RWW5CUVpfOVg0NzBpMEZWWXlXUjJZdG8xWktvQjRiQ1pMU0hmbE1pQUczOHRIVXA3cGZNQnZCUTFPaXFvNy1xT0ZWV1MzUWtreDNHeUxLVWxjTm9YUGVmdU9HWGJR0gGTAUFVX3lxTE9SdG41Sl9Md3lXd3o3TGNnaEVnZkctUWtRYUc2OVRGbmFIeXB1dmNwdW5CTEdHUDhXbGYxbFdGZEY2Wms3Ml9ZN0o5c3NaS1pVdDJnTW5HWVlmczcxZWxYRTFkOGxDRGlFM190MG5XcF9RMXl3ZlA2TzBnbF90YzdEb1JSNWxhVjZKQmVEelI1NHVsaw?oc=5",
+     "source": "The Mirror",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "Declan Rice delivers two-word update after Arsenal star's injury scare in Chelsea win",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNOXJzVnVJN0VfQzNUbnVfaFhBU1h4UGJNWWluMGVjdDhnbDFWRWJGR19wbFhzNk5DWklaclcydkpkUC1wWFFUV2s3d0YybjBXN1lHUmJ1MnhTNWN6azhYNGdsTmNYNDVBYUlUZUZiVWN5WlE2UGpHcEx6MTNQMFMtbi12bTBCWTFfTDlXeU44Qk3SAZYBQVVfeXFMTnA5c2lNbVpwSXhfTGRwWHZkR2dVQk9sQ0Y0MHNjbnhDQ1VqU0ZkNDRadF9jamNfT1h5VG8zdTdIRS0wT2FkZ0hkeDNQNnVrZGZQUi1HdUdJeWRTTGZiTkh1cmRHS0tsTnJJMjV6SkpHNWZ2NHl3cTVNd3pjNE5HS1ljeW1TaGQxTnJtMUZVMlpvVkxYVGRn?oc=5",
+     "source": "Football London",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "‘We Have to’—Declan Rice Injury Update Arrives With Telling Mikel Arteta Admission",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPMlJycmdScEttcnVQenNpbklZcmZjaF9hVUJFYzZuMFo2TzFIZDRkUHAxRE1mMzN4RUpwOHp1T3hsejU0SG1RRzFMTkFCcFZ0cGR0YVAyOWRRT0hReFB6c2Fsa0tUcS1KUHhHTkdiUTZvQUMwVFl0V3lxTUpVSi1VQlE4dG1uTFA1cmc?oc=5",
+     "source": "Sports Illustrated",
+     "date": "2026-03-02"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "0 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Rice asked to be substituted vs Chelsea, making him doubtful according to Arteta's update. Need to read S1 for the manager's exact words.",
+     "unsure": "What Mikel Arteta specifically said about the severity of Rice's injury.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Rice suffered a scare and asked to be substituted vs Chelsea, but recent updates suggest no severe injury. 75% aligns with FPL flag.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 29,
+  "name": "Evanilson",
+  "club": "Bournemouth",
+  "read": "doubtful",
+  "headline": "Injury news: Evanilson dead leg to be assessed ahead of Brentford - AFC Bournemouth",
+  "started": 1,
+  "minutes": 79,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.51,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 51,
+   "chances": [
+    75,
+    38,
+    38
+   ],
+   "belief": "Evanilson has a dead leg being assessed ahead of the Brentford match, but he played 89 mins recently.",
+   "evidence": [
+    {
+     "title": "Injury news: Evanilson dead leg to be assessed ahead of Brentford - AFC Bournemouth",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSjhzX2RmQ0ZKT0J6dGFIc1dnblVCX1oxWkprS2k3RFhhQ2tTdkRsbUdSUmZueGt5YUt4QnhQWDJpYlE4MThyRzVzdDRJYzRSTmFRV21CdzZCa1pmeHBDZzgwcWVBZFRGMGN5RGNNWkZEcU5EWkxXQU5JUGFfdVI2dkFsaW5FaFZpbjdpVDJfN2VPRzN5WndNREx2SjVFNzJuXzF4am9sMGxhVzZy?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "Bournemouth lineup vs. Brentford: Predicted XI for Premier League clash as Andoni Iraola faces Evanilson concern",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQZXhNTHRKTWp5cWJmcTNXSzEtdVBIZGdUVlM4WHNCWHMydnhVa1RpUFhuV2FTVmV1a2hGMU91UVJPX09oZkRnMk5POEcyVm5pMDc1SG5WcXdobkpFWVFORC1Tb1JGNkRQNlA3OTVqM2x6ak5vQjNhdlhhZnpldGlCeXljb3pCLUtBZm94WlFSUWNsVm9kVzhzTkJEczg2YlphYmp1VWx1V2g0ajZOdE5Pb3J1bFZCYUFMOHdfTk1wZm5sT282M3dDWDV5b2pLQ3hUQ0hJLWQxRWMxVE5TWXVFaHZSZ0pSaVJUWXZGWGlPcmhHTXdfN1E?oc=5",
+     "source": "Sports Mole",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "Andoni Iraola delivers Evanilson update after striker sustains injury in Sunderland draw",
+     "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPMFBxQmUtbmViLWFCam1YM2xudHJGRmVZUXF4N19rMmx1S01WVzlteThtRWlFVUk5aFhJNUJueUdGa0JiRTZUZkxQNnBKeXR6QnRiRVRiWkg4LVN6bGVteDBON21KaW9DSjFDOWZxOXJINElrblA5TkFFXzRRRDk5ZTJfX1FoNG5ZQkZTTmxRblJyQUQ5NGdHazNpVnRSd0NBeEJ1YUs4c0lQQVpvRmpydkFMems4SFpZV3J0dFpPVVZCNzRmdmpLS3hEWTBoLUg4UjlCelg1T2Exek5RalJNbDItTGhrbXhDY2FEMUhnUVd3dkpR?oc=5",
+     "source": "Sports Mole",
+     "date": "2026-02-28"
+    },
+    {
+     "title": "Bournemouth 1 Sunderland 1: Evanilson salvages point to keep Euro dream alive",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaVBTbXpqZUJnN01Mc25oQl93eUNuWDNBZy1LN2xYSHZQMHpiWTlZZXM3eWpzcEw0ajNJZ1NGMjdzdUdzZnY4TUJ5RUxOMFFlZ2s2Wk1jREo0ZHZ0N2RmSkZEaFlYdkFHUHpNcmtycHhHSmJUZW9vb25FYTJJUG54ckpJSG00ZVM2cEhLc3YtRmROX0pDOWVVQzFGS3BWb0JLaGw1UmFlUmtTWFg1eXc?oc=5",
+     "source": "The Sun",
+     "date": "2026-02-28"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "9 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Evanilson has a dead leg from the Sunderland match on Feb 28 and is being assessed ahead of Brentford. Iraola faces a concern.",
+     "unsure": "Whether he passes the fitness test.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "9 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Evanilson has a dead leg being assessed ahead of Brentford. Iraola faces a concern but played 89 mins on Feb 28.",
+     "unsure": "Whether he passes the late fitness test.",
+     "move": "search",
+     "detail": "press conference manager (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Evanilson has a dead leg being assessed ahead of the Brentford match, but he played 89 mins recently.",
+     "unsure": "Whether he passes the late fitness test",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 29,
+  "name": "Haaland",
+  "club": "Man City",
+  "read": "doubtful",
+  "headline": "Pep Guardiola unsure on Haaland injury return date after Leeds absence - The Independent",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.31,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 31,
+   "chances": [
+    25,
+    45,
+    25
+   ],
+   "belief": "Pep Guardiola said he is unsure when Haaland will return from injury after he missed the Leeds match.",
+   "evidence": [
+    {
+     "title": "Pep Guardiola unsure on Haaland injury return date after Leeds absence - The Independent",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZlNkdjY0aG9mTXlwVFZUX2c1RHU0NVRWY1BOMFJxYkZGRDhCbTk0dHhmR3RBZVlSYS1KeEZXNmlfQlEtd2NMYTVxa25UX1RhY0Y5VkR4WVY5MWRlN1ZKaVZYTjlSNFY5N0dySnBSZTFDS1ZTN09rRGdxXy1DVElnNEhEdUd2T3FYM0QzQnZjbVRkakRtMXRvRGFlS0N0UERHNDV5eVpuaw?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "Pep Guardiola gives Man City injury updates on Erling Haaland and Nico O'Reilly",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeU10N1Z0YjFOWnRNeXNrYmhmN29PbzNscDFSeXgtR25PZmdpTTB3amtmTXAwRkI2M0lCaHVmOHR5ekJNU3lzOENpVDVwUTVUUWhjbFdWVHhtei1JVWVKNEZEU0RGUm96Skg4RzMyS3VrZEZnVkVSME0xdk04QjJZeTVlNWlvV3pmY1JJZzZqS2JWSEZpWGJhcVdCNUpQd2FYVWFuYXNIbHBmUdIBrwFBVV95cUxPSkJOY2IxMEQzSDlvdVA3ZzNDblNuTWdyWndTSHZ4Q1gwZzdiVG9tQ1oxTGxIdmhyVUl0QWFhLVJpSXQ3WFlqNGhoV0Q4cDlZc1JPbWdsS19qRVZiLTkzdnV3TVJla3EzQ0syVjZpN0dHNUpCZGFITzdGZWxKTjZFYVVxVVJaQW9SQ1d3UkZLOEVocVhRYlY4NjlVRDRDZFdfTGhNMm1ZVHJIajdENTRv?oc=5",
+     "source": "Manchester Evening News",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "Erling Haaland injury: Pep Guardiola unsure on when Man City striker will return and complains about fixture schedule",
+     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPZWJrZDVPY3Q3NFloVnpZa2dvb3hFczRWWFNsNnJ5ZnFkNTFOSlNsTmNsN0VXa2dkN2UtNHN4VzBPQm5YSm14R1Q4U25NSFhudE1WdFM0TGpUSlpOQXdDLXVPaHRuaGFTdjh0ZXlsWmw3VVNFNzNYVF84MDdFQm5yTnh1OHBTTW1HWkJHYldlY2dyX0MyQm5pVjdMb2owLUVGUHRsRmlqaVg5RlBva1ZxN2txb1RqaGp4NDJBdHpzbWFRSXVzeFpRUHR2bmdNUFdJR05acElINFBqcGxWQkxySXUydGg3OW9PYlRpU2E0cDRxRnUxLTVtdA?oc=5",
+     "source": "Sky Sports",
+     "date": "2026-02-28"
+    },
+    {
+     "title": "Pep Guardiola unsure about Erling Haaland injury absence",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUkFWd3BRcHNHWS1TRVpuRThPUzdXbU1kcWFqaVdUU0Iwa2E3X2lqLXJ5US1MNVNNVEFKQ2xsR2tGdDBiVXg0VGF6M2VDYlcyeDAxekJvbGM4VU9wRUxPOUVJenFVUlctSGFTanZyb1hYN0VMcEw3NWluMEphOUpTZi1DWlJ4aVgzS2hkbWpxNHpjTjNzcTJ1amJrS19SNkF5Y3lmSA?oc=5",
+     "source": "ESPN",
+     "date": "2026-03-02"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 25,
+     "belief": "Pep Guardiola said he is unsure when Haaland will return from injury after he missed the Leeds match.",
+     "unsure": "Whether Haaland has recovered sufficiently to return against Forest.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 25,
+     "belief": "Pep Guardiola said he is unsure when Haaland will return from injury after he missed the Leeds match.",
+     "unsure": "Whether Haaland has recovered sufficiently to return against Forest.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 29,
+  "name": "Maguire",
+  "club": "Man Utd",
+  "read": "doubtful",
+  "headline": "Michael Carrick reaction to Manchester United comeback win, Sesko goal, injuries to Shaw, Maguire - NBC Sports",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.51,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 51,
+   "chances": [
+    75,
+    38,
+    38
+   ],
+   "belief": "Maguire was subbed with an issue vs Palace and flagged with illness by FPL, but Carrick has not ruled him out.",
+   "evidence": [
+    {
+     "title": "Michael Carrick reaction to Manchester United comeback win, Sesko goal, injuries to Shaw, Maguire - NBC Sports",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaG96SklFWmFvOXcxeEtPV2FGNEZMODFwaS1QbTJsNUx0NjVVb3NwUGN2dVRNekM4c0JTTWJPcmJIWG1iZUVWR3I1SS1Ba25HR2NzRVQwaGVzNklsamRTSUg3RUNDM0JjZmNrRDBMNkktZGdIajYxZXBCMlh4azhMaHpKSGV3RHNrNWF0Uy1rSzh0cXJRY2dfUWpHOEVJOGRrTWxCZ0lnSS1YdzBucS1zQ1R4aw?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "Why Michael Carrick subbed off Luke Shaw and Harry Maguire in Man Utd's win vs Crystal Palace amid injury concerns",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNVXVJcDZvSXlVd0hPeGNvTzl3azFMejNKUE1KUko4ZmdJQlNGVHQwVWU0Uk9XdUx6VUw5ajFrYUZUOFdXa0wwYk5kYXdOeWtDbXUzMUxRVXZkenp3TDJqLXBUa0ppeXhXeTJMWm40WGVobV90TlJRRTl2dFRZbDkzZ0hGMWpQSHBTSFFadnl2Z1BSSTByall2WnZCRUp4TGdDelRqU2d5RkZPMlhWdUYxTmxYRmhzMUtHNWtKal9Ba2hpaVZCd1ZvSWw4NHNlc3V5MV9Tcmt4czBocDJ3alZaRHR6NDByVlh4T3l6a3JlR0M?oc=5",
+     "source": "United In Focus",
+     "date": "2026-03-01"
+    },
+    {
+     "title": "Man United injury, suspension list and return dates vs. Newcastle United: Luke Shaw, Harry Maguire Lisandro Martinez, Matthijs de Ligt, Maso",
+     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxObE5IeFdVVXo2YjFmS2tPVDZVRl9qR3p5SVM3dGZ2WU84eVBmY2pma2x0Q1pBaldTZFFuNktwVkU4Njlyc3pIYTNqMy1ZY0lrZzJqdlgzQkRRMHdITXhHQVRrSEVQczJhWlVnUzVYTmUyNktabGxVek5ic1BkakVfalFwT2g2NFJLdkYyMGZtMG14YXBERDNndmNwVldUakN4TTZlMV9aMnhsN19aNHFGZVFjZEtSQ2tsODdfem0yNGg3UXRoRklBRlNVQzlheFh0MHhRSjdpdGdZMUE3Z05kamxhX1NGdkc0b1lBMjNVZWhSdVY3SnliYmR6ZUFWemJvdVc5UlNPTQ?oc=5",
+     "source": "Sports Mole",
+     "date": "2026-03-02"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Carrick mentioned Maguire had an issue in the Crystal Palace win. FPL flags illness at 75%.",
+     "unsure": "Exact nature of the issue and Carrick's latest press conference.",
+     "move": "search",
+     "detail": "Maguire (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Maguire was subbed with an issue vs Palace and flagged with illness by FPL, but Carrick has not ruled him out.",
+     "unsure": "Exact update from Carrick on Maguire's availability for Newcastle.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 22,
+  "name": "Ødegaard",
+  "club": "Arsenal",
+  "read": "rotation_risk",
+  "headline": "Ben White, Viktor Gyokeres To Start; Odegaard Benched: Arsenal Predicted Lineup vs Nottingham Forest - GoonerNews.com | Latest Arsenal News ",
+  "started": 1,
+  "minutes": 56,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.85,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 85,
+   "chances": [
+    85,
+    85,
+    85
+   ],
+   "belief": "Arteta's press conference gave no fitness concerns for Odegaard. S1 is just a predicted lineup guess. Regulars start ~85% of the time.",
+   "evidence": [
+    {
+     "title": "Ben White, Viktor Gyokeres To Start; Odegaard Benched: Arsenal Predicted Lineup vs Nottingham Forest - GoonerNews.com | Latest Arsenal News ",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNYWNzU00yaVdoc2ZBM20zeVo1bktyaTl5TWlTSHlVR3N2dy1Qd0FXOWxVWEVRQ0I3NThRdG1RSXNReHJNcHFKVW1HMUM2MVBXLVBiU1ZGcGszSEpFaG9JWkU5X2FhTHpKVHUyWEI3UVBBNFllTWk2b0FYLUJjR2k3TWItYko3TXZOekFMT2hsUHNVRUU?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-15"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "S1 is just a website's guessed predicted lineup. Regulars with no bad news start about 85% of the time.",
+     "unsure": "Would like to check what Mikel Arteta actually said in his press conference.",
+     "move": "search",
+     "detail": "Arteta press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Arteta's press conference gave no fitness concerns for Odegaard. S1 is just a predicted lineup guess. Regulars start ~85% of the time.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 22,
+  "name": "Hincapie",
+  "club": "Arsenal",
+  "read": "doubtful",
+  "headline": "Calafiori, Hincapie – Arsenal injury latest and return dates as Mikel Arteta offers update - Football London",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.25,
+  "agent": 0.53,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 53,
+   "chances": [
+    75,
+    38,
+    45
+   ],
+   "belief": "Arteta gave an update on Hincapie ahead of the match, keeping him doubtful after a muscle issue.",
+   "evidence": [
+    {
+     "title": "Calafiori, Hincapie – Arsenal injury latest and return dates as Mikel Arteta offers update - Football London",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdkc4VG51akVVbUZ0ODZENkR6Y0VKMndBUjVkZDlEVFVpdExuSFZvU2RYRTRkclU5c1ZsUTU4cWJYUVNFaXRsX3dfdXI1V09hZFFqTDlGLVkxcGhRMVJieTNlRDNnNi1yazczWDA0cUtnVXlJWnZWUjMybEY3X1FzOU8tTFdVM0hWM2gtWDlYakpKUlRfVWFpNnJJOGFNa3ps0gGbAUFVX3lxTE5SYkZPQVlId2JjWjlqbmdQVFFLY0pRcUc2SHEyOHFXOHFYeW5UTGpzMU4xTHFhbFMxbFZMZWtiWFV5SWZoTEpOUmw2NWJDeTc1VkxCaFJsdlE1aFVJaEdYc1l0enFIWVRISnJMamR2Ym13ei1BUGs5aFBwYXk1SV9JLTItR0xaZWxyb3g2UkF6QlVFbXh5NVZkVEM4?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-16"
+    },
+    {
+     "title": "Arteta's update on Saliba, Hincapie and Trossard",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUEdVdnYyRU44REs0aFFXQk1kb1pxOUZDaWR1NVk0Y1dRUmFFc3dGeTZ4QktWY2JkQzFlcnNvcUllaEFXclFJT3FUVlQ1SG5lbkhTejVlTWh3dFRmMThuYml3NXB2TWlEbnV5U0ZEM2w1T2dETDhzZDN0M3Q4SkNwdjZyeHVWU1NEZFkyeDBfelkxZw?oc=5",
+     "source": "Arsenal.com",
+     "date": "2026-01-13"
+    },
+    {
+     "title": "Arsenal news: Calafiori and Hincapie out of Chelsea semi-final",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1CZlVRazR1NXhwUkRwX2l1ODFGeDluQ3prNlJnNnBLMGU3dnFYTW9pdnM1RWdsZVB5dUJkOVRuWUVOM1pjZkhobExZWWNwdXJvWFNPUHdZcHY1VExQVmZWWEhJcXB2aTQ?oc=5",
+     "source": "BBC",
+     "date": "2026-01-13"
+    },
+    {
+     "title": "Arteta gives more detail about Hincapie’s condition and progress",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUEtRczZKc3ZOaDRHU3YzT2M4N3Nqc3BuZllmS1hGa3Mwd1BfSy01ZFQzZW9XT1VFLW1Ta0owV3JTNGhRbEgzVUpwam1oWDhkNlRld2ppVG04a3AtaTl0aFBMaHNRc0V6MVdaN0dRaVpzOHVyXzNTVnlMcTRQX3lvV1p3SmUzVWFOdDZfZWNXblBoZWNUb28wUEdaV05hWmfSAaQBQVVfeXFMTWlhQUlaek5RVkdlX2hSR2czX3NmRGxheE9nd0tPN2ZtQXhjNWhRRGE5QjItZUxCM2UzMHZpRFN4aTRhUUpEU2lscEVNVVlHYWxLSzduM3haVXRxYTZSTWtKbWQwR2xVZ0h0Y2gwcFp0Z21YWmo3VENod0d1VGotSGhfT0lQeDV6RjJyRkRuS2tuM2ttWkRack5haWtiT3BGY0hYOGQ?oc=5",
+     "source": "Just Arsenal News",
+     "date": "2026-01-14"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Arteta gave an update on Hincapie ahead of the weekend match, keeping him doubtful after a muscle issue.",
+     "unsure": "Whether Hincapie has trained fully and is deemed ready to start by Arteta.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Arteta gave an update on Hincapie ahead of the match, keeping him doubtful after a muscle issue.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 22,
+  "name": "Gusto",
+  "club": "Chelsea",
+  "read": "rotation_risk",
+  "headline": "Liam Rosenior issues Malo Gusto and Dario Essugo update | News | Official Site - Chelsea Football Club",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.75,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 75,
+   "chances": [
+    75,
+    75,
+    75
+   ],
+   "belief": "Manager Liam Rosenior provided updates on Gusto, with FPL noting a knock and 75% chance. No long-term absence reported.",
+   "evidence": [
+    {
+     "title": "Liam Rosenior issues Malo Gusto and Dario Essugo update | News | Official Site - Chelsea Football Club",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdUZVeV9qaU1MZ3htcWlQUWdiRzl2aEh1ZVBIS0VTdHAwUXVFVFBBSG1xMURxc3lnT1FONzRkOEFzM3RMOW5iMktxT2t2QWdGN0l2U2RETllHQkphN1VMNk9BVlZvZF8taDQwcWVxb29Ec0t6MEtnY1pZb2FkWFVJVndzYWxwNGRTRjFXNThxQmpGckZQM1BWTGY1THFTVms1NmNldnQyU2s3ZEFJOWNST0o5Y04?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-16"
+    },
+    {
+     "title": "Liam Rosenior gives Chelsea injury updates on Cole Palmer, Reece James and Malo Gusto",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQRlprZ2hFN2hlTldVTWFibFpWVk1seVdJLXNFa2YtcGhsNldSVDJkSlQ1WW4tQXF5Slo2RzdzWFFIQkpfTm9CQjg5YldTT0VCTnE5SUFkTE1sWXZ6SEZacmpJTDh0ZXpZYlAtOHRzUkJxXzJEalhmTDR2dG5mNEtUeVlmeVYtRjNUUVI4NHFrYmZoUTNZNHF3RTM3RUkxS01HcnJVRVF6cUpkMjJIVktXbDRkX1U2WEk?oc=5",
+     "source": "The Independent",
+     "date": "2026-01-11"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "11 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Liam Rosenior provided updates on Gusto recently. FPL flags a knock with a 75% chance, supported by recent squad rotation and minor fitness management.",
+     "unsure": "Need to check S1 to see exact extent of Rosenior's latest update on Gusto's knock.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Liam Rosenior provided updates on Gusto, with FPL noting a knock and 75% chance. No long-term absence reported.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 22,
+  "name": "Palmer",
+  "club": "Chelsea",
+  "read": "doubtful",
+  "headline": "Cole Palmer injury update provided by Liam Rosenior amid ‘dangerous’ Chelsea squad illness - The Independent",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.68,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 68,
+   "chances": [
+    75,
+    75,
+    50
+   ],
+   "belief": "Liam Rosenior adopted a cautious approach to Palmer's minor thigh strain, leaving him doubtful but with a solid chance to feature.",
+   "evidence": [
+    {
+     "title": "Cole Palmer injury update provided by Liam Rosenior amid ‘dangerous’ Chelsea squad illness - The Independent",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOY1FiX05QOVROcUdTM3psLWg1YVNxSmJWbDRvM1hJeG9ZNUlkWklSS3phMVpFN0FuYjZHN0JRT0dUMndKZjhGNkFkdjZSOFRKUENTZkFDdWFSZ3lkUDBNS2lISllBOURkZkMzWWIzcVd6R2hMRGllQXlodXNxWHNBbFNjSEh3MEtVUDgyMTJHWVdKa0VLMkFid0IyblVpcS12RXc?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-14"
+    },
+    {
+     "title": "Chelsea injury, suspension list and return dates for Brentford: Reece James, Cole Palmer, Liam Delap updates",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxOeWpybS1zVXY5WXg5TFhJXzV0SVFvWGVVWUMwby1XTGgyd2xjLXhISDhVVUswSmJQRkRueTdHYkZlZXFFaDlHT1BpbHhtcWx4Z2xXOXBQbVpZR0ozYzRYazJ5VWp4RXBTQURDMGNsVkVHbFRMaFpBa1ptMGNEQ1cwWTRoUnVxMVQ2elhZTWh4WUFqR0JwaFIwMWZNMXAxbUZxTzNlZXdQbktNT1ZPeDZIc3RJNkxNVEVxcnNuc0NWQk9TdEV5aVcxdlJOS3NXS3B0VFlPaXlqdVRsVDVuTUlSWjFmX1U0TWxJOHlFZ2VTTXJnTmw0OGJIT3NnVWE?oc=5",
+     "source": "Sports Mole",
+     "date": "2026-01-16"
+    },
+    {
+     "title": "Chelsea line-ups for Brentford as Cole Palmer and Reece James disagreement revealed",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONTdWVld4ZjRZYU5uOXVZVUF2WW53ME9SMERVQng1Skw5MjNBcHJyVExIcHdRMUFQTk9iS3pYb0M1QXVyVTB4bnl0N1NiNF9KQXh5dFprUXVpdXlhU2poSlVvUHJyZ1d6TVU2SHBXVkZ0MEdSelZFRUFMNWdDRG0wYlZCallvT1NVeXVjT9IBkgFBVV95cUxNVzdmOWpTM001OUJlZVlUYkllbzVyTDZRNHY3bU9US1JtY3NGVzA2bkpkRXY0cmZQUHRmdmRZaU1sU0d4aTktZGpfYnZTTTdFSjdEMFJTTllaeHlYaTRhTkQ2SWVHSUNjMktOYUlWZmhaODU5cVVZN3ZsNkJ3bDFPOEFlNHMwaEVwV0FzT0dNMzdhUQ?oc=5",
+     "source": "Football London",
+     "date": "2026-01-16"
+    },
+    {
+     "title": "Chelsea training hint on Cole Palmer and Reece James after Liam Rosenior injury update",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNNldSTzZxUGxfUmhxQUZVQ1YxWnpERGM1MEViTFZGN1lGTUpldW1tQWUyRGotMWozN1I2VGplQm1mWHVBSk0yR0VxWVBhelpCRGotS0R1Z2Z6YzI5ZkZNcEsxMnZpejR4OWk2cjYyYk00RVU4YkY5N2NYSlpybzYwUWpiR1JhQ0d4MWFkZU9jck8tNDBwemt6Y2ZB0gGUAUFVX3lxTFBpMm5PWVdzTWpmOFRUMUxSZlZkRVFGcjJmeW5EMUg3ZEFneUNGbXRBNDlFWlZ6OXU0aVhfc1poVm15ZUdfSVV5QXFwTUF4dE5UTjNBU1IwY3A5dW9rVzhRRGh1eWxZaXNfSlAwU0x3Uk9pcTdTS05jTmNwMjBwbldHcDQ4cndfYlFyTnRXQ01uTkZzRmQ?oc=5",
+     "source": "Football London",
+     "date": "2026-01-16"
+    },
+    {
+     "title": "Chelsea Predicted Lineup vs. Brentford: Palmer Selection the Major Talking Point",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZ2ZjYnp2ekFHWHRDZkVvYUpUNTVjZG5xSW9yOWRpdWR1b2JtcDZmS0o1MmdBMVhfVEZJX2dSN2hZN3Q1eEU1VHNsNmJxM3lZc2t5Qm44TGhZYWdNZHpXOTFVQjhPdEpsVGVIekQzUVFNMUM2bUY2Tmt5blZybnpTVXU0WmNJVXlNdmtRQTR1Yw?oc=5",
+     "source": "Sports Illustrated",
+     "date": "2026-01-16"
+    },
+    {
+     "title": "Liam Rosenior Issues Reece James, Cole Palmer Fitness Update Before London Derby",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPODRheTluMGpvamUxMEdSZl81bTUxdmhNcGptb2l2dXZFMEU2WTB4NWloRWNNUTlPSS1YRkpKUDBxQVBueGRmOHZKdVV0aWhpUHN6WjZ5NEd4UFowSnkwT1d3MFk0c09aRHJxcmlLeDNqcDZLUHVQX3R1VWkyeXdjQzZ3R3VSMnFGLW1OdDhMRTJUSnNubmItNnd3MVRPb1k?oc=5",
+     "source": "Sports Illustrated",
+     "date": "2026-01-15"
+    },
+    {
+     "title": "Short-term pain, long-term gain: ⁠Rosenior taking cautious Cole Palmer medical approach",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOcXhkM0hadFktNDlBRTl1ZjNYekU2V2lza2twMnNJcXhmRGQyc2V4X3VsbDNLT0Juc1lHWjVuQll1TVpzMkQ2amJaTld4dmF5S1pLRElBRENER0FmSTR1bklrQVBaQ0dMM0xKdFRVaUFVNjBaUlNMRER5aEF0LUM0bmw5bUw1ZnhnYlJhdml4bTYtd1QyemplRXNXOC1GNU1MQ1JIaHVYM1gwd3N6bjJWd2hVaWlIX2s3M2hqa2h4d2pVVVVkX2p4OTlBeEp1Q3M5RUVSeTJSZjI?oc=5",
+     "source": "Sports Illustrated",
+     "date": "2026-01-14"
+    },
+    {
+     "title": "Cole Palmer has ‘minor’ thigh strain in latest blow in injury-blighted season",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObWg2Y2RDVk5GaUdIRHhkQVVBaEV6QjdyTVlKWHF6Qy1YRGhZdFJrbWgxaFdjd2FmS1J5SGRFNmw4Z0lLRy16N2hRRFlFN21zR2xFZGI2QUhjbHVTd2RzT2xnWl9xWWRKLUM1RDVvcGMzMnRzWTkwcDRFMjZ0bE5IZ293RU1Zdw?oc=5",
+     "source": "AP News",
+     "date": "2026-01-14"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Rosenior adopted a cautious approach to Palmer's minor thigh strain, making his starting status for Brentford genuinely doubtful.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Liam Rosenior adopted a cautious approach to Palmer's minor thigh strain, leaving him doubtful but with a solid chance to feature.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 24,
+  "name": "Watkins",
+  "club": "Aston Villa",
+  "read": "doubtful",
+  "headline": "Aston Villa: Ollie Watkins remains a doubt to face Brentford - BBC",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.7,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 70,
+   "chances": [
+    75,
+    70,
+    65
+   ],
+   "belief": "Manager Unai Emery played down injury fears after he limped off against Salzburg, though he remains a doubt for the weekend.",
+   "evidence": [
+    {
+     "title": "Aston Villa: Ollie Watkins remains a doubt to face Brentford - BBC",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9WZGx3QUdncmREQ2ctRF9TLVBNd2RONURqUDJSOGJDc1ZXckFOaUp5ci1LaE1lMGdQQ0xnT0lPSW9jZ1RhcjNPR3MxYTgzdlAyNkVMNklUWkZwZ0J1blUzeGtPZHMzTkU?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-30"
+    },
+    {
+     "title": "Aston Villa injury news: Ollie Watkins update provided by Unai Emery ahead of Brentford showdown",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOVGpUN25xMWtYMl9FdDNVWHFMdC1XNUNJMDdPQlphazVlYWFudm8wR3F0TXZBUi1zc3pBTElkNHR0amhYN3pJUlc0XzFhSTZBelVEMncwNlQ4LTZWSWZocVVuMXZ3bGxUdDJvVGR2b3VsTS1HTlRDSWFQX1FOWVRMZHIwWXEybTRZQXBHc3VESHpBWXNZZ1R3UTVVOXBLeU5uN1h0WmRZblNpTWs5VERPRzgtMk5zdDhKUFNmdG9fYUcyVXpHRC01NWZvN1VVNWdPN3R0bV9zdHlDT0pHVnR3aWhER19naEh2R1NlbEl3?oc=5",
+     "source": "Sports Mole",
+     "date": "2026-01-30"
+    },
+    {
+     "title": "Aston Villa boss Unai Emery plays down Ollie Watkins injury fears",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRk5XMzd2R2N0b2ZuVmNFTVBLQUtEWTl1WV9uQi1jUVRRaTVhU25XMFlaNDlGU0p1ZjNnM2tJcnJlYjBIYUMyMFJhWnhPeTd2UERUWlFKeldYajUtTU9SRUlraHBRbjY5LTE1WjdHVXJQVHFUVG1iMlhWNkIwUlNqczNINkJXUzBGWHdRUVBubkFxVXlHMU05aWRn?oc=5",
+     "source": "The New York Times",
+     "date": "2026-01-30"
+    },
+    {
+     "title": "Ollie Watkins injury latest as Emery provides update after striker is forced off against Salzburg",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOT21RWGFwdHRvNnYwOHZkQ3FBWGVMWmpPb3lPQ0JiVXRhM1ZBMXhiUnhnclo1R0x0NldweHNwOG8wdEVCLVFRQlViSHpIMnJERW5pSExELTF6MXdRdmZpdkluVjJRWHRtVFJ6M3g3dmxvZWZSVUZjQkN4VUdtNnFRSjJfRGV1UUs3T2c?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-01-29"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Unai Emery played down hamstring injury fears after the Salzburg match, making him likely to start.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "7 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Unai Emery played down injury fears after he limped off against Salzburg, though he remains a doubt for the weekend.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 24,
+  "name": "Romero",
+  "club": "Spurs",
+  "read": "doubtful",
+  "headline": "Thomas Frank explains fresh Cristian Romero injury concern after Tottenham heroics at Burnley - Football London",
+  "started": 1,
+  "minutes": 45,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.73,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 73,
+   "chances": [
+    85,
+    85,
+    38
+   ],
+   "belief": "Romero played 90 mins recently and is a regular. S1 mentions a fresh concern, but no official ruling out has been made by Thomas Frank.",
+   "evidence": [
+    {
+     "title": "Thomas Frank explains fresh Cristian Romero injury concern after Tottenham heroics at Burnley - Football London",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVWdvNVlSN2JtMDB3Q3ZSMlh5MEZTSHpZanBjR2NrM2VsekVZZTJLYzNtSm1aVWNCQjZ6bDJLMlQ2OHRNSEx3U1k3dEZXc1hDMG9yMzRIM28xYV9EVGpnUEVLcDc0MzdkOUpFclVWZTM2UVVST3EzamtoLUUwNEZha0tmdXVTbzU0T3ItWVM0YUtRR2hSem9YLTFoYWhTODNYY0QzM0t3V2l6UdIBrwFBVV95cUxPM0tqZjQtcHVIeGk2MlQyWElONExnOGhnRjZiYUtkWVNDcG1tUlFWME05cHhQbWN2dC1vM2R0Vl9ZNVBXNVpTdC1fOHBFUmFTSkVrTWtaWUVoU2pvbWQxTGUwbkpUTENISllrLWJLLXJBbUcyNXlpRE9GSWJmSmtkTDgxQ2JlOEt5cFBZU2I1Wm9PUHVyVlFRZjBkZHhoMjM5aGNlSldJcWc2ZnNlY2lv?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-30"
+    },
+    {
+     "title": "Burnley 2-2 Tottenham: Cristian Romero's last-gasp goal spares under-pressure Spurs boss Thomas Frank's blushes",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPdlBkeXo1OU9tYi1YYmRhUlJZLVpxZlM1bEtPeURIZU5jdmF4UlFaUEx6X1pzaFFKNGRxcG8wcktCcG1NcGlXNnRSbGNhSlVLazdVLXdwUGJTS3JyVGU3d2ktdS1aZ05uRTlYYjIxdzlVNHdTRmlyaEJrN1BINFlYbC11bEFkbW5NVlRpbkUxemtYTTlGZjBvZnBqUUlQM0t6Rm9LcnJCZTNsSmQtYjgwSzYzUi1LbDM2TmprbzZwZVl6dVZvR3A4NzNYZ3o5Q2hHb19fSURpVU9lUUlyZnVWcm14Z0N6RWxRNXpQOHJB?oc=5",
+     "source": "Sky Sports",
+     "date": "2026-01-25"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Romero has played 90 mins consistently. S1 mentions a fresh concern by Thomas Frank, but he is a regular with no official ruling out.",
+     "unsure": "Need to read S1 to see the exact nature of Frank's injury concern.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Romero played 90 mins recently and is a regular. S1 mentions a fresh concern, but no official ruling out has been made by Thomas Frank.",
+     "unsure": "Need to check S1 details on Romero's injury concern.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 24,
+  "name": "Van de Ven",
+  "club": "Spurs",
+  "read": "rotation_risk",
+  "headline": "Team news | Thomas ‘hopeful’ on Micky, Dominic ‘ready to start’ against City - Tottenham Hotspur",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.75,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 75,
+   "chances": [
+    75,
+    75,
+    75
+   ],
+   "belief": "Manager Thomas Frank is hopeful Van de Ven will be available against Man City after missing recent games.",
+   "evidence": [
+    {
+     "title": "Team news | Thomas ‘hopeful’ on Micky, Dominic ‘ready to start’ against City - Tottenham Hotspur",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNaGlHNjRxSGtGS1lua1V1Wkl3bDJsTld2aGxfeVF4WFl5SXFrVjFWVnVibWI1SnVLMFFHRG82WUZNeTY0NzQwWEhISmZKMHJpVUxIYVdvWjR1YjFJczVRdzNRRmhTUTFWekpDbGNZa1l4VmtfcENHaDZ4VWEzTFdrUVJta2VMSWMtems5T3ZNVC15LTJDUDZubk1vZklFM0tQSXR4RUczV2wxcEdhZHBwZlkxczQyZw?oc=5",
+     "source": "the call's own story",
+     "date": "2026-01-30"
+    },
+    {
+     "title": "Thomas Frank provides Micky van de Ven injury update ahead of Tottenham vs Man City",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWlF0SkY2N1YzZkJSRVJhUzBQd3R3SW8tX2dXWUhVMzR1R1JqcF9vZjYwSC1RX29GaWctdTc5TkN4Ti0yekxrOUNrUy10VGk2MUlaRjVWMG5pTm9mOFpRclZNckY2OFpRLXZkaDhqdHBZMHd6UkJXSjFGR2o1OHhoMVpxNlNDdUtzWHVRTF9mLWlYbUladnVubktR0gGfAUFVX3lxTE5LYzZOcU1lVVVUMXdaWkhjOHBhMlNSSFpBUENiTFB4bjNpbUduempMYXV5MXRkeHctbEt0MFpnTXpJRFliYndfU1p1aV95NDNydS10OUxRQ3o2bG9pZGtJSkowNTdhbk1MWF9wdnp3VlRPV0R4YzNrMTFpZHpveWpLaWMyTXcyN1FBR3h5c29WcHhFS1pGbFdQa3VoeHIyaw?oc=5",
+     "source": "Football London",
+     "date": "2026-01-30"
+    },
+    {
+     "title": "Van de Ven injury latest as Frank confirms update for Man City test",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTlNGVnVXZnpaeEpMclNsNUJfbmZkNTJaZ0FKUmFiMHd1dXF3QUlLblFIejV2SV9kMlJhQ3VlNU9UeVBjVFh0VXNiLWktOFRxaGdGYVlsZnhQUjNYY1JXVV9oSDVQYWRTSk1VVnc3SEpFUms4QzhKdVhQUzlHbVZibl9oRWp4dkJ1X09JWVdCVW1VandjQjdoR1dLdm1UZm05?oc=5",
+     "source": "London Evening Standard",
+     "date": "2026-01-30"
+    },
+    {
+     "title": "Frank: Porro out a month with injury, Van de Ven did not travel to Germany",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNN1BXZ05iLUR2d0NTRW5sNmpSeUVlNjVzQkdXeUhjX2x2SGpkZ1NUV1VmeDc2NUpVVTBJWmJoOFNHUndPU09Tb2l2NmdEMTVjX3U0S0F1OHVLSGpxeEQyTUJtS2htaTY0cHJyQXpPY1BfM21yQy02UzVPbDA3T3AzS1dYMi0xRFJ0eHk2OW05SDRjWFU1MmFhbEwzcFhwOGtCV0c1dnN6SGNXeDBpb0t2clN0YW5adURRRlBneGVqNEJBNk8tTDBYSWxya3hWQnNYNldZYXllbXU2NUxJMmc?oc=5",
+     "source": "Cartilage Free Captain",
+     "date": "2026-01-27"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Thomas Frank said he is 'hopeful' Micky van de Ven will be available against Manchester City after recent injury concerns.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Thomas Frank is hopeful Van de Ven will be available against Man City after missing recent games.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 26,
+  "name": "Gruev",
+  "club": "Leeds",
+  "read": "rotation_risk",
+  "headline": "Gruev dropped, Okafor starts, injury boost confirmed - Leeds United Predicted XI vs Nottingham Forest - Yorkshire Evening Post",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.85,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 85,
+   "chances": [
+    85,
+    85,
+    85
+   ],
+   "belief": "Gruev is a regular starter who won MOTM on 6 Feb. S1 was an old predicted lineup before that match. No new doubts.",
+   "evidence": [
+    {
+     "title": "Gruev dropped, Okafor starts, injury boost confirmed - Leeds United Predicted XI vs Nottingham Forest - Yorkshire Evening Post",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOG9UYjB0dTctSE1XV0JqdVB5YmIxc0QyY0JTZkdmTENVZE9LcUN2NS11OHlrQXlWQmdiSDlBMEtCcHgyeG0xY3R3S0djbTBiY1MwZzJRbFN4cEhXcE0ydFozNk5WVlkwZEI5ZlBRQnNSZjR6UlFuajZYVTRDUHpYYW10aUswa28zSDM5WnYyMjNuN0cyZ1FFWUw0YzhpUk9sREszYnhmNDF4RmNSOV9Fb0pBNFJGR1hfc3RHbDB2TzFaYzdyaGNfY3hLbXVjMDRIUkFuWWNibGs?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-05"
+    },
+    {
+     "title": "Gruev earns Hisense Player of the Match after starring role in Forest win",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWUVxZ1FQc1pyTEpyMnRsTDBlU0l0dmlST3BvTnVGZWpONlk2dURnaXBQY1ZPa1ROcjhCdG9YN3UyMTUwZFdDN202Qm1oMnBBR2E3NGl0OGhqNU5MYjZleUdwcWtOTlFOQ3VMRmZ3ODhsOUhhWlE4Ylg4LUJsVGdjUFJn?oc=5",
+     "source": "Leeds United | Official Website",
+     "date": "2026-02-08"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "7 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Gruev has played regularly, starring recently including a MOTM performance on 6 Feb. The only worry (S1) was a predicted lineup before that match.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Gruev is a regular starter who won MOTM on 6 Feb. S1 was an old predicted lineup before that match. No new doubts.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 28,
+  "name": "Kayode",
+  "club": "Brentford",
+  "read": "doubtful",
+  "headline": "Injury update: Michael Kayode touch and go for Brentford’s Premier League game against Burnley - Brentford FC",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.57,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 57,
+   "chances": [
+    75,
+    50,
+    45
+   ],
+   "belief": "Kayode is touch and go (doubtful) for the Burnley match after missing the Brighton game.",
+   "evidence": [
+    {
+     "title": "Injury update: Michael Kayode touch and go for Brentford’s Premier League game against Burnley - Brentford FC",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPX29CY2p4V01lUmk4RGVNbFlkZ0pIeDRDLXVMb1gySkVnZEVCS09aXy0tTGpUNkdSV215WWhQZ2tnM1ViV3F0WE5iTkRZR1hrQkdKQ2VFVlUzdjBmZ29PSll6OEVxSzRhQW9xSFlHaDFsSjB6V3NPeHppYlpqcThiRDVpY1BHS19Ja2VSZlVNakY3OUpkWE5xblhCTDJnZHJjT1JpMmlCUkhkV0hXcll4X1luc1Vhd3JzcEE0c2N3TUQ?oc=5",
+     "source": "the call's own story",
+     "date": "2026-02-26"
+    },
+    {
+     "title": "Confirmed team news: Hickey replaces Kayode as Brentford face Brighton",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUzdLVzZRbWtvTkktMTFGMDR1THh6dFBJbTJza0t5bV9laFlwRGRlR2tVZ01EUjJ4dkFDMXRsWDZDVkd1UVhtdE01TkIwY1RpSGpxb1NsTDlENUVPNEJ6LTdoTlZHVElFd0ZvdmhvTkFyOHl3ZGdoM3RUT2dwQ2NtTWoxcXVnNWVDWGd2RzMyVzc5TkczeDBiNGh6TUd1b0Z6MHBBMGFNQjk1cndOWnlfYjFnLWY1MFp0bGl4SmppakhhT3liTVRTQTZB?oc=5",
+     "source": "Brentford FC",
+     "date": "2026-02-21"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "3 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Club website lists Kayode as touch and go for the Burnley match.",
+     "unsure": "What the manager said in the press conference",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Club website lists Kayode as touch and go for Burnley. No press conference quotes about him yet.",
+     "unsure": "What Keith Andrews said about Kayode's fitness",
+     "move": "search",
+     "detail": "Andrews (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Club website lists Kayode as touch and go (doubtful) for Burnley. No specific manager quotes on his fitness yet.",
+     "unsure": "What Keith Andrews said about Kayode's fitness",
+     "move": "search",
+     "detail": "injury (club)",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Kayode is touch and go (doubtful) for the Burnley match according to the club website injury update.",
+     "unsure": "Exact manager quotes on Kayode's fitness from the press conference",
+     "move": "search",
+     "detail": "injury (club)",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Kayode is touch and go (doubtful) for the Burnley match after missing the Brighton game.",
+     "unsure": "Exact manager quotes on Kayode's fitness",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 28,
+  "name": "Wirtz",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "New Florian Wirtz blow emerges as Liverpool injury announcement expected - Liverpool.com",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.45,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 45,
+   "chances": [
+    40,
+    50,
+    45
+   ],
+   "belief": "Wirtz missed Thursday training with a back issue and was absent, making him doubtful despite Slot's initial optimism.",
+   "evidence": [
+    {
+     "title": "Jeremie Frimpong returns but Florian Wirtz worry: 22 Liverpool players train",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNZE9HS1RtMU9vemtDLV9hSWZIVjFUTlo3OWtzNkQySE1GUk1wb0FtaTNxb1VxdW9Cenh0MXVCTVlCWlZ5MGJUM3gxSzNmRWJ5Q1FjdHFjRXNwcTZabm5ZSlZRV0g1cWdITFFxdDV3WkhwNllxdnNyUEtNNWt1VDdabXNKWEVMX1NMV1VEMkVPczRCZExNLUVLc2dpUU8za0phYWc?oc=5",
+     "source": "This Is Anfield",
+     "date": "2026-02-26"
+    },
+    {
+     "title": "Jeremie Frimpong back in Liverpool training after hamstring injury but Florian Wirtz absent",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZVotZi1PS0VaVV9Kc2o2OXRKbEtfaENpbzNhSzFUdnJQMm1ROEtIZDNUVWRMbG9oeDFJazYzTjhiUi1WNnZTcU4zRFVhR29zSlBLX3Btek5CMkpKMFVtZDJ6UXpUZE0xOXVyc0VuRjJvdm1FUGUzVm1taEVyTmN6Vm5iNDdVaWFEMGdSNzhnZGdoTzc3aTVxMVNLYlRacC1YT284NGg4M3o5c0daVlBPRWI1SQ?oc=5",
+     "source": "The Independent",
+     "date": "2026-02-26"
+    },
+    {
+     "title": "Eight players could miss Liverpool vs West Ham as Florian Wirtz update to be issued",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPaGZfSi1CRUZqazdRNzBRMWpaa01yb1VTSVk4a0VpSWF5OEdZLTlYYlpBMkQwa05GaVlIYXZKSmtVY0RaZXpEMEMzTWllZS15TTh0QVN2Snl0ZzZsMllDZnJjbnBXaU1tUjAzLXFwdmptTmpfTTgwOVNPRzBXSFIzOExyUFp6NVdta0Z0OVFJLXJHeHZm0gGaAUFVX3lxTE1TeTBfSkJUWm5pTHctVHVHcTh4dnRtaEZmR2pJVGlZSW9aTlRWcnZJTDBBVEYtLVg0dUluZEVMeV94eEYzNEpfNkp3UDZMYUJDOW0tVWEzV3IwV2JHR0JTS0RFcEZIb3NLY005TDNNLURUQ2JrcGtGUUhGV0E4MFRLY3daelZHNXpDQmtKZjFhQ0ZkU3VJcmItWmc?oc=5",
+     "source": "Liverpool.com",
+     "date": "2026-02-25"
+    },
+    {
+     "title": "Florian Wirtz injury update as Arne Slot insists: “We don’t think it’s very serious”",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQaFZIUndoZ0RLU1BzbDJ4eHQ5Q1RzbkFHN2haR3VwT1FXWFZpVE1jb3BHc2hQQ2Y3ajJzbWE5SUlkb2FWeGxLc2RUQnk0MjF6QVVlSmlBUTRDdURYME1hbGZmaEhEazBNREdlU3FRQlFrZzdXRWE4RlVZaWtCWk1Wdi1oaWVVTU1uN0ZDdWQ3Y1hzTmZFVnJWdUVB?oc=5",
+     "source": "This Is Anfield",
+     "date": "2026-02-22"
+    },
+    {
+     "title": "Arne Slot hopeful Florian Wirtz will return for Liverpool next week after back issue",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNWGdiaHJySk95S0pkTVFrMmR6TXEtYS15R3JpZXZDT0UxS2phV09HeE5QaGVyU2ktOUhPVnQzWWRBUEpaM3p2RW8tOEQ3WkNZR0dWbXV6SUtBOGRzdHc5NXpQdlZxVUZpRFlkOUJyYVlnVjYxQTh0VmFHS0tYN2hEODE5aVE4NThuNTItejQzZGFiMzJtb2RIVWt2TQ?oc=5",
+     "source": "The New York Times",
+     "date": "2026-02-22"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 45,
+     "belief": "Wirtz missed training on Thursday with a back issue, and an injury announcement is expected before West Ham.",
+     "unsure": "What the manager said in the press conference about his fitness",
+     "move": "search",
+     "detail": "press conference back (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 40,
+     "belief": "Wirtz missed training on Thursday with a back issue, though manager Arne Slot's latest press conference words are critical.",
+     "unsure": "What Arne Slot said in the press conference about Wirtz's fitness",
+     "move": "search",
+     "detail": "slot press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 40,
+     "belief": "Wirtz missed training on Thursday with a back issue after withdrawing late from the Forest match. Arne Slot's latest words are key.",
+     "unsure": "What Arne Slot said in the press conference about Wirtz's fitness",
+     "move": "search",
+     "detail": "slot (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 40,
+     "belief": "Wirtz missed Thursday training with a back issue after withdrawing late from the Forest match. Slot previously hoped for a swift return.",
+     "unsure": "What Arne Slot specifically said in the latest press conference about Wirtz's availability",
+     "move": "search",
+     "detail": "slot press conference back (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 40,
+     "belief": "Wirtz missed Thursday training with a back issue and was absent, making him doubtful despite Slot's initial optimism.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 30,
+  "name": "Henry",
+  "club": "Brentford",
+  "read": "doubtful",
+  "headline": "Brentford defender Rico Henry faces lengthy lay-off with hamstring injury - Hounslow Herald",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.0,
+  "reader": 0.75,
+  "agent": 0.12,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 12,
+   "chances": [
+    0,
+    38,
+    15
+   ],
+   "belief": "Manager Keith Andrews discussed Henry's availability on 12 Mar following reports of a lengthy hamstring lay-off.",
+   "evidence": [
+    {
+     "title": "Brentford defender Rico Henry faces lengthy lay-off with hamstring injury - Hounslow Herald",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSjUwTzREbHhvSHBjS2lTTnk4eTZtVFU5VnRpRHItR3d0NTdSRUhUTFM3NjQzckp0Vy1zSmV6aXZYUG9SV19INjRIbGNuWFZRZkhtdC00YS16MkRRT2E1LVdHMmZqdVg2ZEtWbzZDSkVZZ2lqTmRXVHpIU2xLMzBjOGttaXg5aG53Y2NUR1R2eG1KSTEyUTdEdTBQYzRkTmp2MnZ2ZXd0YTZfTVBKMndudjhOVmc?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-10"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Keith Andrews gave a press conference on 12 Mar (S5) discussing availability after Henry faced a lengthy lay-off with a hamstring injury.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Keith Andrews discussed Henry's availability on 12 Mar following reports of a lengthy hamstring lay-off.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 30,
+  "name": "Branthwaite",
+  "club": "Everton",
+  "read": "doubtful",
+  "headline": "Everton boss David Moyes hopeful of having Jarrad Branthwaite fit for Arsenal - The New York Times",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.79,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 79,
+   "chances": [
+    85,
+    75,
+    75
+   ],
+   "belief": "Manager David Moyes is hopeful Branthwaite will be fit to face Arsenal. No injury flag and predicted in lineups.",
+   "evidence": [
+    {
+     "title": "Everton boss David Moyes hopeful of having Jarrad Branthwaite fit for Arsenal - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOTFEZ2dmRlpyUl9WdmtTWkt2SUhuNDBrQ1RqcFdZSDZwRjJCeThzQzhRaUFyWXBRS1BpUGNCSFBpOUdtWi1kdlo5LWt2d25lU0gzVnE1RTNqV2gwMERaXzNTZ1Etc0lOX3hQZUdyWWxaeVdhNFNjQ2xTX056bTdhNkFuN3V1dzRkYnBuTDJZZ1Zjb014TzlXOUhn?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-13"
+    },
+    {
+     "title": "Everton at Arsenal: Predicted Line-Up | Branthwaite a possibility",
+     "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOTjRuQlREamVzY0paLTJxM090MUVzYXNXeUVZNXhYb1ltSEJTQUpyb1lzamU2OHFVOE5PR2F1YUNMMWlCUzRiMGpxd1hIRHVyV3AxRVhhRmFZeFRDbU01VXg2TUQ0UWVYOFpURjVGNHVFYUdMUHhiRkV1UW5yVjlxY2FGREJzcEVRTHRWbEk4SkZ2M0JFbUhpbDAydU5vSGVGNXV2cWMwR1VjUHd4QkxPQ0tTRjdncllsTXNvTXpMV0RrT1lqNTNyRU53ZmZpODh2bGwzbjNELWhBel84d2VsMExjblZ0dFBobWtpY2VBc0NwUmFDZG1IOS1iV0N3TTFoWWNZ?oc=5",
+     "source": "Royal Blue Mersey",
+     "date": "2026-03-13"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Manager David Moyes is hopeful Branthwaite will be fit for Arsenal, and FPL has no injury flag. Expected to start.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Manager David Moyes is hopeful Branthwaite will be fit to face Arsenal. No injury flag and predicted in lineups.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 30,
+  "name": "A.Becker",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Arne Slot provides Liverpool injury update with Alisson Becker doubtful to face Tottenham - The Independent",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.67,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 67,
+   "chances": [
+    60,
+    75,
+    65
+   ],
+   "belief": "Arne Slot says he is hopeful Alisson may be fit to face Tottenham, but his fitness is still being monitored.",
+   "evidence": [
+    {
+     "title": "Alisson Becker's fitness continues to be monitored ahead of",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWXoyQkZuX3RpQmUxOGFsMlY3NVlQWWF6MFE2OUotajR0Z0J4eWhfcWZfbC1vV3VWT3U0S0xyZTdDby1LdUdHYk1HMzdOOGZ0T2JPLWljcjlxOU1iYkFZNXVZQTRGT21ScURkdG1YYjE2M2IwWlpoWk0xWlhSVEpwMXpPUEp0UkRySHBLVDF3Z3VxUE9CeEpwaFk0WG9rX0ZqT3JN?oc=5",
+     "source": "Liverpool FC",
+     "date": "2026-03-13"
+    },
+    {
+     "title": "Arne Slot delivers Alisson Becker injury update as 6 players could miss Liverpool vs Tottenham",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQT3JpWHdyc0p2WFItVS0tUU5rc1EzQktqcXJoS0NFdmo3S0ROS0d5a19DV0xBUUZnbGZMVG1NREV5eHk2UUpUTTZjektlYlg1ODExRGJZdUhDTVE1ZEJtdU9ES0ZHcGhLVDMzbzVEMGJQSzRuRjdoLXNFVEJJVmYyT0JpeGJTQWQ1dTQzeWxiZnlMNi1jQnYwOdIBngFBVV95cUxNdVdOM3JySTBpOG0xc3hCRWMzMWNGbUxsMW9La1poM2xZZENmREl5dzAxSWtZaEdXTFhrVGJyRk5YQUs5VXU5aDVpZlNvMHNZelk1ai1YWVc3bXpNTnRqel9odHBiSk96YjlNaHZxa0hJWmUxaEpockVEeWl6QlFZbG9USjhrU0RrT1F1a1NodTlXb2FHX08xQnVQTVJCdw?oc=5",
+     "source": "Liverpool.com",
+     "date": "2026-03-13"
+    },
+    {
+     "title": "Alisson Becker boost for Liverpool as Arne Slot reveals he may be fit to face Tottenham",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQSTI4LVZNZE1NSWNpaTZUT0ZBZkVwQ2R3WDhyTjdrSEZpeGVOY2FvYXZ3YWM5UzJTZUU2dDRQWWVUYWJmZFNDN1ZONkRGblpWQ3Q4bENfMXh0SjdLY3pCdF9YSlpUdDAxNXBFR3U5X3VhTzhLR21IbmVDcEtHNkg1ZDYyOGREMUlONjBmeGJULVd6bTVTSkRSOW56ZTFTaW1VRjJuNEtxdDFtb0MtS2RhSi1LNC1BQ2Q0X2JEMnpuQlBQLWZYOXI0aXl6XzNQWVV4VzRpNktaSXpyOVkyRGVRd2N4X1o2QVg1elpCcXJKUUo?oc=5",
+     "source": "Irish Independent",
+     "date": "2026-03-13"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 50,
+     "belief": "Slot is hopeful and Alisson may be fit, but he is still being monitored and classed as doubtful after a training injury.",
+     "unsure": "Whether he participates in final training or passes late fitness tests",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 60,
+     "belief": "Arne Slot says he is hopeful Alisson may be fit to face Tottenham, but his fitness is still being monitored.",
+     "unsure": "Whether he passes the late fitness test",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 32,
+  "name": "Rodon",
+  "club": "Leeds",
+  "read": "doubtful",
+  "headline": "Joe Rodon, Anton Stach unlikely to return for Leeds until May – Daniel Farke - The New York Times",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.0,
+  "reader": 0.75,
+  "agent": 0.02,
+  "agent_found": {
+   "verdict": "harsher",
+   "status": "out",
+   "start_chance": 2,
+   "chances": [
+    0,
+    0,
+    0
+   ],
+   "belief": "Manager Daniel Farke confirmed Rodon is unlikely to return until May due to an ankle injury.",
+   "evidence": [
+    {
+     "title": "Joe Rodon, Anton Stach unlikely to return for Leeds until May – Daniel Farke - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQU2k4a1VjS00wQU5SVDlpX05zd3lJaGdJeFYwa29qMTR0U3ZrSlMzdHcyQ1l4eXBlYXBHNVlvS21XWEx0ZWJRb09LYjI0S3M3dm5EQzlvVG1fRVprUEk1N1liZUp0UWhESTFQNFI4Zy1McEg0bXN2OWpaR0l2QWVVc0huUElWWEdwd1hXMnY4OTB3bUQ4VFByT2R3?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-09"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Daniel Farke confirmed Rodon is unlikely to return until May due to injury.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Daniel Farke confirmed Rodon is unlikely to return until May due to an ankle injury.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 32,
+  "name": "Stach",
+  "club": "Leeds",
+  "read": "doubtful",
+  "headline": "Joe Rodon, Anton Stach unlikely to return for Leeds until May – Daniel Farke - The New York Times",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.0,
+  "reader": 0.75,
+  "agent": 0.02,
+  "agent_found": {
+   "verdict": "harsher",
+   "status": "out",
+   "start_chance": 2,
+   "chances": [
+    0,
+    0,
+    0
+   ],
+   "belief": "Manager Daniel Farke confirmed Anton Stach is unlikely to return until May due to an ankle injury.",
+   "evidence": [
+    {
+     "title": "Joe Rodon, Anton Stach unlikely to return for Leeds until May – Daniel Farke - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQU2k4a1VjS00wQU5SVDlpX05zd3lJaGdJeFYwa29qMTR0U3ZrSlMzdHcyQ1l4eXBlYXBHNVlvS21XWEx0ZWJRb09LYjI0S3M3dm5EQzlvVG1fRVprUEk1N1liZUp0UWhESTFQNFI4Zy1McEg0bXN2OWpaR0l2QWVVc0huUElWWEdwd1hXMnY4OTB3bUQ4VFByT2R3?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-09"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "10 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Daniel Farke confirmed Stach is unlikely to return until May due to an ankle injury.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Daniel Farke confirmed Anton Stach is unlikely to return until May due to an ankle injury.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 32,
+  "name": "Rúben",
+  "club": "Man City",
+  "read": "doubtful",
+  "headline": "Ruben Dias sustains training ground fitness injury, confirm Manchester City - City Xtra",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.75,
+  "agent": 0.59,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 59,
+   "chances": [
+    75,
+    50,
+    50
+   ],
+   "belief": "Assistant confirmed Rúben avoided a long-term injury after missing the FA Cup tie, listed as doubtful.",
+   "evidence": [
+    {
+     "title": "Ruben Dias sustains training ground fitness injury, confirm Manchester City - City Xtra",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNVWlpUl9SalNIMXFoaHVDbTVTVHZyaWU5Q19YYUM3QjFRZGRFSFRyUGgzeW14ZEUzazJEeWR5NXdyUzNDMHZLQW5QUVhhRV92dzlIb25DSG1WUjc0WXZHeTdHZFplZTF0cWRsaGVVd2QybW5TUU1fYlE0aVZZd3ZMYzBZNTNhdkJlZEdUUmJCTi1QaENKOEJGeWU0di0ya0tyQ0lCaQ?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-05"
+    },
+    {
+     "title": "Rúben Dias, John Stones escape long-term injuries - Man City assistant",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUHRmVjZtZm11Ri1PNFY2V1JvLS1wXy1LTk54a2tUbUdmZTg5SXdxVmVhTGczRHQ1bUZzM19udlZaVlBpRVhyeGw3SVhFbFlJbHRwN1ZxQ3p2Um9ERHEtemhDT1pjY19fWUt3UzR4bzRUR0x2ZjFIdmc3ZUprMmNMZXlqV21aQTJuRFgzTkdsMEtFSUtrQzRKdzFOWXBNbmJSdktEa2hjaHBPTVhnd1FUeXN2UlEycVlscUE?oc=5",
+     "source": "ESPN",
+     "date": "2026-04-06"
+    },
+    {
+     "title": "Why Ruben Dias and John Stones are absent from Manchester City squad for Liverpool FA Cup tie",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbHVCdkI0Nmh6YlhYSW12UGpySVFoRFJWVGIyN1lOS2FoaEx3TTlHRHA4V1c5V08yMTRjVzBOVE50MlhWU0o2QlhYbkZ3MkVscXVFWkZFQldkSm5QaC1vS0F5czVPN1BPSXFoU1phU3p5X3RZX09MWEVKTFAyTTN6ZA?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-04-04"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "1 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Assistant confirmed Dias escaped long-term injury after a training issue. Likely fit.",
+     "unsure": "What manager Pep Guardiola says in the pre-match press conference.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Assistant confirmed no long-term injury after training issue. Awaiting final press conference news.",
+     "unsure": "What Pep Guardiola says in the pre-match press conference.",
+     "move": "search",
+     "detail": "Guardiola press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Assistant confirmed no long-term injury after training issue. Awaiting final press conference news.",
+     "unsure": "What Pep Guardiola says in the pre-match press conference.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Assistant confirmed Rúben avoided a long-term injury after missing the FA Cup tie, listed as doubtful.",
+     "unsure": "Final confirmation from Pep Guardiola's press conference.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 36,
+  "name": "Smith Rowe",
+  "club": "Fulham",
+  "read": "rotation_risk",
+  "headline": "Fulham lineup vs. Bournemouth: Predicted XI for Premier League fixture as Emile Smith Rowe dropped - Sports Mole",
+  "started": 1,
+  "minutes": 45,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.85,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 85,
+   "chances": [
+    85,
+    85,
+    85
+   ],
+   "belief": "S1 is just a website's predicted lineup guessing he is dropped, with no manager quotes or injuries reported.",
+   "evidence": [
+    {
+     "title": "Fulham lineup vs. Bournemouth: Predicted XI for Premier League fixture as Emile Smith Rowe dropped - Sports Mole",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMUgwQ2NMWklXb0N2dFlmcXdwaklZd1hWNVVnRG5FUVdTS2hIcWxVdlYtY3FraGVBNnA1RHd6S19faTkxQXFDOWJqd1BhZDlQV254U19SeVoySXFNelVScll5R2tmdUg1MkQxdGVXWmxEUUZPUGZJSzRyZDMtOEYwMTdEd0JQbXJXbmE4bnVWOUFMZmQxNXZPZmhaZ3VOc2toLXVuRTZCY0ZkclJNWk5Od3N4RExKQTFTTWVad3lGWGhUTlU4TDBSVnZaMnp6VmlmNnljTVpzWGNFUzUyNnc?oc=5",
+     "source": "the call's own story",
+     "date": "2026-05-07"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "S1 is just a website's predicted lineup guessing he is dropped. No manager quotes or injuries reported. Regular starters without bad news start ~85%.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "S1 is just a website's predicted lineup guessing he is dropped, with no manager quotes or injuries reported.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 36,
+  "name": "Gibbs-White",
+  "club": "Nott'm Forest",
+  "read": "doubtful",
+  "headline": "Nottingham Forest: Morgan Gibbs-White a fitness doubt - BBC",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.5,
+  "reader": 0.5,
+  "agent": 0.5,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 50,
+   "chances": [
+    50,
+    50,
+    50
+   ],
+   "belief": "Manager Vitor Pereira made a 'don't know' fitness admission on Friday following Gibbs-White's facial injury and mask fitting.",
+   "evidence": [
+    {
+     "title": "Nottingham Forest: Morgan Gibbs-White a fitness doubt - BBC",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB5VV9fbWtyNWVDWmZnN2w0azNMVFdRcm5WdWp4VGg5X0RDYzFUdzEtdXZNR01Ja3JNRmgxWWN5Rm5zYkczLU55bGZodEl4ZkdrZU83NTJyeURJd1RGXzZMbm9ESTA4R0U?oc=5",
+     "source": "the call's own story",
+     "date": "2026-05-08"
+    },
+    {
+     "title": "Morgan Gibbs-White injury latest as Nottingham Forest boss makes 'don't know' admission",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObkRfdzFlYzI1YldudTJLdXBNR1JKUng0RVpSa0YyQ1hEeWNSRlV2bDFCX2hSQ2pDMWp4eFpMMFVEOG1aTk16NTRJam93RUVXZUN1bFhFUlJRT3JDam9rUzhWd0p4OEtsbXBBaWp2OVFPaHAzaUtUdk0yMnVQei1nR0dxakRpbzVTUURXeXBpTU9tNHVUMjdzN21HT0JXQTJDVU1FZXBLVnDSAa4BQVVfeXFMUHE4VlFOM2dadkZ6UmtkdFlFc2FOSlBmZG8xaHpMa1BFQVlCNlhsSGFSQ2JCU0FrTUNJVk1MQ3BELURBQXprWlpHeGVFZ3NHX3hacGtmSTM4eDY2Tml5S0VxaHBkVUJZcEtBeWpHNmJXTVlhWTBxY25pb2ZNR19VNjEwbjl4QXdxU0JCSS0tRnN6WUR1bjVWc2NESjFZSHR4Q0VxWFpYbXFGYktscGNn?oc=5",
+     "source": "Nottingham Post",
+     "date": "2026-05-08"
+    },
+    {
+     "title": "Morgan Gibbs-White fitted with mask after suffering horror head injury - with Nottingham Forest delivering fitness update ahead of Europa Le",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQZ1BDdThHbFlMZmVKblUycjBuOWdWNnlqM3pqQ3FCOWxrNTlLclQ5WFNyWWJtUWNkV2k2WXJIWUVkUVY2a2RuRktTa3IyOUtMNlF2OVlFOVJsMGV4aTRMem5Ob0JOREhkNkIxcU1pWkhyTnNpZ1l0TjFKUGFYSlZjUFA1a3gtemtYandZNHJOdUtzRk9UVTB4UW80YmJidE1RcVlRWlFBZVNJYnI5RmJiQTZiZE41aUNGMnZ5SlBGZ2o2QkZUZFJhSFFXWHlKU1YyTU0zV3hHRjduQ1p6?oc=5",
+     "source": "Goal.com",
+     "date": "2026-05-07"
+    },
+    {
+     "title": "Morgan Gibbs-White update from Nottingham Forest open training as key man takes part but trio absent",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQ3FlOTRCOE1OQWh6U0R6ZEVKVTduS2xsNXBGMDZQT1VPOEU3NVFlOExYV0dUUllZOUV4V2ZrQ1BxVmtxTGV2RWdka25HWVJKbmlYMTgxSFNZblNseW5VQmEzdGZBTkNXRWlNLXJPd0c3WXlqZmJuNmpxNm44bzkycFQ1LTM3X3JuNEg4UEpwRWlPSnBrNHNyN0UyV3g2cmRGSm12eTRIaDZicWfSAbABQVVfeXFMUFJnZGNsM3ZGX205TUNXbmt4SWxRUG90RF9qTlVVYWJydGpRX2ZhbEs5OThxcUVZWDlkSkU5elN2VEN1a1dzTjZuRG1ZV1J4SHBRdHY2ZmtIQnhveVhhd3ZnUkJYUzh0WThsRURUOHdzdnJBWjltaWhQQVdkekQ5YjZGYS1qUWQ5aUJ3Y3E0Y3hmeHAyLXJVNnVYLWE1d0loSE5XUnhCZkxfbEtIZFFRUTQ?oc=5",
+     "source": "Nottingham Post",
+     "date": "2026-05-06"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 50,
+     "belief": "Manager Vitor Pereira gave a 'don't know' admission on Gibbs-White's fitness after facial injury and mask fitting.",
+     "unsure": "Whether he can play with the mask or needs to rest.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 50,
+     "belief": "Manager Vitor Pereira made a 'don't know' fitness admission on Friday following Gibbs-White's facial injury and mask fitting.",
+     "unsure": "Whether he is cleared to play with the mask against Newcastle.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 36,
+  "name": "Solanke",
+  "club": "Spurs",
+  "read": "doubtful",
+  "headline": "Team news | Vicario 'not ready yet', Solanke remains a doubt for Leeds - Tottenham Hotspur",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.25,
+  "reader": 0.5,
+  "agent": 0.37,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 37,
+   "chances": [
+    50,
+    25,
+    38
+   ],
+   "belief": "Manager De Zerbi provided an update noting Solanke remains a doubt for the Leeds match.",
+   "evidence": [
+    {
+     "title": "Team news | Vicario 'not ready yet', Solanke remains a doubt for Leeds - Tottenham Hotspur",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOU3BCVUtNeVhYYjB4em10QlVoTGdWcE4zRDJKWUVUZEV0VG1wNHRvSWdBd1Y5WThwVTJJYnJreUJ0OC1KQnY0MC05QlQtYlBYMzB5NzA4SU9UTTZBcjJZczVFSGFWMGlzcW9USU5iYl9HRm9DMUQzeEhmWFB1WGZKOTVlOXJ5YXlnYTdSYndQSWFNdGJzU2htNXRBN2NHampieHM5UzQ3djZ2Qm13UUdFXw?oc=5",
+     "source": "the call's own story",
+     "date": "2026-05-07"
+    },
+    {
+     "title": "De Zerbi provides update on Solanke and Vicario",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRklTamZsWmFlQktvTGZNNUREWjFtcUd1RGhKcTRCeWVXbUZHM2JPSnJOWWE1MUxTbUlvWHdBWkNjN3dvQlhjZHV5d1otZk1jVUd0cmFMUE5OQkp6THoyNGJkU3BfdlZFMVJsbnZCT0xVekRwNW1qSDhodk4xdm9ENGhOekROMmZ2RDBoNjN3VTU3M00zMmRacQ?oc=5",
+     "source": "Premier League",
+     "date": "2026-05-08"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "10 new stories"
+    },
+    {
+     "chance": 50,
+     "belief": "Solanke is a doubt for the Leeds match according to latest team news, but De Zerbi's specific quotes on him need checking.",
+     "unsure": "What De Zerbi said about Solanke's fitness in the press conference.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 50,
+     "belief": "Manager De Zerbi provided an update noting Solanke remains a doubt for the Leeds match.",
+     "unsure": "Exact quotes from De Zerbi regarding Solanke's availability.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.25,
+  "no_news_found": {}
+ },
+ {
+  "gw": 31,
+  "name": "Branthwaite",
+  "club": "Everton",
+  "read": "rotation_risk",
+  "headline": "Still no word on the condition of Branthwaite or Tarkowski - Yahoo Sports",
+  "started": 0,
+  "minutes": 12,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.75,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 75,
+   "chances": [
+    85,
+    85,
+    45
+   ],
+   "belief": "Branthwaite missed the Arsenal match, but no manager quotes confirm a lasting injury for Chelsea and he has no FPL flag.",
+   "evidence": [
+    {
+     "title": "Still no word on the condition of Branthwaite or Tarkowski - Yahoo Sports",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeE1SdTF0WVNzeFc3OC0zMUt5ZUw4UnZ1REZnM2EtQVA0b3E5Vk1kcnl3bkh0OE9vLTI3eHBia21lVzNoZG5qQ3NMNlhMMklLZUw5eVM5bm4yWkJDZ2NmN09kbHNzMDJBWGV1MExxUmdtbWN4QWl4Q2piN2p4YW1ZcjN2T25sQThyM0FqXw?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-17"
+    },
+    {
+     "title": "Everton without Tarkowski and Branthwaite at Arsenal",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUS1FNzBPOVVDaVRxR2hSZ2xDT1lYbnZTQjJFdW5EZXk4UWp2d3lPZzB5Qm9vWmF5ZGVhemhodXhHWF9mUkpSNzRvZzdaTDhtOWFpVmtIOUY5V2pPTnhFeWRHUUluNUVMeG9ISnVQeUdJT1dtRUFtOUtSZ19fQ2VPdDE3cDNYaXhtV0hiWXdnOFNZRkdDWHB5YmNUUmVMdlE?oc=5",
+     "source": "Premier League",
+     "date": "2026-03-14"
+    },
+    {
+     "title": "David Moyes faces James Tarkowski and Jarrad Branthwaite dilemma after Everton bombshell",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb3dwVGZpLU5JU1N4VUJOcWlpQmxHV2JQWWllc2Y4eDhsWjFrNDNndmJHclZqVFdqeW84RW9xVlh3NThKdmNVSHpydnNIRFBkaHNKYW1wVFVWQ3F3aF9sa0VnTWc5dmZQaDY3WkV4dld4S1FhWGttNlNPYmpDdVptdllkYjlzTnlQWkMwN3VqUEluc0Z2NU45VDZFSERzVnltOU1vTjR30gGrAUFVX3lxTFAweFVkczZZOWc1ZEUwN3VPUG1oTW1uVmZ4VzBnVUlCYUR2d2JfTUoybjNBVkNUbXRJdkxMTjVjRWlLU29xX2FKbkF3S001bVFvRXQxTWtjOHp1MHRKZXVTR2syWE5IeFlZeGFvRmRKMnJLMHIyTmZRY0o4TGc2QVRSWDZVZDNURFd6Yll5S0Vma2w4YXFlbm5jMXpPTjBYX3BhVWV6MGxMdi01NA?oc=5",
+     "source": "Liverpool Echo",
+     "date": "2026-03-16"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "3 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Branthwaite missed the Arsenal match, but recent reports only note uncertainty without confirming a new injury. He has no FPL flag.",
+     "unsure": "Manager's press conference update on his availability.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Branthwaite missed the Arsenal match, but no manager quotes confirm a lasting injury for the Chelsea game and he has no FPL flag.",
+     "unsure": "Manager's press conference update on his availability.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Branthwaite missed the Arsenal match, but no manager quotes confirm a lasting injury for Chelsea and he has no FPL flag.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 31,
+  "name": "Tarkowski",
+  "club": "Everton",
+  "read": "rotation_risk",
+  "headline": "Still no word on the condition of Branthwaite or Tarkowski - Yahoo Sports",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.72,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 72,
+   "chances": [
+    85,
+    50,
+    75
+   ],
+   "belief": "Regular starter Tarkowski missed the Arsenal game due to a knock, but no severe injury was confirmed. Expected back in the XI.",
+   "evidence": [
+    {
+     "title": "Still no word on the condition of Branthwaite or Tarkowski - Yahoo Sports",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeE1SdTF0WVNzeFc3OC0zMUt5ZUw4UnZ1REZnM2EtQVA0b3E5Vk1kcnl3bkh0OE9vLTI3eHBia21lVzNoZG5qQ3NMNlhMMklLZUw5eVM5bm4yWkJDZ2NmN09kbHNzMDJBWGV1MExxUmdtbWN4QWl4Q2piN2p4YW1ZcjN2T25sQThyM0FqXw?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-17"
+    },
+    {
+     "title": "Is James Tarkowski injured? Injury latest on Everton defender ahead of Chelsea clash",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5xZk03N0VnVDdlcndFMGVtVTVJRzgyU2duc3FRdmZTTFpNS1RwejlRSG5vM0kxMXYxZk9qaGVCRDV6NUktR1BtbW5jN3dBeGhyc29Wekk2b3RjWGFfMlltZFNXdlFLeWdpTGZkbGFzTjhBUUJrMEtabVVwUlc?oc=5",
+     "source": "FourFourTwo",
+     "date": "2026-03-19"
+    },
+    {
+     "title": "Everton without Tarkowski and Branthwaite at Arsenal",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUS1FNzBPOVVDaVRxR2hSZ2xDT1lYbnZTQjJFdW5EZXk4UWp2d3lPZzB5Qm9vWmF5ZGVhemhodXhHWF9mUkpSNzRvZzdaTDhtOWFpVmtIOUY5V2pPTnhFeWRHUUluNUVMeG9ISnVQeUdJT1dtRUFtOUtSZ19fQ2VPdDE3cDNYaXhtV0hiWXdnOFNZRkdDWHB5YmNUUmVMdlE?oc=5",
+     "source": "Premier League",
+     "date": "2026-03-14"
+    },
+    {
+     "title": "James Tarkowski injury latest after missing Arsenal vs Everton",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQVhPeEtZVWE2ajM1aXE0bW81cXU1MlMwQzJTQllHSWh0enVjZjh3bm92RlNfNmFDbkFmWkRSdmxKQzQzSEZOSHVmUmdFTDNCMXN2MG8yZW9UYTl2YmVCOTU2VzNEV0daR1cyYUJ1azZqUTgwZ2R5NlZGc1VfTEZwMTI2djhkcG1oclVLYjBfTXlUWndERHpGWm9xUlNtM19hYVY5Zmtn0gGrAUFVX3lxTE83Zkt0NW0wbGZpb0NhVVRxVy1idVM2aWpmaXJGZElPSUNoZjRIUVMzYjNFbVJMX2dLQkQ4TDhXQXFkQTNsbE1oY0kzQnVHSXg5NHFULWpwVHVBSzIwem05d3F4aFJkMGd3NXR3VnI0Z0QxM1gyckFxZWs3RzRETXlVa2VhM0h1VjNQNzFCS1ozQUNOSHF6ZnJBTm1DNEpDMElVMUQtUDhwbV92bw?oc=5",
+     "source": "Metro.co.uk",
+     "date": "2026-03-14"
+    },
+    {
+     "title": "David Moyes faces James Tarkowski and Jarrad Branthwaite dilemma after Everton bombshell",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb3dwVGZpLU5JU1N4VUJOcWlpQmxHV2JQWWllc2Y4eDhsWjFrNDNndmJHclZqVFdqeW84RW9xVlh3NThKdmNVSHpydnNIRFBkaHNKYW1wVFVWQ3F3aF9sa0VnTWc5dmZQaDY3WkV4dld4S1FhWGttNlNPYmpDdVptdllkYjlzTnlQWkMwN3VqUEluc0Z2NU45VDZFSERzVnltOU1vTjR30gGrAUFVX3lxTFAweFVkczZZOWc1ZEUwN3VPUG1oTW1uVmZ4VzBnVUlCYUR2d2JfTUoybjNBVkNUbXRJdkxMTjVjRWlLU29xX2FKbkF3S001bVFvRXQxTWtjOHp1MHRKZXVTR2syWE5IeFlZeGFvRmRKMnJLMHIyTmZRY0o4TGc2QVRSWDZVZDNURFd6Yll5S0Vma2w4YXFlbm5jMXpPTjBYX3BhVWV6MGxMdi01NA?oc=5",
+     "source": "Liverpool Echo",
+     "date": "2026-03-16"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "7 new stories"
+    },
+    {
+     "chance": 50,
+     "belief": "Moyes faces a dilemma with Tarkowski and Branthwaite returning after missing the Arsenal match. No direct manager quote on fitness yet.",
+     "unsure": "What David Moyes said about Tarkowski's fitness in his pre-Chelsea press conference",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 50,
+     "belief": "Moyes faces a dilemma with Tarkowski returning after missing the Arsenal match. No direct manager quote on fitness found yet.",
+     "unsure": "What David Moyes said about Tarkowski's fitness in his pre-Chelsea press conference",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 85,
+     "belief": "Regular starter Tarkowski missed the Arsenal game due to a knock, but no severe injury was confirmed. Expected back in the XI.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 31,
+  "name": "Tonali",
+  "club": "Newcastle",
+  "read": "doubtful",
+  "headline": "Sandro Tonali injury blow as Newcastle star forced off days before Sunderland clash - Chronicle Live",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.25,
+  "agent": 0.57,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 57,
+   "chances": [
+    75,
+    50,
+    45
+   ],
+   "belief": "Tonali was forced off against Barcelona, but no definitive manager update rules him out of the derby yet.",
+   "evidence": [
+    {
+     "title": "Sandro Tonali injury blow as Newcastle star forced off days before Sunderland clash - Chronicle Live",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTFowQjJWTldQWE5QYnV3enJrYURTTTlqVnB2cC1PcWlfZWdwR0pJWkNJeU9LSXNlUWhtWnFOSXJMZVdMMkdRYVN5ZjZTSDd3R21QeXpHNWpfYVVXdUdPUXRZN3NtNDcwdDFZenNpdW5iYmlPbXVYSW5XcVNwVXlvSTU5enBQN3phS3R4LV9GZlN5Vnp2eWRrR2ZsUW5RSlBiQ0p4dXVtX2tFNEh1SjE2dtIBtgFBVV95cUxOTzNhQ1V3SGZBVVhhYkZuM3NSSXd3Ukl0cUgzQjcxWElZNDQ1VkFuMTF0UXBfNXlXakdKdWxMZzdDM0puNnhiaW41NXM2RTdaVkVteWFwLWZfWWdqc3dWS2tqZkFHZ19LVkFGN08yeS13R3N6UW0wWEEtZ2dBSGZNRXY1WXMxVFRKV2tGUE8xXzdBUUVvWEdqaHhNSTJfeGJtbTF5eWRDUDQxSDdUNmlCSnFWS1JaUQ?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-18"
+    },
+    {
+     "title": "Sandro Tonali injury update after Newcastle defeat to Barcelona in Champions League",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNOGdhTGQwdHVmbFhIMFJoN1F6UVB3N0V6NDlkejJnZ2JNdC14MHF2d0FrQ0tUOTVUck0xb2Rucm9TOGkxUXI5REdubWo2WC1IajJxTjJYMGJUZjZHZk82Y2J3TXVlLWhzcUplb0NmN0k3RnVZTFhqeklWRWVobW9hM2tnTUZnZmkwTVhVSXBuVVFfLVlGYVNHanB6UjJGdl9Sd20zcTlkRmhmM1RKek1Lc0hB0gG3AUFVX3lxTE4wUU93SExkMmJrVm5kT0pqRkp0UnBsWnBROWZhM0taZkFEdF8xTDZnNDdkOXpnU3lVaUlxa0tZWkFKVVRRLWRvSUlvRGFIdThwVXV3RkxwQ1BmdWhobUdHcHFkTVJQZmpDSjFRLXlMdmN6dk5lUWR5dFVrTXYtNXoxV2EtUWFrS3NHT0NXcUNvbThQUENZTFJxZUxPRW40cFFlVy1UMUswUll4dndTTU1sdFVvYzl6NA?oc=5",
+     "source": "Metro.co.uk",
+     "date": "2026-03-18"
+    },
+    {
+     "title": "Newcastle United sweat on Sandro Tonali for derby clash with Italy play-off fear",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaWoybnJDODQyMXF4MEg5TFVhRlNmLUh5anNaU2dGcnVsZENTcTN6bkZqaFh3V25SYjRYeFVySmU4cnVUMmpHcUphTWhqNEozcWlYeXBYbEc5dVpMdGVjYy1MOHV2OFRIQ3YxRk5FUEljWFQ0UERYZWp2SkxUQi03RU5vSHJEY1UxalNtem5fODJwTGxhM1VQdVM1eDhYTFZDeExYcWJYb3RzQdIBrwFBVV95cUxOcmZUcUREMXRHdDR5bnk1U0RtbkRLaHdQRGtoX3M4bTlGVnV4X0o4dVUyZWxScUcwaXJTSXhBeGpPSnFDVGJWZG1wYjhhWXZpajU3YnNaQ005VnlaS2Z6cUhzX0FoZHNrd2tiT2FJeERNNjFkaXctNzVJQm9TdGJCRkVqYzE2UFBoYXVVMGxLWmxCWnRCMWo3XzMwTFllenJqaFdOM0dsMVRTc3JMdldz?oc=5",
+     "source": "Chronicle Live",
+     "date": "2026-03-19"
+    },
+    {
+     "title": "Italy and Newcastle wait for Tonali medical tests as World Cup play-off loom",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPQjVvS09ZZWNhUlA2NkZMcE56eFFyVlNxQWFlamRmZFMyLTFtWnBjMXVDTW9hcTZicGViOWJPMkF1Wjl3cUdYa1lzaXdsUXZhM0J0bi1Wd05wVFdzV0dUeDB0dzdkRExyd1F6Nmg5TXlQN2JJVElKamRsV1BiZmFmYVh0YVNWQUhhekdpbg?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-03-19"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Tonali came off injured against Barcelona on Wednesday. Eddie Howe has not yet given a pre-Sunderland press conference.",
+     "unsure": "What Eddie Howe says about Tonali's fitness in the pre-match press conference.",
+     "move": "search",
+     "detail": "howe press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Tonali forced off against Barcelona, but no official post-match update from Eddie Howe on a definite injury yet.",
+     "unsure": "What Eddie Howe says about Tonali's fitness in the pre-match press conference.",
+     "move": "search",
+     "detail": "press conference injury (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Tonali forced off against Barcelona, but we need the latest pre-match press conference news from Eddie Howe.",
+     "unsure": "What Eddie Howe says about Tonali in the pre-match press conference for Sunderland.",
+     "move": "search",
+     "detail": "conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Tonali forced off against Barcelona, but we need the latest pre-match press conference news from Eddie Howe.",
+     "unsure": "What Eddie Howe says about Tonali in the pre-match press conference for Sunderland.",
+     "move": "search",
+     "detail": "conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Tonali was forced off against Barcelona, but no definitive manager update rules him out of the derby yet.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 31,
+  "name": "Solanke",
+  "club": "Spurs",
+  "read": "doubtful",
+  "headline": "Tottenham predicted team vs Atletico Madrid - Xavi returns as Solanke doubt changes attack - Football London",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.75,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 75,
+   "chances": [
+    75,
+    75,
+    75
+   ],
+   "belief": "Solanke played 90 mins recently on 15 Mar. Flagged as a doubt from older pieces, but no manager quotes confirm an issue.",
+   "evidence": [
+    {
+     "title": "Tottenham predicted team vs Atletico Madrid - Xavi returns as Solanke doubt changes attack - Football London",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQV3FKa3U5M3dTSE9XSEdxYlQ0S0hZS1A1aGdwR2F0ZFFDN3I5RG5vaE5hQURPUFM4TUxUTXZSdU50bTRITmNvdjZvTktOWHFDNFd2MEZyc3NINk1iZURNUjdDNHh3QVU0dV8yQThmZ1ZtbmdGT0I5aDhRdEpBNEtmcjJZSFlGWklJTDFMUmJwdklkdTZSanRfbGRlZ3ZqT2U10gGmAUFVX3lxTE9RTkE0Z3c3cm05ZGRpZEU2cmlGZ3hXeTBWRWhNX1R3ZHJmYzhNZHRnVEhmLWcyX18yTjZtX0JNNHlSZmNVdXh5YjFQSUxpc2NYdFVPT0JLTE1CZDBmdVZEVnlucVRPUHZNNXBoWDRqMU5qd0xDc29FNUhrdDUxc2JIUlUxekNMTmZfRFhrVXB6cEFkRThRMFF2aWxPekZ2cHJlOHNEYXc?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-18"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "7 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Solanke is flagged as a doubt from an older predicted team, but played 90 mins recently. No manager quotes on injury yet.",
+     "unsure": "What the manager said in the latest press conference about Solanke's hip.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Solanke played 90 mins on 15 Mar and is flagged as a hip doubt from an older predicted team, but no press conference quotes confirm a serious issue.",
+     "unsure": "What the manager said in the press conference about Solanke's hip.",
+     "move": "search",
+     "detail": "Solanke press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Solanke played 90 mins recently on 15 Mar. Flagged as a doubt from older pieces, but no manager quotes confirm an issue.",
+     "unsure": "What the manager said about Solanke's fitness.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 31,
+  "name": "Ballard",
+  "club": "Sunderland",
+  "read": "doubtful",
+  "headline": "Italy v Northern Ireland: Injury doubt Dan Ballard included in squad as Kieran Morrison named - BBC",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.59,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 59,
+   "chances": [
+    75,
+    50,
+    50
+   ],
+   "belief": "Manager Le Bris hoped injury wasn't too serious after Mar 14. Named in Northern Ireland squad on Mar 16.",
+   "evidence": [
+    {
+     "title": "Italy v Northern Ireland: Injury doubt Dan Ballard included in squad as Kieran Morrison named - BBC",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBKeHFadWZDOWNLdndCVmotZ08zWGY5OHZ2Q0RIaXpKaWxRWTVkNGV2RXVZSk5DNW5yR1gtVE1jT0ZDTFY3OHl5b3NCTDA5QWcxVjRicjYtb3h6a1VYZ3pIRHJvcVVQX00?oc=5",
+     "source": "the call's own story",
+     "date": "2026-03-16"
+    },
+    {
+     "title": "\"We hope it isn't too serious\" - Régis Le Bris issues Dan Ballard and Enzo Le Fée injury update ahead of Wear-Tyne derby",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQSG5IaDg4eDY5Vy1XcDdZOEg2c3pIdElqS1NmV2c4dFQxSU8tT0RJVm9TSlVETlJrWEFWMzZaQ1pTamhFaF9JMFE1YTZDekpVOE5fSFNXcTJuYnZXYVFHbjgwbkExSXQwUHBtVjdmUWo2a2REZnV3cEU0X0M2U3FRWEJyTEhLUlVVQ094VW9VVXExalZMZ016bkkyR0k1cU5WU25VLVFuSjdhazBZaU5zSGlfdGt4bzFXRHdzSnVLYWNaakhfWFdINDcwc29Zc2lZdVJPTQ?oc=5",
+     "source": "The University of Sunderland",
+     "date": "2026-03-16"
+    },
+    {
+     "title": "Sunderland issue Dan Ballard injury update ahead of NUFC - key players ruled out",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQb2FlcnBQcDdhYkRnb2hRcEVBNHZrenR6dlJ4dVdDclRsZnBlaHpwQWdPdDN2U2dUV1FaZlRMcDUtNVhmcklhRlZfNUZORkRSVVBtRnVCazJBXzJKenhMdGl2bTlvcm9WckxrLVN2REJBUGYtQ3lmczJndjRveFBZVktkX3dwcHpGRjBndlBhNlNBY0d4dnZfY3hEX3FuQ2NudF9kMzNhY0VLSkJFZFBPb2J3UTZacEhRQlZsN2xrSnJaUnNKd1d4Q0dVT0swdw?oc=5",
+     "source": "Shields Gazette",
+     "date": "2026-03-16"
+    },
+    {
+     "title": "Northern Ireland squad to face Italy in World Cup playoff: Ballard in, Bradley out",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVGVYNVhnNENrNDFmalNJOFlmaWlQekIzXzRMZ3pfZ0o5LUE5MEx3VG56N1VGVGJ0ZnRwVlpGWlJHaFE5TC1HWVZHRFRGY1NwUmU3cHk0ZUJYUDE3OE5vOEVPWlJqR181QkRKQmRuOVVKSjhPUXM0QzNyYTgxOVFXSzB4Qnp6WndlSHljaXl0T3FiZVdrTlBZWVBZUzVMVWItYU5NazhEbV9mQ1I5YXFXZ1V4LWpKYk0tLXJORnlvT2I5U2VrMTJN?oc=5",
+     "source": "ESPN",
+     "date": "2026-03-16"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Le Bris hoped it isn't too serious after injury on Mar 14. Named in NI squad, but latest manager update on fitness for Newcastle is missing.",
+     "unsure": "What Régis Le Bris said in his pre-Newcastle press conference about Ballard's availability.",
+     "move": "search",
+     "detail": "press conference injury (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Le Bris hoped injury wasn't too serious after Mar 14 match. Included in Northern Ireland squad. Still needs pre-Newcastle press conference check.",
+     "unsure": "What Le Bris said in his pre-Newcastle press conference.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Le Bris hoped injury wasn't too serious after Mar 14. Named in Northern Ireland squad on Mar 16.",
+     "unsure": "Pre-Newcastle press conference quotes from Le Bris.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "1 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Le Bris hoped injury wasn't too serious after Mar 14. Named in Northern Ireland squad on Mar 16.",
+     "unsure": "Pre-Newcastle press conference quotes from Le Bris.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 33,
+  "name": "Lacroix",
+  "club": "Crystal Palace",
+  "read": "doubtful",
+  "headline": "Crystal Palace to assess Adam Wharton, Maxence Lacroix injuries - The New York Times",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.48,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 48,
+   "chances": [
+    45,
+    50,
+    50
+   ],
+   "belief": "Manager expressed painful concerns and club is assessing his knee injury before West Ham.",
+   "evidence": [
+    {
+     "title": "Crystal Palace to assess Adam Wharton, Maxence Lacroix injuries - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVGQwd2w1Z2NCLUJ2dkRIMzA2YjFZTDRLb1R1andiNnhIVDdkQjZpUEFEOFdneWx3cG1iMXJtLTEyWDJ3LVIwaVoyZXp5OUhURmUzQzlKcE4tV2hPcHJTQkRxVnBfUmMzWjV1TmJVQXZObnpPay0xSzgxQU1MQmtSdWlMQ1VMWTFhQnNQTDJublRndkZsSjBPNjgxZw?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-16"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Palace boss has painful concerns over Lacroix and Wharton, requiring assessment.",
+     "unsure": "What the manager specifically said about Lacroix's fitness.",
+     "move": "search",
+     "detail": "painful concerns (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Palace boss has painful concerns over Lacroix, requiring assessment.",
+     "unsure": "What the manager specifically said about Lacroix's fitness.",
+     "move": "search",
+     "detail": "assessing (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 45,
+     "belief": "Palace boss has painful concerns over Lacroix and is assessing him.",
+     "unsure": "What the manager specifically said about Lacroix's availability for West Ham.",
+     "move": "search",
+     "detail": "painful concerns (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 45,
+     "belief": "Boss has painful concerns and is assessing him ahead of West Ham.",
+     "unsure": "Exact manager update on his fitness.",
+     "move": "search",
+     "detail": "assessing (club)",
+     "result": "5 new stories"
+    },
+    {
+     "chance": 45,
+     "belief": "Manager expressed painful concerns and club is assessing his knee injury before West Ham.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 33,
+  "name": "Yoro",
+  "club": "Man Utd",
+  "read": "doubtful",
+  "headline": "Leny Yoro injury scare as Man Utd travelling squad for Chelsea clash revealed - The Mirror",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 1.0,
+  "reader": 0.5,
+  "agent": 0.07,
+  "agent_found": {
+   "verdict": "harsher",
+   "status": "out",
+   "start_chance": 7,
+   "chances": [
+    0,
+    15,
+    10
+   ],
+   "belief": "Multiple reports confirm Leny Yoro picked up an injury and missed the traveling squad for the Chelsea match.",
+   "evidence": [
+    {
+     "title": "Leny Yoro injury scare as Man Utd travelling squad for Chelsea clash revealed - The Mirror",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNNXViY2UyZnlSTWlsV3lHWEZaRHlrYTNFRVBlM2E1bkF3OFRHT2tPV2JmTERJS1NfdnFFTEVtY3RBVV9keW1QSGVHRU1RQ3dYUFdsbExzUU1JUDJFODJGVms2TFVlRXNmZE1VRjRzUzN0MmxrcXdhMEpIaFpmdUpTUTBxS0bSAYoBQVVfeXFMUF85MU1sVlFqVFctdTB0V1dWb1VuUXZSV3g4M2pSX0ZqU3RsMU5zMGFMbWFTdGhQYXdXUFhFTDdYQmp1REJJUTdZUUZzdlROa2tydjdjb3J4Vl9JZmdRSHJVcFFPUkJOczhleEQ4c2h2UmRjRXcwTjRFcEhCVUVfNWhDaFQ4S25aNml3?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-17"
+    },
+    {
+     "title": "Leny Yoro injury leaves Manchester United with one senior centre-back for Chelsea trip",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMHpQYXpRNnhzM2hEcUlNQjh6MENSQWZLbEZXYmliN0JmNzRVaTFIa2dRSUdiVUp4ZGc2UDBfQ3BGbVBkOThjcl90dUFBbHp3U0t0bW9Xb3gxcDJITTVFdHlOUl91UGxFUlkzUU5OSGxCbmFsSjV6NWd2bS1JMFBSbnhYYlhkdHlqRGlCUXV0ODg?oc=5",
+     "source": "The New York Times",
+     "date": "2026-04-17"
+    },
+    {
+     "title": "Man Utd in defensive crisis as FOUR centre backs missing for Chelsea clash after Leny Yoro injury scare",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdUhibTF4SDVlc3dxUFFXSUlybzY2RXJEMUhhM0tWLXdndHVpT0NENHpvendTUkhDdkwwMnNIS3pVdkpxMHhFcjlXaGdETEtyT29YSm9nTmVxNkFpYzBHNVYxQnNlUXVLc0pEcGhWSHhaVm5tWDY1Mkw5dzRZbVJSQWhB?oc=5",
+     "source": "The Sun",
+     "date": "2026-04-17"
+    },
+    {
+     "title": "Leny Yoro set to miss Chelsea clash as he suffers injury",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQN182S21yZWlvMHVJNkppc283OFQ1QlJwQXVWNE0wd0RTeVEyZDJzbWh0X19rTUNTTE5VcnlHYng1OFBxRmlKc19wbUlVZkNiNEQ5TFdTbmVfdGRKZkpQdGgzX2NFV2k5RVBWdTliUDI5amlib1piOUFQbFZ3Uk5ZUw?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-04-17"
+    },
+    {
+     "title": "Leny Yoro adds to Man Utd’s defensive concerns for Chelsea clash",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbXFLSDFQNHdVMG9kSHVkNmZMdnNBUmIxTGJ0U3E4TER5SVVUOGpPMEZHYkFKT3hiZWxBb0w4VXJjNHp5bUN3bjZyckN3aWFCemNMTFBuU2szbHNCYnhyUGluektjOERiSEs0Q29OQVlNWUlraG4yQUdRUy1sTEtmdnUweTdVU2xpaUJlNEVDcEtRM0xSRlRkdDZnM1NPcEIteXhSR3Z4YXExOEE?oc=5",
+     "source": "NW Mail",
+     "date": "2026-04-17"
+    },
+    {
+     "title": "Leny Yoro set to miss Chelsea clash as he suffers injury",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQN182S21yZWlvMHVJNkppc283OFQ1QlJwQXVWNE0wd0RTeVEyZDJzbWh0X19rTUNTTE5VcnlHYng1OFBxRmlKc19wbUlVZkNiNEQ5TFdTbmVfdGRKZkpQdGgzX2NFV2k5RVBWdTliUDI5amlib1piOUFQbFZ3Uk5ZUw?oc=5",
+     "source": "Yahoo Sports",
+     "date": "2026-04-17"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Multiple reports state Leny Yoro has suffered an injury and is ruled out of the Chelsea match.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Multiple reports confirm Leny Yoro picked up an injury and missed the traveling squad for the Chelsea match.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.85,
+  "no_news_found": {}
+ },
+ {
+  "gw": 35,
+  "name": "Havertz",
+  "club": "Arsenal",
+  "read": "doubtful",
+  "headline": "Arsenal injury, suspension list and return dates for Fulham: Kai Havertz, Jurrien Timber latest - Sports Mole",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.57,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 57,
+   "chances": [
+    75,
+    45,
+    50
+   ],
+   "belief": "Arteta gave updates on Havertz's muscle issue; 75% aligns with FPL flag and recent news for the Fulham match.",
+   "evidence": [
+    {
+     "title": "Arsenal injury, suspension list and return dates for Fulham: Kai Havertz, Jurrien Timber latest - Sports Mole",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOV3NFcU1EazBSeEVCQWVXOEx0a1ZvQ3dfa1dGQVpjUHRnNjhNaURXYVdIUlRQWjA3Rk1iLU1aUEg4SzN3TzJiQUxYSmpIWHUtdHkxc3BTSWRVcEtOdTM3SXExc3hrV056clhUeC1jaDNEZHBoemZ1ZllnaGZvV1hINlVBSTlLSXBXX1ljLTdfcVluZ011Z3FVMWV4Zmh6c3F3NHI4Wm8xNi14UGE2dUllclJNTnF4SXhrNExzbTBXSXhaTWZBUGpBOFcxWWRQZ25QLUZnNHAtN3JTdHR6UzkxZDJEbEZXSU9wNmhBeXZB?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-30"
+    },
+    {
+     "title": "Arsenal injury update: Havertz, Timber and Merino latest return dates",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdEw3LW14RXh0eVdzWmpEWW5PakdGUFpwYzNLQzRVU0FRM3MxWDBEMHFOT3VGX015c0ZiUHFDeENlN1lrNkU0Ymk3d0FuWVRHRHpveU44ekY2WU1yaU9mYlJvV2NUZG5qY05PX3liM0stLW9ESHdEbkhpTlRfR0ZyX2ZVU3Zqc3lRUVdCQy1nQ181SWRWRGs0Y09hVG55ZldEZ1hmeU9qZXN3UVlsdlZaRzQ0TzJjQ1dlR3JkNWE5Rjd2VkFMZVE?oc=5",
+     "source": "London Evening Standard",
+     "date": "2026-04-30"
+    },
+    {
+     "title": "Kai Havertz and Mikel Merino injury update - will they return to save Arsenal's season?",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSThPMkk1SElBYUVjU0xpRXNpOHYzYkNWcmpZUmZzTkp2cks1S3hzTTBVMVBqVlpzVGtlX0dfU3lqV3dpRkFpNTdPVVF6YjZXaFB3aGxwTmMxcndvTFc0cWpHcmpqaUI5RU5jX29wdF9jUHh2OGlha2dZenRGQ0lqMzYydWhzUHk2bVBjMU52TUVFWjZNeU1ycnJmNjJ2QUZrRWRaZVNZTlJIU1loX3Jkdy1n0gG3AUFVX3lxTE9XdVJaT19ua2tMSVhXSVdXcUl0bnBXaXJWak5OLXd4aHZxYjFwLU5WMEZVNThzbk41dy1nR0x5SHJOSVNTbmNqV0xXVE1wTklVa3g1UHJ5Ump0UGNBSkduR3NXVDEtS3hITmgybTFDSjhxM1poUnFTSi1LejM3TGtvLVdZM0xvTy1qRFJMcGZMOWR4YWdQVmpFMUh1T3huSjNxeGVzbTdHUk4yYTNZSEdYSy05cVZYZw?oc=5",
+     "source": "Metro.co.uk",
+     "date": "2026-04-30"
+    },
+    {
+     "title": "Mikel Arteta gives quadruple Arsenal injury update vs Atletico as Kai Havertz latest confirmed",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOY180WmFUREEyVkJEWDRxNGtnVzFOSWRpeTlMSXZlWVJEa2NXZHgyV1hyY0hfRHJWVHItYll3QjFNMHZKeU41M2hyWDBubXJVdVFCV2s4UDVXVEpocWlyc0dtX1VCclFhajNMWXpCNkN3MTJUb092STY4MHk3clZUdWJSNmZYcl9xMW9NWmxabmpEd9IBlwFBVV95cUxPTlhJcUlVdC14RHd0TDVSR1NYS2M2T3pzQnJyRXdKNnhWSHhIaGFMWF9rcjdhQWxpbmFNWjlpa3ZOT25xVF93MVFJNjY4SVNERWVhWDJYMVIxUGZJTXZuTDNxeFJOQnZlZUh1Q2t5S09OQmpHX3QxdXZKc0ZDSFpnY2NTRzB2cVllblhteXVRUm1lSzAzNWNZ?oc=5",
+     "source": "Football London",
+     "date": "2026-04-28"
+    },
+    {
+     "title": "Kai Havertz injury: Arsenal expect forward to play a part in title run-in despite upper leg issue",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBIM1RSeThScHdGNk4ybVpKbmJUdFRfOTRJQTR5R3dKQzRlS1lPa3FpWHh6OUc3UkNla3E5b241d2VjbHZzWlMwODg0eElCQmZnaUoxOU5nWjJKZUZuUC1BNHJkblZhNVE?oc=5",
+     "source": "BBC",
+     "date": "2026-04-27"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Arteta gave an update on Tuesday after the Newcastle match regarding Havertz's injury. FPL flags 75%.",
+     "unsure": "What Mikel Arteta said in his pre-Fulham press conference.",
+     "move": "search",
+     "detail": "Arteta press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "FPL flags 75%. Multiple recent updates discuss his muscle issue from the Newcastle match, but we need the latest pre-Fulham press conference word.",
+     "unsure": "What Mikel Arteta said in his pre-Fulham press conference.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Arteta gave updates on Havertz's muscle issue; 75% aligns with FPL flag and recent news for the Fulham match.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 35,
+  "name": "Onana",
+  "club": "Aston Villa",
+  "read": "doubtful",
+  "headline": "Amadou Onana injury blow as Aston Villa midfielder suffers fresh setback - Birmingham Live",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.44,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 44,
+   "chances": [
+    38,
+    50,
+    45
+   ],
+   "belief": "Onana flagged as doubtful with a fresh setback. Historical baseline for doubtful regulars suggests 38%.",
+   "evidence": [
+    {
+     "title": "Amadou Onana injury blow as Aston Villa midfielder suffers fresh setback - Birmingham Live",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYVJuSGxzdE5Rc04yZm0yWkxQdmdQVjEtdW5aX0xtQ3B2b1poVTIyLXR3djVpTGFzX0FteVgyMWVyQk9RcW9VQU00UE9XV0pKVHk3NlNXNHp3M3hHMzV5TDl2WVpnVXFkZTkyeThqcGdRZ2pFSmhaWENMRTFwLVp1VnEzLXljRzhFeDB3RWJ0VmNmT0tGVkgtVm4xelJYc1plbmxB0gGoAUFVX3lxTE1WRUt2M3ZVWU1pX3pXOFNTZnZSLXdXc2gtRkZPUVkya2tIenEzUHJLYjljWUNTYVpDeEI0bTdpQzRzeTNWaThucUZYb2hBbFlCMnFxQjBPTm1SQW9QbGZBVE5DbXlnVVZYYWVEUGpDMEc3dHhfcV9Cdmw3NEdIQXZuY3FtTktod2RMTnlWbS05X2tSZkJGMHJmUkc5Z2VzZnBRVkx4ZWV5NQ?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-30"
+    },
+    {
+     "title": "Aston Villa’s Amadou Onana a doubt for Nottingham Forest Europa League semi-final clash",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPcmpXa2tCRlNwQkpDbVFUQ0xMY3dtOVE2RjVGQVVfZGo1cmJqZUZqMk9VdEFJbGJUV3dmZWFZLWFSeUlNb2N2Y1Z2NE9PZ3lPb1ZVZXdXWVY5Smg1ZWNIa0pkQnA2WFdKNzQ5R1ZjRzNyT0YzZ1ppQzNrSXh3T1dGdlhSMGJqai1mVnVSX3F0dDkxWEtCM2xUWXpGbFM?oc=5",
+     "source": "The New York Times",
+     "date": "2026-04-29"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "6 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Fresh setback reported before the Forest match, making him doubtful. Historical doubt rate for regulars is 38%.",
+     "unsure": "Need manager Unai Emery's latest update on the Spurs match.",
+     "move": "search",
+     "detail": "Emery press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Onana suffered a fresh setback before the Forest match and was a doubt, giving a historical doubt rate of 38%.",
+     "unsure": "Unai Emery's latest update specifically regarding the Spurs match.",
+     "move": "search",
+     "detail": "Emery update (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Onana suffered a fresh setback and was a doubt for the Forest match, fitting the 38% historical doubt rate.",
+     "unsure": "Unai Emery's latest update regarding the Spurs match.",
+     "move": "search",
+     "detail": "Emery (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Onana suffered a recent setback reported as doubtful. Historical data for doubtful regulars indicates a 38% chance.",
+     "unsure": "Unai Emery's latest comments on Onana for Spurs.",
+     "move": "search",
+     "detail": "update (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Onana flagged as doubtful with a fresh setback. Historical baseline for doubtful regulars suggests 38%.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 35,
+  "name": "Bijol",
+  "club": "Leeds",
+  "read": "doubtful",
+  "headline": "Noah Okafor and Jaka Bijol injury update ahead of Leeds United vs Burnley - Metro.co.uk",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.39,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 39,
+   "chances": [
+    38,
+    40,
+    38
+   ],
+   "belief": "Manager Farke stated Bijol has a hip issue and is a doubt for the Burnley match, expected to miss the next two games.",
+   "evidence": [
+    {
+     "title": "Noah Okafor and Jaka Bijol injury update ahead of Leeds United vs Burnley - Metro.co.uk",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVDliMW00cmFUM1hXNVYtcXVydUpSTUE3RzR3aTNKeU55cG5CYTJyZUZYMjRLSnBOdzlDNUQ3YkNSQURwdHB1ZW9CUXVSVjZVbVlfVTc3T3puQjVNb2F2SEh1UEhGRkVkRHlBMTNTczgxZHdfTkFsT3FqbnU3aHIyNGNBbzRDRUQ5YmRKRjEtYmRGVjk4bXdqcmpIdWcyMVdYVDMyNmlaRGx1T2vSAbABQVVfeXFMTnZxY1BYN0FXWGVXckxrczZPVk5Ccm5KMXZpRVF6YTZYekFxRTYtYlZOSVBfUXllSVE3RkR3WmpyYmQ0S0p6WHhhYVprZEpVX2pmY2RlRmJHUWh6Z2kwY3Z6akNPSXJiNVZmSW4wWWNnekxwVFotSGc1UDZZQXNYcTlWcldYUk1rb0FnU2E5NVJEM3NaMTJNT2RmeFBZT3N3SUw4czh1UDVOWUhoY1V0T1c?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-30"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "4 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Manager Farke says Bijol has a hip issue and is a doubt for the Burnley match, missing the next two games.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "9 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Manager Farke stated Bijol has a hip issue and is a doubt for the Burnley match, expected to miss the next two games.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 35,
+  "name": "Okafor",
+  "club": "Leeds",
+  "read": "doubtful",
+  "headline": "Noah Okafor and Jaka Bijol injury update ahead of Leeds United vs Burnley - Metro.co.uk",
+  "started": 1,
+  "minutes": 64,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.16,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 16,
+   "chances": [
+    0,
+    38,
+    38
+   ],
+   "belief": "Manager Daniel Farke confirmed Okafor will miss the next two games due to injury.",
+   "evidence": [
+    {
+     "title": "Noah Okafor and Jaka Bijol injury update ahead of Leeds United vs Burnley - Metro.co.uk",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVDliMW00cmFUM1hXNVYtcXVydUpSTUE3RzR3aTNKeU55cG5CYTJyZUZYMjRLSnBOdzlDNUQ3YkNSQURwdHB1ZW9CUXVSVjZVbVlfVTc3T3puQjVNb2F2SEh1UEhGRkVkRHlBMTNTczgxZHdfTkFsT3FqbnU3aHIyNGNBbzRDRUQ5YmRKRjEtYmRGVjk4bXdqcmpIdWcyMVdYVDMyNmlaRGx1T2vSAbABQVVfeXFMTnZxY1BYN0FXWGVXckxrczZPVk5Ccm5KMXZpRVF6YTZYekFxRTYtYlZOSVBfUXllSVE3RkR3WmpyYmQ0S0p6WHhhYVprZEpVX2pmY2RlRmJHUWh6Z2kwY3Z6akNPSXJiNVZmSW4wWWNnekxwVFotSGc1UDZZQXNYcTlWcldYUk1rb0FnU2E5NVJEM3NaMTJNT2RmeFBZT3N3SUw4czh1UDVOWUhoY1V0T1c?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-30"
+    },
+    {
+     "title": "Fresh Leeds & Burnley injury news: Okafor & Bijol concern leaves 5 out & 5 doubts",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQdjNjSkpZNjMtaTEtay16ZW5HU191d2xCMUpIclRQVDk3ZjZsb29sS2xfa1dmTUlxR3FJZjdMbEZBSDUybHlTem5UejZqeHFJNFFfYUE1dE44OXNZbXk4RTM3aGV1NnN6aUJHOGZHNmdMY1U1cmQ2RVFBa2xmdmZtMDFrM2ZvU0twcHZlUFc4UHBNYUt3N0hwMWNGejR5R00xb0QyMFNSbXN4b1Blbm5TUy11S2kxQ0ozRkxiR3EwNnBQRXY4MmlLNk45Mm9FR3h4NVdLWk5B?oc=5",
+     "source": "Yorkshire Evening Post",
+     "date": "2026-04-30"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Daniel Farke confirmed Okafor will miss the next two games with an injury.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Daniel Farke confirmed Okafor will miss the next two games due to injury.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ },
+ {
+  "gw": 35,
+  "name": "M.Salah",
+  "club": "Liverpool",
+  "read": "doubtful",
+  "headline": "Mohamed Salah hands Liverpool major injury boost as muscle issue confirmed - Liverpool Echo",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.25,
+  "reader": 0.5,
+  "agent": 0.25,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 25,
+   "chances": [
+    25,
+    25,
+    25
+   ],
+   "belief": "S2 mentions a farewell and muscle injury, S1 reports a minor issue with a boost but remains doubtful.",
+   "evidence": [
+    {
+     "title": "Mohamed Salah hands Liverpool major injury boost as muscle issue confirmed - Liverpool Echo",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPd0dmMzZhM19vaVF0ck5fMk1rdnVrS09Tdk1NV3lNQnVQNFpBWlF3MWE5RHBYM1gySHJZeDZuSDlERzVVMUpINTdBVUd6aGVnSmFzOFE4SDFfaXlQaERvcnFocVJyejU0NTZXdjdRZF9yWmFfVWZNOEx6UXBZdGNEZUlHTVZkUGg3bkxzaksxYjZMRFFFZEtOalU0d2MyZGYtMC1reXhRVGtsWWl2Y1HSAbMBQVVfeXFMTWR2Mkl2TnZrWEJWSWhoZG5CNWJoWjkzTGtiQmpZMWpCTlVvTkZXVjY2V002Q3BMdnVIR3c1LXJGUlltYlNRQ2dCNlZjM0x6SVJueFdsTURob0dDUEU3eEloaWl6VVo3NFV1Vl9KUjJ5dEo0VGVqam54Qk5uSktQUUZybVRybnhRZDZWR0hIMXlJeW9WSWp3UTBoazA1ZklaRlFGamNTTTNfYWU2Y2JLS2NWM00?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-30"
+    },
+    {
+     "title": "Liverpool Releases Statement On Mo Salah's Farewell After Muscle Injury",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQelM1UHRvay1iYmsydFFHLWtYY0MwV0VobWhoQldZcVNMZ0JxMVMtQ3NJbGF5ZUZ4M1htdm94NHB3M1RhaW5vV0FQNU5LN3JRbmVjYmNwVTd3UHVKRU5Wcm9RSDVoQ0NwMjV6VWw1dy1Jb3pMWUJiNkpnNWpxcW8tRUI1cXl4VDVaOTdBdkZQcVB5Qm85NE42SEo0MnB4eWJpblR5RkFEeThNZlBm0gGsAUFVX3lxTE5pMlNzdkc4UVRtc3Y3RlRRQ1BFUlFDVGJvYlJtd2w3WEZEWUdydGUtUjlTRXFPWll2Q3dvSzF3Z0Zua01GSTNjam9ZWFpULUNoYXBTc2kxWTY1Q0prNzdDTDZ5RFZqeUpMU0R5am9rUmZNQ0s4ckMybHR6WWlRc3ZmQ0pfRXhVZ01TZERVVEFLZVFGRWJoS1B4T1lRRUV6SnpWYWI2ek9pLURvTlE?oc=5",
+     "source": "FOX Sports",
+     "date": "2026-04-30"
+    },
+    {
+     "title": "Mohamed Salah: Liverpool forward expected to return before end of season after sustaining 'minor' muscle injury",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPR2toOUtzalptQjFybmlwRHl0YkI3MlRNLThCR2h6OERmRTF0RmpRcExscktncnZfQVRKRVEwc2Y3cThJNF80dWpQaWhQQ1U0NDFaRHNSSlN2WkNDam56YXFETlVHMGZ2RFNBYllaYzgxOHowUEVJM3Zfem5tOE5zbmJCVmFPZWx3SmtSdVYtQXBlUTdzUWJETzN2NVZsV2s5ODdCNE5WaGY1cEpZSGNuN2pxNWlXZmxEQnFtOC04d3JXVUh1LXFmOVFhb3cyMzlsVVFXUjM4N0xXYU5CemN0SEJqMWQ2N25SdE1KbkRR?oc=5",
+     "source": "Sky Sports",
+     "date": "2026-04-29"
+    },
+    {
+     "title": "Official: Mo Salah CAN play again this season, Liverpool confirm",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZGR4Z1RYVjZQSzVEX0pWd3JCeTJUaDFxZjctXzVVUW5EeWNPMk1jQjFiRXl4X1ZTVXN3MkpyLXJNZWVjQVh5UWhZOEh5QlM1WTNrdUtKam9CUkR1dUlEUGx4UTlWZWd6TGVzampYQjh2bTJvNW9nMFhvajRLOGp4YUhibS1Zd1VyVGRnWV9ncDhPQ19UUWFwbGJYVQ?oc=5",
+     "source": "This Is Anfield",
+     "date": "2026-04-29"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 25,
+     "belief": "Scans confirmed a minor muscle injury with club statements expecting him back before season end, but he remains doubtful.",
+     "unsure": "Whether he has recovered enough to start against Man Utd.",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 25,
+     "belief": "Suffered a minor muscle injury on April 25. Club expects him back before the end of the season, but he is currently doubtful.",
+     "unsure": "Whether he has returned to training or is fit to start against Man Utd.",
+     "move": "search",
+     "detail": "manager press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 25,
+     "belief": "Suffered a minor muscle injury on April 25. Club expects him back before the end of the season, but he is currently doubtful for the Man Utd match.",
+     "unsure": "Whether he is ready to start after his recent muscle issue.",
+     "move": "search",
+     "detail": "slot press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 25,
+     "belief": "S2 mentions a farewell and muscle injury, S1 reports a minor issue with a boost but remains doubtful.",
+     "unsure": "Whether Arne Slot plans to start him against Man Utd.",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.25,
+  "no_news_found": {}
+ },
+ {
+  "gw": 35,
+  "name": "Solanke",
+  "club": "Spurs",
+  "read": "doubtful",
+  "headline": "Dominic Solanke injury update sees Tottenham nightmare go from bad to worse - Football London",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.5,
+  "reader": 0.75,
+  "agent": 0.73,
+  "agent_found": {
+   "verdict": "confirmed",
+   "status": "doubtful",
+   "start_chance": 73,
+   "chances": [
+    38,
+    85,
+    85
+   ],
+   "belief": "Manager De Zerbi said Solanke's issue wasn't big after Wolves, but recent reports highlight lingering doubts ahead of Villa.",
+   "evidence": [
+    {
+     "title": "Dominic Solanke injury update sees Tottenham nightmare go from bad to worse - Football London",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcDhKTUZ3TE5RdG5IdXpwM0dXRzRqRTVSZzBuSlV6NENjdUdJb2NNX2FpRDJkTzBteVFOR3FSWEVmTU1UTVZrQXZ5bVJwQWNmUUgwUnB1c24tS0x4Y1poaHhaY29YRGxuQzVldEp4U3NZRlJMS1Q0M2doZUE0bnJRdllxRmdhTHdsaWdKV1E0N1JNYjNEVnZiZDJIbGcyUdIBowFBVV95cUxPUmhVdVFLTTFGdEV5LVlKOHpvNWVzVnlxdkVVbXc0OC1yazNua0VfTXc3dG85RGMxQ3BpUG5oSUpybzZ5SGlkbGlGc3pIZFluMmRhRkxMUFFVaTB6ZjBkb2NWQjlNVkpFMGdGbDFiSklBSWZndW9ERXdRdk5mQ21JYm9lSVZ6WWZDcUc0SzNLTXJKQm1pWjdOZ21tNGZyX0c3MFJN?oc=5",
+     "source": "the call's own story",
+     "date": "2026-04-29"
+    },
+    {
+     "title": "Tottenham’s survival hopes could be hit by Solanke injury",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQaDhQeFh1VEtHMHNTVW94NE1KaUhySjVxRkZaeXVXay1fT0hYd2toem1ZNnVwNHFlNS1jMUQ2THl3NnBnTmoySGpQcU1INWt0NUFZRW1sOUd1ODFobnNaM1JnaWFRc1RLNVRqQ1BHaUV5bXlyYzlIQUx1WlVvd3p2X1JkLW1UcDc5RWlwaV9mZEpmSkluWjRxZVpyaUJRQ3J5cS1Z?oc=5",
+     "source": "The Telegraph",
+     "date": "2026-04-28"
+    },
+    {
+     "title": "Tottenham injury update: Simons, Solanke, Udogie latest return dates",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQklVWHgxQV8tTEdqV3VFUDlQZjhpMFVmWlZaWHVVeFF3d0U3enFENWxxVnJTelVIMkFOOV9mN1Q4Z25VTjZVdzZ4dk1QenhVeDU3cjBlbk15M1FwQ0dWLXd0N3Z6ZG03U3dyMTZRTllVNnpCMjNqUnc0clNlRkFOdm5RX0hZbTdoRmp3eFF3aXZPUFZRR25lSnB0aXBpRUcxSFBMMnRyN3VYVHhUYnkwVmQyRmI4aElIV2NWTHctOWMxeUJ0WFN4T0xXWQ?oc=5",
+     "source": "London Evening Standard",
+     "date": "2026-04-28"
+    },
+    {
+     "title": "Roberto De Zerbi delivers Xavi Simons & Dominic Solanke injury updates after Tottenham duo forced off in Wolves win",
+     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQTnh6VE9kNlpmU2YxQ08wXzRBU0lsYjh0QWlRSEh6Qzk3X3QzTEhmWmZpVDVJQnJOUWVTNU5sODVDWnNLb05xUmtEV05ici1ZRlFOQVRYRTU4WXB3TVV5bVVvWVFPWUhQZEl6cEdBRmo3Q3hyT3pvTzU3U0MwSjZHQXJCS09vMU9mUnczNHc0U213UmhCZnBSMVZVT0REc21iN2pETF9WM0laRnEzRFctVEZ2bzFLQjdtSHNWYzlaenFnWGJrNFBsclhyQzFZMXY2eHliUG43M2R0UFJjV0FNMlFCRzBvLVBjTGZ3eXlR?oc=5",
+     "source": "Goal.com",
+     "date": "2026-04-27"
+    },
+    {
+     "title": "Roberto De Zerbi's latest on injuries to Xavi and Dominic Solanke at Wolves",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQbndvMXBQX2EwNHBUb2JrY0dzQ24zTTZjRGh4TTdsQXpEWHFxNkx2NHZyRmh3V0RrOXMyaDB1NC1xQzBWRHBuSWZNRmljbjVKaUc1RUtYMEh3djhBZmJmVEdaQWhTcUdDX3NpZnppUWlvQ1NkakhQNGZVcFlBN0FVZkh4dFJod0ROUTJIZHFuWERMd2pEWFM0dG83NHNUWjRRTWlxMjMwLXJQMlFoMERlSG5ZcXVadnp1SmhsRQ?oc=5",
+     "source": "Tottenham Hotspur",
+     "date": "2026-04-25"
+    },
+    {
+     "title": "Tottenham’s Xavi Simons sustains knee injury, Dominic Solanke ‘not a big’ issue – Roberto De Zerbi",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOQldBMlg0bkFZZlc5MEJuVE9VM0tzRFNVVDBUQUlqekdPRXVfUmU3OEhacWZQS1JXWmExZVBWVmtqem9ZdXF1VXpsZ3NiUVJseTRQd0xxM2ctdko4UjJFLVd3cHI4cndqWnRUaHJlMjFmd3pjRzVzY3dmVFNUVjkwb3dnSUFZSmRzLWVoSGxiaFFNc044WFRBSXNB?oc=5",
+     "source": "The New York Times",
+     "date": "2026-04-25"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Manager Roberto De Zerbi has not yet given a definitive post-match update for this weekend, but multiple reports cite a muscle injury concern.",
+     "unsure": "What Roberto De Zerbi said in his pre-Aston Villa press conference.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Manager Roberto De Zerbi has not yet given a definitive update for this weekend, and reports cite a muscle injury concern.",
+     "unsure": "What Roberto De Zerbi said in his pre-Aston Villa press conference.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Reports cite injury concerns, but no clear update from manager De Zerbi specifically addressing this weekend's fitness yet.",
+     "unsure": "What Roberto De Zerbi said in his pre-match press conference regarding Solanke.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Manager De Zerbi noted Solanke's issue wasn't big after Wolves, but subsequent reports cite ongoing injury doubts ahead of Villa.",
+     "unsure": "What Roberto De Zerbi said in his latest pre-match press conference regarding Solanke's fitness for Villa.",
+     "move": "search",
+     "detail": "Solanke (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 38,
+     "belief": "Manager De Zerbi said Solanke's issue wasn't big after Wolves, but recent reports highlight lingering doubts ahead of Villa.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 37,
+  "name": "White",
+  "club": "Arsenal",
+  "read": "doubtful",
+  "headline": "Ben White injury: Arsenal and England defender a major doubt for World Cup as knee issue ends season - Sky Sports",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.0,
+  "reader": 0.75,
+  "agent": 0.02,
+  "agent_found": {
+   "verdict": "harsher",
+   "status": "out",
+   "start_chance": 2,
+   "chances": [
+    0,
+    0,
+    0
+   ],
+   "belief": "Arteta and club updates confirm White is ruled out for the rest of the season with a knee injury.",
+   "evidence": [
+    {
+     "title": "Arteta's update on White, Calafiori and Timber",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOWEFSRmd4V1hVc0NLTGh6SHdObXNaelNDYjJOV0p2dnFpMHN0cEV5bzFrenRkcmFEaHRvSlIxcm9fUFRlNTMwRUNLRDVfcGY4OVFpYWRRcWVpZDFhVDJ2X2VnNFFnazlpRmpyR05RQ0JUQThhOHUzNHB6N1cyajNRdk1Vclg4VnN3NWxuaXBxcw?oc=5",
+     "source": "Arsenal.com",
+     "date": "2026-05-14"
+    },
+    {
+     "title": "Calafiori, White, Timber - Arsenal injury news and return dates ahead of Burnley clash",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNUk1GMHljZEh4MW9Ubi1XOXJ4TjhFbGhjM1g3a2RjbDY0VE1ST05aLTVBVl9xVklTbThDU0IzVnA1RDFKVUttR1JkVE1WYWV6dVJub1ZPTVM4RUt4QXBqeDZBZ0R2VXplZkE3N1BOZGZqMEZwMUtOQS1UUXduSjh4TWhCMk4tQ19lMzBmeFZVcktmdWZPTUpr0gGcAUFVX3lxTE9naFVkX3o5cUFJNEhJN3RMZ3JTQkFySlZIVWtIRGM0TWozbi1pLWFWLUNna2pSLVpHYWF2S0NqbGRNZmw5N3hzVDRrN0dsdmhJNzNXeFdjd3dmZjREQnpKTFN2QWhZbllDOFBVaGZ1SG1rcW42WGJkT20tX193ZGEySlNhNVNZWkh5Z2g1bGRqOWc4ZDhjMVptZ1hsMA?oc=5",
+     "source": "Football London",
+     "date": "2026-05-14"
+    },
+    {
+     "title": "Arsenal’s Ben White ruled out for season and FIFA World Cup",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeVNYWTVHSWE3UU5SM2JCZmlZZV92aGdBd0VpbTNCWGhxNzlUZEozS1ZDOVFLVXhabVEzRXUyY3VuTE1STjNnQUV1anlxQ2I5d0VvNHZWZTg2bXdYa055SDF0VlNrYWRpOGlPUDNiZ05WaWZWSnVGaUl6Z0xPZU9PUmE1TGFQQ1FuUThkZWg1TmR1SE54cy12bUpjMHF5VDNNazNn?oc=5",
+     "source": "Fijivillage",
+     "date": "2026-05-14"
+    },
+    {
+     "title": "Jurrien Timber injury latest as Ben White set to miss Arsenal title run-in and European final",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQbE5zZmNobG5qVHZrelpmZG43NE41NWJMbGY4eWl5WV90WUtEVVZPaTdBZkRmQXpqQVZ6Y0RNd3YybDF0clhla0VEcE4zUUdsZjdiQk8yblhEVGN3Z0w2SUl4Y0JZamk3enBpcS01STBIdU43WDM1MUJJazlWY0lWRWFXMWpfSWZpMUhqR3l30gGTAUFVX3lxTE1ZVUlramlGMk5sNHpocnktdWxPalhPZTV2WEtpTWtwYnFRMVNPYm5uaEFqZkFJTkRqSEV4bU5HSUVyVmtKQjZ4QWxNVzhiUjV5U0hMdGZSM1Nwb2tLQWI0XzJUa0xFZFFfbmJpZW5qRWJxVXBwdHlOSVRNVnRGY3lmM2xqLUdWNm5ra2N3eE92UTg4SQ?oc=5",
+     "source": "Football London",
+     "date": "2026-05-13"
+    },
+    {
+     "title": "Arsenal’s Ben White expected to miss rest of season with right knee injury - The Athletic",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOdkl2MGFvTDdLOTFCZzlfaUlsLVVBbERSdkFfT1dzVHJsajlxZEFtQV9RN1VwbDk0WHNRMnhRVmNoVlpBaGxwVnRnQVY1TGNCWlJvVEQtYlRlVkZPZ2pjNXRyTWV4bzJsMWQ5cEJfR0JnOEc2T1NwQUNfN2h3U19aLXBwSVRMMjZZZGNacC1R?oc=5",
+     "source": "The New York Times",
+     "date": "2026-05-13"
+    },
+    {
+     "title": "Arsenal learn extent of Ben White injury as return timeline is revealed",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORmJzM0pJRXdJOXRoT0JvLTdQZU9aczJ3dVFBZW1PRkRNT0Q1V2psRTRKU1R0Q3dWcFdvYnhwZGNoUk5WZGF5Z2k4Y3ZwdmNOaFBDOTFiTnc4UU15VWFJWnFkbm1heWpQZ2ZVWXVhcV9qOTVLRjdPMkNJSndRQXZCYndUeFNwTkVGNnFlcnp6bVFKemZfc2ExWVBFMzV1STg?oc=5",
+     "source": "London Evening Standard",
+     "date": "2026-05-13"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Manager Mikel Arteta provided an update on White confirming his absence, and multiple reliable reports state he is ruled out for the rest of the season.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Arteta and club updates confirm White is ruled out for the rest of the season with a knee injury.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 37,
+  "name": "Mitoma",
+  "club": "Brighton",
+  "read": "doubtful",
+  "headline": "Mitoma season over with hamstring injury: Leeds v Brighton team news - We Are Brighton",
+  "started": 0,
+  "minutes": 0,
+  "fpl": 0.0,
+  "reader": 0.75,
+  "agent": 0.02,
+  "agent_found": {
+   "verdict": "harsher",
+   "status": "out",
+   "start_chance": 2,
+   "chances": [
+    0,
+    0,
+    0
+   ],
+   "belief": "Premier League and club sources confirm Mitoma will miss Brighton's final two matches with a hamstring injury.",
+   "evidence": [
+    {
+     "title": "Mitoma season over with hamstring injury: Leeds v Brighton team news - We Are Brighton",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPakV5M3pIU0dlV3dERG4yc2twc0pUN0t1YW1Id0pSV2NYVzV4S2JHZjM4anllRzM1UVlIanNwQ3pEYlVFZ2VoR1owVFhJc1czMUxYUDFtNjhkeVlneWdQQTBOd3dnVXlXblBiUXFEWGtObDZ1MWg3TXFhS0NGQVZPR3puSXpESVNBQzVYUEp4UWFYSnFiZ184U1hBRGV0N0NGdHhEX0JDUGFCdFU?oc=5",
+     "source": "the call's own story",
+     "date": "2026-05-14"
+    },
+    {
+     "title": "Mitoma to miss Brighton's final two matches",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbGg2OXMzWW4yNER0Zk1pR1hCV204YnMyN21UV0pkbzlrYU5YQi1ndDZtYjdSREdsRGx1Qjh1b0J3NUNmS25LRTg1ZGh2dmdzb1piZHJoUVhEbE1MWUloRHdfcGJwdGJCOTM2WElKZ0JGOHhWZ055M2g3NFl6TXd0VEw4M19jcmFTV1EtUHNxR0xoUQ?oc=5",
+     "source": "Premier League",
+     "date": "2026-05-14"
+    },
+    {
+     "title": "Brighton confirm Kaoru Mitoma injury news amid Japan World Cup latest",
+     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPOFUwQndXMUhVSlpyNThPVFZXblRxd25sV3FKZG1mY2ZPQU9NUEFyYTg4T0pzTDdKTXY1NXZzM1Y0X0hidjJiOEVZZ0tpU1NnRlZ0ZTVyNHczWmxXbHFwbnhwcGZiUkFfLTJIaVp5eG9UeU1iVER1OFVwZ1FOdXpPOFVZMWxTZzhKektPeURpX05jZU1sWXQwRmVaenBMVGFhOWQ2NXItUDF4bDk5dE92RkhES2k2eEc3bU5LWEZyaDB6akFiX0hHNlUzWXhvRGEtRXpUOWxvS0pTUk9Nc1JIXw?oc=5",
+     "source": "SussexWorld",
+     "date": "2026-05-14"
+    },
+    {
+     "title": "Mitoma to miss Brighton's final two matches",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQbGg2OXMzWW4yNER0Zk1pR1hCV204YnMyN21UV0pkbzlrYU5YQi1ndDZtYjdSREdsRGx1Qjh1b0J3NUNmS25LRTg1ZGh2dmdzb1piZHJoUVhEbE1MWUloRHdfcGJwdGJCOTM2WElKZ0JGOHhWZ055M2g3NFl6TXd0VEw4M19jcmFTV1EtUHNxR0xoUQ?oc=5",
+     "source": "Premier League",
+     "date": "2026-05-14"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "12 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Premier League and club sources confirm Mitoma will miss Brighton's final two matches due to a hamstring injury.",
+     "unsure": "",
+     "move": "search",
+     "detail": " (player)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 0,
+     "belief": "Premier League and club sources confirm Mitoma will miss Brighton's final two matches with a hamstring injury.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.38,
+  "no_news_found": {}
+ },
+ {
+  "gw": 37,
+  "name": "Sánchez",
+  "club": "Chelsea",
+  "read": "rotation_risk",
+  "headline": "Chelsea hopeful of Robert Sanchez, Alejandro Garnacho returns for FA Cup final – Calum McFarlane - The New York Times",
+  "started": 1,
+  "minutes": 90,
+  "fpl": 0.75,
+  "reader": 0.5,
+  "agent": 0.75,
+  "agent_found": {
+   "verdict": "milder",
+   "status": "expected_to_start",
+   "start_chance": 75,
+   "chances": [
+    75,
+    75,
+    75
+   ],
+   "belief": "Manager Calum McFarlane says Chelsea are hopeful Sanchez returns for the upcoming match.",
+   "evidence": [
+    {
+     "title": "Chelsea hopeful of Robert Sanchez, Alejandro Garnacho returns for FA Cup final – Calum McFarlane - The New York Times",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQUDlSZ2l4aGt2Si1OVUVMNG5SYmdxU3hiZS1VckFtRFctcDhzM1Z4V3dMeUhuTVFhUmFJRHVsY1lfRjJ6Wi10SXJhS3NVYnZ1WWdXX2hydm4wV1dDaTlCa0Noengtc3FGbWtRS0MyMzRlLVhTT3NRUGVBbm8waGl2VS04VDRpYjhGMl9NUkZObTNrODJOeDdOM0ZwZ096cnp2R2xpOUlaYk92U3hEcHc?oc=5",
+     "source": "the call's own story",
+     "date": "2026-05-14"
+    },
+    {
+     "title": "Who's Missing: Chelsea goalkeeper Sanchez to miss Liverpool game with head injury",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNM2V1WVN0Rk1rZ2N3Vl9VYnlGbW9NeTVQYl9UZ2pNME1iNWFtc2FxRzZQMWh4R1NWMkEzNEd6Q2xIdGo5MDdGSWFreVppaG16Zk1hWk5VNUhlUjlrNXNHYnZ1SGh3WURUbnV5eHc2SDY4dXlCbnZTcEk2OUFHdWdNdnAyRm5iR0lIakRvUWlRZmJ4b3Nnd0Q2dTlMbERDb1JhVThyNUtLU2RHdzJsMWNPbllncnR2VjZzT1l1MVpjV0NRSHYzMEd4NURwa0J2cUhVdnh6cmw0ZDJqUWVO?oc=5",
+     "source": "Flashscore.com",
+     "date": "2026-05-09"
+    }
+   ],
+   "trail": [
+    {
+     "chance": null,
+     "belief": "",
+     "unsure": "",
+     "move": "gather",
+     "detail": "everything about him",
+     "result": "2 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Chelsea are hopeful Sanchez is fit for the FA Cup final. FPL flags 75% chance due to head injury.",
+     "unsure": "Need confirmation on his exact status from the manager's press conference.",
+     "move": "search",
+     "detail": "press conference (club)",
+     "result": "8 new stories"
+    },
+    {
+     "chance": 75,
+     "belief": "Manager Calum McFarlane says Chelsea are hopeful Sanchez returns for the upcoming match.",
+     "unsure": "",
+     "move": "decide",
+     "detail": "",
+     "result": ""
+    }
+   ]
+  },
+  "no_news": 0.75,
+  "no_news_found": {}
+ }
+]

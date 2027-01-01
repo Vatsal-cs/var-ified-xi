@@ -77,3 +77,39 @@ and not a result. What they changed:
 - The rebuilt agent takes over in shadow from GW19, before this result: the
   first one had failed twice, and a shadow changes nothing. Its 30 live calls
   are its own and start there.
+
+## Result, 2027-01-01: PASS as written, and weaker than it looks
+Both parts ran to the end (Actions runs 52909083332 and 53185424741, agent
+frozen at bcf440f) and were scored once, together. 58 calls, 28 started, none
+left out.
+
+| | Brier | Agent minus this |
+|---|---:|---:|
+| The agent | **0.190** | |
+| The reader | 0.296 | **−0.107 [−0.174, −0.039]** |
+| The agent with no news | 0.209 | −0.019 [−0.076, +0.039] |
+| FPL's own chance of playing | 0.237 | −0.047 [−0.112, +0.013] |
+| Always 40% | 0.257 | |
+
+All three parts of the bar are met: 58 cases, a lower Brier, the whole interval
+below zero. It replaces the first agent, in shadow, as planned.
+
+What keeps this from being a bigger claim:
+- **The searching isn't shown to matter.** With every story taken away it did
+  nearly as well. Minutes, FPL's flag and the base rate do most of the work, or
+  it remembers last season. This test can't tell which.
+- **The reader was a weak opponent.** It did worse than always saying 40%.
+
+Looked at afterwards, so it explains the result and decides nothing:
+- On 7 of the 58, FPL already gave him 0%, and the reader said 75% for most. The
+  agent is almost perfect there and so is FPL. On the other 51: agent 0.215,
+  reader 0.260, a difference of −0.045 [−0.100, +0.014].
+- Live, a reader's call only counts when it's below FPL's flag. Against the lower
+  of the two, which is what the picks really use, the agent is −0.027
+  [−0.078, +0.025]. The bar should have been set against that.
+
+### The live test, tightened before its first result
+Written 2027-01-01 at 13:30 in Regina, before GW19's first kick-off. The 30 live
+calls from GW19 on are judged against **the lower of the reader's chance and
+FPL's flag** at the deadline, not the reader alone. The rest of that bar stands.
+Until it's met, NEWS_AGENT_ACTS stays off.
