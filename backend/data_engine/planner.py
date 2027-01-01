@@ -33,11 +33,57 @@ logger = logging.getLogger(__name__)
 
 def horizon_score(plan: dict, decay: float = None) -> float:
     """Decay-weighted expected points across the whole plan, hits already
-    netted out. This is the single number the two plans are compared on.
+    netted out and any chip the plan was made for counted. This is the single
+    number the two plans are compared on.
     """
     decay = config.HORIZON_DECAY if decay is None else decay
-    return sum(decay ** i * w["predicted_points"]
+    return sum(decay ** i * w.get("score", w["predicted_points"])
                for i, w in enumerate(plan["weeks"]))
+
+
+def chip_total(plan: dict, placed: list, decay: float = None) -> float:
+    """Decay-weighted points of the plan's weeks plus every placed chip's
+    value, on one scale whether or not the plan knew about the chips. A chip
+    past the plan's last week is discounted as that last week is."""
+    decay = config.HORIZON_DECAY if decay is None else decay
+    weeks = plan["weeks"]
+    first, last = weeks[0]["gameweek"], len(weeks) - 1
+    return (sum(decay ** i * w["predicted_points"] for i, w in enumerate(weeks))
+            + sum(decay ** min(p["gameweek"] - first, last) * p["value"] for p in placed))
+
+
+# Replans before settling for the best plan so far. The placement nearly always
+# stops moving after one.
+CHIP_REPLANS = 3
+
+
+def plan_around_chips(solve, place, decay: float = None) -> dict:
+    """Transfers and chips planned together rather than one after the other.
+
+    solve(chips): a decision holding "plan", made knowing {gameweek: chip}.
+    place(weeks): chip_planner.placer's — the best weeks for the chips held,
+                  given the squads those weeks have.
+
+    Plans the transfers, places the chips on the squads that gives, plans the
+    transfers again for that placement, and so on until it stops changing. The
+    best total wins, and the first plan (the chips ignored) is one of them, so
+    this never does worse by the model's own numbers. Returns that decision,
+    with "placed" and the number of "replans" it took.
+    """
+    best, tried, chips, replans = None, [], {}, 0
+    while True:
+        decision = solve(chips)
+        weeks = decision["plan"]["weeks"]
+        placed = place(weeks)
+        total = chip_total(decision["plan"], placed, decay)
+        if best is None or total > best[0] + 1e-6:
+            best = (total, {**decision, "placed": placed, "chip_total": round(total, 2)})
+        tried.append(chips)
+        covered = {w["gameweek"] for w in weeks}
+        chips = {p["gameweek"]: p["chip"] for p in placed if p["gameweek"] in covered}
+        if chips in tried or replans == CHIP_REPLANS:
+            return {**best[1], "replans": replans}
+        replans += 1
 
 
 def pick_captains(starting_ids: list, values: dict) -> tuple:
@@ -84,7 +130,7 @@ def team_state_after(team_state, free_week: dict, players_df) -> "entry_data.Tea
 
 def hit_check(team_state, free_plan: dict, players_df, xp_by_gw: dict,
               gameweeks: list, hit_margin: float = None, rules=None,
-              bench_weight: float = None, horizon_decay: float = None):
+              bench_weight: float = None, horizon_decay: float = None, chips: dict = None):
     """Decides whether a points hit this gameweek is actually worth taking —
     ON TOP OF the free plan, not instead of it.
 
@@ -104,7 +150,7 @@ def hit_check(team_state, free_plan: dict, players_df, xp_by_gw: dict,
     topup_plan = transfer_optimizer.plan_transfers(
         players_df, topup_state, xp_by_gw, gameweeks,
         hit_margin=hit_margin, rules=rules, bench_weight=bench_weight,
-        horizon_decay=horizon_decay,
+        horizon_decay=horizon_decay, chips=chips,
     )
     topup_week = topup_plan["immediate"]
     if topup_week["hits"] <= 0:
@@ -134,7 +180,7 @@ def hit_check(team_state, free_plan: dict, players_df, xp_by_gw: dict,
 def plan_week(players_df, team_state, xp_by_gw: dict, gameweeks: list,
               hit_margin: float = None, captain_col: str = "predicted_points",
               rules=None, bench_weight: float = None,
-              horizon_decay: float = None) -> dict:
+              horizon_decay: float = None, chips: dict = None) -> dict:
     """Production's full weekly decision.
 
     players_df: one row per player with now_cost, predicted_points (next
@@ -144,6 +190,8 @@ def plan_week(players_df, team_state, xp_by_gw: dict, gameweeks: list,
     rules:      rules.SeasonRules for a replayed season; None is today's.
     horizon_decay: overrides config.HORIZON_DECAY in both solves and the hit
                 check's comparison. Research knob.
+    chips:      {gameweek: chip} already placed, for both solves
+                (plan_around_chips).
 
     Returns {"result", "plan", "hit_week"}. `result` has the same shape as
     optimizer.optimize_squad()'s, for the free plan. `hit_week` is the week
@@ -153,13 +201,14 @@ def plan_week(players_df, team_state, xp_by_gw: dict, gameweeks: list,
                 gameweeks[0], gameweeks[-1])
     free_plan = transfer_optimizer.plan_transfers(
         players_df, team_state, xp_by_gw, gameweeks, max_total_hits=0, rules=rules,
-        bench_weight=bench_weight, horizon_decay=horizon_decay,
+        bench_weight=bench_weight, horizon_decay=horizon_decay, chips=chips,
     )
 
     logger.info("Checking whether a hit ON TOP of that plan is worth it...")
     hit_rec, hit_week = hit_check(team_state, free_plan, players_df, xp_by_gw,
                                   gameweeks, hit_margin=hit_margin, rules=rules,
-                                  bench_weight=bench_weight, horizon_decay=horizon_decay)
+                                  bench_weight=bench_weight, horizon_decay=horizon_decay,
+                                  chips=chips)
     if hit_rec and hit_rec["worth_it"]:
         logger.info("  A -%d hit IS worth taking this week: %s",
                     hit_rec["hit_cost"], hit_rec["verdict"])

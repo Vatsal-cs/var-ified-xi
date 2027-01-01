@@ -84,6 +84,7 @@ USAGE
 """
 
 import argparse
+import functools
 import logging
 from dataclasses import dataclass, field, replace
 
@@ -94,6 +95,7 @@ import config
 from config import TRANSFER_HIT_COST, HORIZON_GWS, HORIZON_DECAY
 from data_engine import (
     backtest,
+    chip_planner,
     chip_sim,
     entry_data,
     evaluation,
@@ -160,6 +162,11 @@ class Policy:
     # Under the production procedure: weight of each later gameweek in the
     # planner. None keeps config.HORIZON_DECAY.
     horizon_decay: float = None
+    # Under the production procedure: play Bench Boost, Triple Captain and Free
+    # Hit inside this policy's own season (one of each per half). "after":
+    # transfers first, then the chips placed on those squads. "with": both
+    # planned together (planner.plan_around_chips). None plays no chips.
+    chips: str = None
 
 
 POLICIES = {
@@ -168,6 +175,20 @@ POLICIES = {
         description="what ships: free-transfer plan, a hit only when the hit check "
                     "says so, armband on the top two projections",
         production=True,
+    ),
+    "production_chips": Policy(
+        name="production_chips",
+        description="the shipping procedure, playing its own chips: transfers planned "
+                    "first, the chips placed after",
+        production=True,
+        chips="after",
+    ),
+    "production_plan_chips": Policy(
+        name="production_plan_chips",
+        description="the same, with transfers and chips planned together "
+                    "(research/2027-01-chip-aware-plan)",
+        production=True,
+        chips="with",
     ),
     "production_e4": Policy(
         name="production_e4",
@@ -347,6 +368,9 @@ class ManagerState:
     # benefit of a differential tilt are both visible.
     differential_points: float = 0.0
     per_gw: list = field(default_factory=list)
+    # Chips still in hand this half, and every one played: (chip, half, gw, points).
+    chips_held: list = field(default_factory=list)
+    chips_played: list = field(default_factory=list)
 
     def sell_prices(self, current_prices: dict) -> dict:
         """What each owned player would fetch today, under FPL's half-the-rise
@@ -594,13 +618,16 @@ def _xp_tables(per_gw: pd.DataFrame, policy: Policy):
 
 def _plan_week(state: ManagerState, players: pd.DataFrame, per_gw: pd.DataFrame,
                gw: int, policy: Policy, prices: dict, rules,
-               available: int) -> list:
+               available: int, place=None) -> list:
     """This gameweek's decision from the squad currently held.
 
     Returns the week(s) to execute, in order: the free-transfer week, then —
     under the production procedure, when the hit check says so and the
     policy follows it — the extra hit-funded moves on top. The last one is
     the team that plays.
+
+    place: where the held chips go (chip_planner.placer), for a policy that
+    plays them. The first week then also carries "placed", the chips and weeks.
     """
     gameweeks = sorted(g for g in per_gw["target_gw"].unique() if g >= gw)[:policy.horizon]
     xp_by_gw, captain_xp_by_gw = _xp_tables(per_gw, policy)
@@ -620,12 +647,21 @@ def _plan_week(state: ManagerState, players: pd.DataFrame, per_gw: pd.DataFrame,
     captains = players.set_index("player_id")[policy.captain_col].to_dict()
 
     if policy.production:
-        decision = planner.plan_week(
-            players, team_state, xp_by_gw, gameweeks,
-            hit_margin=policy.hit_margin, captain_col=policy.captain_col, rules=rules,
-            bench_weight=policy.bench_weight, horizon_decay=policy.horizon_decay,
-        )
+        def solve(chips):
+            return planner.plan_week(
+                players, team_state, xp_by_gw, gameweeks,
+                hit_margin=policy.hit_margin, captain_col=policy.captain_col, rules=rules,
+                bench_weight=policy.bench_weight, horizon_decay=policy.horizon_decay,
+                chips=chips,
+            )
+        if place is not None and policy.chips == "with":
+            decision = planner.plan_around_chips(solve, place, policy.horizon_decay)
+        else:
+            decision = solve(None)
+            if place is not None:
+                decision["placed"] = place(decision["plan"]["weeks"])
         week = dict(decision["plan"]["immediate"])
+        week["placed"] = decision.get("placed") or []
         week["captain_id"] = decision["result"]["captain_id"]
         week["vice_captain_id"] = decision["result"]["vice_captain_id"]
         weeks = [week]
@@ -728,14 +764,15 @@ def _copy_state(state: ManagerState) -> ManagerState:
     """The parts of a manager's position a decision depends on."""
     return ManagerState(squad=list(state.squad), bank=state.bank,
                         purchase_prices=dict(state.purchase_prices),
-                        free_transfers=state.free_transfers)
+                        free_transfers=state.free_transfers,
+                        chips_held=list(state.chips_held))
 
 
 def _decision_key(policy: Policy, state: ManagerState, available: int):
     """Everything a weekly decision depends on, besides the shared gameweek
     data: the policy's settings (not its name) and the manager's position."""
     return (replace(policy, name="", description=""),
-            tuple(sorted(state.squad)), state.bank, available,
+            tuple(sorted(state.squad)), state.bank, available, tuple(state.chips_held),
             tuple(sorted(state.purchase_prices.items())))
 
 
@@ -811,6 +848,8 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
     """
     rules = rules or season_rules.SeasonRules(max_free_transfers=config.MAX_FREE_TRANSFERS)
     branches = branches or []
+    if any(c.chips for _, c in branches):
+        raise ValueError("The branch test scores transfers only; chip policies play full seasons.")
     rounds = [r for r in sorted(season_df["round"].unique())
               if r >= start_gw and (end_gw is None or r <= end_gw)][::stride]
     states = {p.name: ManagerState() for p in policies}
@@ -826,6 +865,7 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
     view_rules = sorted({p.horizon_availability for p in policies}
                         | {c.horizon_availability for _, c in branches})
     ledger = chip_sim.ChipLedger(rounds, chip_sim.fixture_counts(season_df)) if chips else None
+    new_half = {gws[0] for gws in chip_sim.halves(rounds)}      # when a fresh set of chips arrives
 
     for gw in rounds:
         history = season_df[season_df["round"] < gw]
@@ -864,13 +904,38 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
         # same decision — most usefully a branch candidate deciding from the
         # reference's position while its own season hasn't diverged from it.
         decided = {}
+        last_gw = int(max(season_df["round"]))
+
+        # Projections out to this half's chip deadline, and the best one-week
+        # squad each week: shared, because neither depends on the squad held.
+        @functools.lru_cache(maxsize=None)
+        def chip_projections(rule):
+            horizon = chip_sim.deadline_for(gw, last_gw) - gw + 1
+            long = build_horizon_predictions(bundle, history, season_df, gw, horizon,
+                                             legacy_prices=legacy_prices, horizon_rule=rule)
+            xp = chip_sim.xp_by_gw(long)
+            return chip_sim.players_at(season_df, gw, xp), xp, list(range(gw, gw + horizon))
+
+        @functools.lru_cache(maxsize=None)
+        def free_hits(rule, budget):
+            return chip_planner.free_hit_squads(*chip_projections(rule), budget)
+
+        def chip_placer(st, pol):
+            if not pol.chips or not st.chips_held or gw < chip_sim.FIRST_CHIP_GW:
+                return None
+            budget = sum(st.sell_prices(prices).values()) + st.bank
+            return chip_planner.placer(
+                *chip_projections(pol.horizon_availability), st.chips_held, budget,
+                free_hits=(free_hits(pol.horizon_availability, budget)
+                           if "freehit" in st.chips_held else {}))
 
         def decide(st, pol, avail):
             key = _decision_key(pol, st, avail)
             if key not in decided:
                 v_gw, v_players = views[pol.horizon_availability]
                 pool = _with_owned(v_players, st.squad, season_df, prices)
-                decided[key] = _plan_week(st, pool, v_gw, gw, pol, prices, rules, avail)
+                decided[key] = _plan_week(st, pool, v_gw, gw, pol, prices, rules, avail,
+                                          place=chip_placer(st, pol))
             return decided[key]
 
         line = [f"GW{gw:<2d}"]
@@ -880,6 +945,9 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
 
             hit_cost = 0
             chip_budget = None
+            chip = None
+            if policy.chips and gw in new_half:
+                state.chips_held = list(chip_sim.CHIPS)
             if not state.squad:
                 result = _open_squad(state, players, prices, policy)
                 available, used_free = 0, 0
@@ -894,6 +962,7 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
                 # week's moves, plus the bank (as main._chip_plan does).
                 chip_budget = sum(pre.sell_prices(prices).values()) + pre.bank
                 weeks = decide(pre, policy, available)
+                chip = next((p["chip"] for p in weeks[0].get("placed", []) if p["gameweek"] == gw), None)
                 for ref_name, cand in branches:
                     if ref_name != policy.name:
                         continue
@@ -907,11 +976,17 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
                     branch_log[cand.name].append({"gw": gw, "reference": ref_value,
                                                   "candidate": cand_value, "changed": changed})
                 used_free = 0
+                played = weeks[-1]
+                if chip == "freehit":
+                    # This squad sits the week out, so nothing is done to it.
+                    weeks = []
+                    owned = _with_owned(players, state.squad, season_df, prices)
+                    played = {**_best_xi(owned[owned["player_id"].isin(state.squad)],
+                                         policy.captain_col), "squad_ids": list(state.squad)}
                 for week in weeks:
                     _apply(state, week, prices)
                     hit_cost += week["hit_cost"]
                     used_free += week["transfer_count"] - week["hits"]
-                played = weeks[-1]
                 result = {
                     "starting_ids": played["starting_ids"],
                     "bench_ids": [p for p in played["squad_ids"]
@@ -921,7 +996,9 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
                 }
 
             # Next week's transfer is earned after this one's are spent.
-            state.free_transfers = season_rules.bank_after(rules, gw, available, used_free)
+            # A Free Hit week earns none, and keeps what was saved.
+            state.free_transfers = season_rules.bank_after(
+                rules, gw, available, 1 if chip == "freehit" else used_free)
 
             # Bench order as production sets it: projection weighted by the
             # chance he plays at all (main.order_bench).
@@ -930,7 +1007,20 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
             scored = backtest.score_gameweek(
                 result, _pad_for_squad(gw_rows, state.squad, positions), bench_value
             )
-            net = scored["points"] - hit_cost
+            chip_points = 0
+            if chip:
+                half = 0 if gw <= chip_sim.FIRST_HALF_DEADLINE else 1
+                fh = (free_hits(policy.horizon_availability, chip_budget).get(gw)
+                      if chip == "freehit" else None)
+                ids = list(dict.fromkeys(list(state.squad) + (fh["squad_ids"] if fh else [])))
+                chip_points = chip_sim.realised_gains(
+                    result, state.squad, _pad_for_squad(gw_rows, ids, positions), bench_value,
+                    scored["points"],
+                    {k: fh[k] for k in ("starting_ids", "bench_ids", "captain_id", "vice_captain_id")}
+                    if fh else None)[chip]
+                state.chips_held.remove(chip)
+                state.chips_played.append((chip, half, int(gw), int(chip_points)))
+            net = scored["points"] - hit_cost + chip_points
             if (ledger is not None and policy.name == "production" and chip_budget is not None
                     and gw >= chip_sim.FIRST_CHIP_GW):
                 # Projections out to this half's chip deadline, from the same model.
@@ -942,7 +1032,7 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
                             lambda ids: _pad_for_squad(gw_rows, ids, positions),
                             bench_value, scored["points"])
 
-            state.points += scored["points"]
+            state.points += scored["points"] + chip_points
             state.captain_points += scored["captain_points"]
             state.differential_points += _differential_points(
                 result["starting_ids"], result["captain_id"], gw_rows
@@ -952,7 +1042,7 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
                 lineup_log[policy.name].append(
                     {"gw": gw, "points": _lineup_points(state.squad, players, policy, gw_rows,
                                                         positions, scored["points"]) - hit_cost})
-            line.append(f"{policy.name}={net:>3d}")
+            line.append(f"{policy.name}={net:>3d}" + (f" ({chip} {chip_points:+d})" if chip else ""))
 
         for cand_name, log in branch_log.items():
             if log and log[-1]["gw"] == gw and log[-1]["changed"]:
@@ -969,6 +1059,7 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
             "hit_cost": s.hits_taken * TRANSFER_HIT_COST,
             "gameweeks": len(s.per_gw),
             "per_gw": s.per_gw,
+            **({"chips": s.chips_played} if s.chips_played else {}),
         }
         for name, s in states.items()
     }
@@ -1063,9 +1154,9 @@ def _report(results: dict, policies: list,
         print("multi-seed table for a verdict, not this one.")
     print()
     print("NET is what a manager would actually have scored: points with hit")
-    print("costs already deducted. Chips are not played by any policy, so all")
-    print("totals sit below a real chip-using season. Compare the columns, not")
-    print("the absolute number.")
+    print("costs already deducted. Only the _chips policies play chips, and none")
+    print("plays a Wildcard, so totals sit below a real season. Compare the")
+    print("columns, not the absolute number.")
     print("=" * 91)
 
 

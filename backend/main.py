@@ -343,22 +343,38 @@ def run_pipeline(team_id: int = None) -> None:
         league_view = rivals.build_league_view(team_id, bootstrap, upcoming_gw)
     team_names = {t["id"]: t["name"] for t in bootstrap["teams"]}
 
+    # The chips you hold, and the fixtures out to their deadline.
+    outlook = None
+    if team_state:
+        try:
+            outlook = _chip_outlook(bootstrap, history_df, histories, team_state, upcoming_gw)
+        except Exception as e:                              # never fatal to the refresh
+            logger.warning("Chip outlook skipped: %s", e)
+
     # 5. Predict and decide. A function, because fresh team news can change
     # the projections, and then the whole decision is made again with it.
-    def decide(rows):
+    def decide(rows, news=None):
         # One prediction per (player, upcoming fixture), then folded back to
         # one row per player carrying both next-gameweek and whole-horizon
         # expectations.
         fixture_predictions = train_model.predict_points(model_bundle, rows, flag_counts)
         predictions_df = feature_engineering.aggregate_horizon(fixture_predictions)
         d = {"fixture_predictions": fixture_predictions, "predictions_df": predictions_df,
-             "plan": None, "captain_override": None, "wildcard": None, "wildcard_plan": None}
+             "plan": None, "captain_override": None, "wildcard": None, "wildcard_plan": None,
+             "chips": None}
         if team_state:
+            if outlook:
+                try:
+                    d["chips"] = _chip_projections(outlook, model_bundle, flag_counts, news, upcoming_gw)
+                except Exception as e:                      # never fatal to the refresh
+                    logger.warning("Chip projections skipped: %s", e)
+            around = d["chips"] if config.PLAN_AROUND_CHIPS else None
             if locked:
                 d["result"], d["plan"], locked["check"] = _plan_locked(
                     predictions_df, team_state, upcoming_gw, locked)
             else:
-                d["result"], d["plan"] = _plan_from_team(predictions_df, team_state, upcoming_gw)
+                d["result"], d["plan"] = _plan_from_team(predictions_df, team_state, upcoming_gw,
+                                                         around)
             d["captain_override"] = _apply_armband_override(d["result"], d["plan"],
                                                             predictions_df, upcoming_gw)
             # Is the Wildcard worth playing this week? Computed every refresh
@@ -367,7 +383,8 @@ def run_pipeline(team_id: int = None) -> None:
             if "wildcard" in (team_state.chips_available or []):
                 try:
                     d["wildcard"], d["wildcard_plan"] = _wildcard_option(
-                        predictions_df, team_state, upcoming_gw, d["plan"], league_view, team_names)
+                        predictions_df, team_state, upcoming_gw, d["plan"], league_view, team_names,
+                        around)
                 except Exception as e:                      # never fatal to the refresh
                     logger.warning("Wildcard check skipped: %s", e)
         else:
@@ -392,7 +409,7 @@ def run_pipeline(team_id: int = None) -> None:
             news_applied = team_news.apply(predict_df, news, upcoming_gw, full=full)
             if news_applied:
                 logger.info("Team news changes %d projection(s); deciding again.", len(news_applied))
-                d = decide(predict_df)
+                d = decide(predict_df, news)
         except Exception as e:                              # never fatal to the refresh
             logger.warning("Team news skipped: %s", e)
 
@@ -448,8 +465,7 @@ def run_pipeline(team_id: int = None) -> None:
                                         {"weeks": plan["weeks"][1:]} if locked else plan,
                                         predictions_df)
         try:
-            chip_plan = _chip_plan(model_bundle, flag_counts, bootstrap, history_df, histories,
-                                   fixtures, team_state, upcoming_gw, d, news, locked)
+            chip_plan = _chip_plan(bootstrap, fixtures, upcoming_gw, d, locked)
         except Exception as e:                              # never fatal to the refresh
             logger.warning("Chip plan skipped: %s", e)
 
@@ -536,18 +552,33 @@ def _apply_armband_override(result: dict, plan: dict, predictions_df, gameweek) 
 
 
 def _wildcard_option(predictions_df, team_state, upcoming_gw, free_plan: dict,
-                     league_view: dict = None, team_names: dict = None) -> tuple:
+                     league_view: dict = None, team_names: dict = None,
+                     chips: dict = None) -> tuple:
     """The same six-week plan with a Wildcard played this gameweek, against
     the free-transfer plan the dashboard already recommends. Returns (the
-    dashboard's summary, the Wildcard plan itself)."""
+    dashboard's summary, the Wildcard plan itself). chips: _chip_projections,
+    when both are planned around the other chips, which can't share the
+    Wildcard's week."""
     xp_by_gw = {
         int(row["player_id"]): {int(k): float(v) for k, v in (row["xp_by_gw"] or {}).items()}
         for _, row in predictions_df.iterrows()
     }
     gameweeks = [upcoming_gw + i for i in range(config.HORIZON_GWS)]
     logger.info("Checking a Wildcard this gameweek...")
-    wild = transfer_optimizer.plan_transfers(predictions_df, team_state, xp_by_gw, gameweeks,
-                                             max_total_hits=0, wildcard=True)
+
+    def solve(placed):
+        return {"plan": transfer_optimizer.plan_transfers(
+            predictions_df, team_state, xp_by_gw, gameweeks,
+            max_total_hits=0, wildcard=True, chips=placed)}
+
+    if chips:
+        decision = planner.plan_around_chips(solve, _placer(chips, blocked={upcoming_gw}))
+        wild = decision["plan"]
+        gain = decision["chip_total"] - planner.chip_total(
+            free_plan, _placer(chips)(free_plan["weeks"]))
+    else:
+        wild = solve(None)["plan"]
+        gain = planner.horizon_score(wild) - planner.horizon_score(free_plan)
     week = wild["weeks"][0]
     p = predictions_df.set_index("player_id")
     proj = p["predicted_points"].to_dict()
@@ -574,7 +605,7 @@ def _wildcard_option(predictions_df, team_state, upcoming_gw, free_plan: dict,
     free_week = free_plan["weeks"][0]
     return {
         "gameweek": upcoming_gw,
-        "gain_six_weeks": round(planner.horizon_score(wild) - planner.horizon_score(free_plan), 1),
+        "gain_six_weeks": round(gain, 1),
         "points_with": round(sum(x["predicted_points"] for x in xi) + proj.get(captain, 0), 1),
         "points_without": round(free_week["predicted_points"], 1),
         "changes": len(week["transfers_in"]),
@@ -868,10 +899,9 @@ def _captain_odds(pmfs: dict, result: dict, predictions_df) -> list:
     return rows
 
 
-def _chip_plan(model_bundle, flag_counts, bootstrap, history_df, histories, fixtures,
-               team_state, upcoming_gw, d, news, locked: dict = None) -> dict | None:
-    """Every chip you hold placed in its best week up to its deadline, with and
-    without a Wildcard now (data_engine/chip_planner.py)."""
+def _chip_outlook(bootstrap, history_df, histories, team_state, upcoming_gw) -> dict | None:
+    """The chips you hold that share the next deadline, with every player's
+    fixtures out to it. None if there's nothing to plan."""
     held = [c for c in team_state.chips_available if c in chip_planner.PLANNED]
     if not held:
         return None
@@ -881,18 +911,44 @@ def _chip_plan(model_bundle, flag_counts, bootstrap, history_df, histories, fixt
     if not gameweeks:
         return None
 
-    # Projections out to the chip deadline: the same model, the same frozen
-    # form, each week's own fixtures (and the same team news).
     rows = feature_engineering.build_prediction_set(bootstrap, history_df, histories,
                                                     horizon=len(gameweeks))
     if config.OTHER_MATCHES:
         _attach_other_matches(rows, bootstrap)
+    # A Free Hit spends what your squad sells for, not its market value.
+    sells = [team_state.sell_prices.get(p) for p in team_state.squad]
+    value = sum(sells) if sells and None not in sells else team_state.squad_value
+    return {"rows": rows, "held": held, "gameweeks": gameweeks, "deadline": deadline,
+            "budget": value + team_state.bank}
+
+
+def _chip_projections(outlook: dict, model_bundle, flag_counts, news, upcoming_gw) -> dict:
+    """The outlook with projections out to the chip deadline: the same model,
+    the same frozen form, each week's own fixtures, and the same team news."""
+    rows = outlook["rows"].copy()
     team_news.apply(rows, news, upcoming_gw)
-    long = feature_engineering.aggregate_horizon(
+    players = feature_engineering.aggregate_horizon(
         train_model.predict_points(model_bundle, rows, flag_counts))
     xp = {int(r.player_id): {int(k): float(v) for k, v in (r.xp_by_gw or {}).items()}
-          for r in long.itertuples()}
+          for r in players.itertuples()}
+    free_hits = (chip_planner.free_hit_squads(players, xp, outlook["gameweeks"], outlook["budget"])
+                 if "freehit" in outlook["held"] else {})
+    return {**outlook, "players": players, "xp": xp, "free_hits": free_hits}
 
+
+def _placer(chips: dict, blocked: set = frozenset()):
+    """Where the held chips go for any set of planned weeks (chip_planner.placer)."""
+    return chip_planner.placer(chips["players"], chips["xp"], chips["gameweeks"], chips["held"],
+                               chips["budget"], blocked=blocked, free_hits=chips["free_hits"])
+
+
+def _chip_plan(bootstrap, fixtures, upcoming_gw, d, locked: dict = None) -> dict | None:
+    """Every chip you hold placed in its best week up to its deadline, with and
+    without a Wildcard now (data_engine/chip_planner.py)."""
+    chips = d["chips"]
+    if not chips:
+        return None
+    gameweeks = chips["gameweeks"]
     scenarios = {"free": {"label": "Without the Wildcard", "weeks": d["plan"]["weeks"]}}
     if locked:
         scenarios = {"free": {"label": f"Your {CHIP_NAMES.get(locked['chip'], locked['chip'])} team",
@@ -904,13 +960,10 @@ def _chip_plan(model_bundle, flag_counts, bootstrap, history_df, histories, fixt
     n_teams = len(bootstrap["teams"])
     fixtures_by_gw = {gw: {"doubles": sum(1 for n in counts.get(gw, {}).values() if n >= 2),
                            "blanks": n_teams - len(counts.get(gw, {}))} for gw in gameweeks}
-    # A Free Hit spends what your squad sells for, not its market value.
-    sells = [team_state.sell_prices.get(p) for p in team_state.squad]
-    value = sum(sells) if sells and None not in sells else team_state.squad_value
-    out = chip_planner.plan(long, xp, gameweeks, held, scenarios,
-                            budget=value + team_state.bank,
-                            fixtures_by_gw=fixtures_by_gw)
-    out["deadline_gw"] = deadline
+    out = chip_planner.plan(chips["players"], chips["xp"], gameweeks, chips["held"], scenarios,
+                            budget=chips["budget"], fixtures_by_gw=fixtures_by_gw,
+                            free_hits=chips["free_hits"])
+    out["deadline_gw"] = chips["deadline"]
     return out
 
 
@@ -1051,7 +1104,7 @@ def _plan_locked(predictions_df, team_state, upcoming_gw, locked: dict):
     return result, plan, check
 
 
-def _plan_from_team(predictions_df, team_state, upcoming_gw):
+def _plan_from_team(predictions_df, team_state, upcoming_gw, chips: dict = None):
     """Runs the weekly decision procedure (data_engine/planner.py — the same
     code the season simulator measures) and returns (result, plan), where
     result has the shape optimize_squad() returns, so everything downstream
@@ -1059,13 +1112,24 @@ def _plan_from_team(predictions_df, team_state, upcoming_gw):
 
     The shipped recommendation spends free transfers only; a hit is surfaced
     as advice when its extra moves out-earn their cost over the horizon.
+
+    chips: _chip_projections, to plan the transfers and the chips together.
     """
     xp_by_gw = {
         int(row["player_id"]): {int(k): float(v) for k, v in (row["xp_by_gw"] or {}).items()}
         for _, row in predictions_df.iterrows()
     }
     gameweeks = [upcoming_gw + i for i in range(config.HORIZON_GWS)]
-    decision = planner.plan_week(predictions_df, team_state, xp_by_gw, gameweeks)
+
+    def solve(placed):
+        return planner.plan_week(predictions_df, team_state, xp_by_gw, gameweeks, chips=placed)
+
+    if chips:
+        decision = planner.plan_around_chips(solve, _placer(chips))
+        logger.info("Planned around the chips (%d replans): %s", decision["replans"],
+                    ", ".join(f"{p['chip']} GW{p['gameweek']}" for p in decision["placed"]) or "none")
+    else:
+        decision = solve(None)
     return decision["result"], decision["plan"]
 
 

@@ -121,16 +121,51 @@ def assign(weeks: list, chips: list, blocked: set = frozenset()) -> list:
             for c, gw in zip(best_chips, best)]
 
 
+def _value_weeks(planned_weeks: list, gameweeks: list, xp_by_gw: dict, pos: dict,
+                 fh: dict) -> tuple:
+    """(each week's value per chip, the last week the plan covers). Past it,
+    the last squad held is frozen."""
+    planned = {w["gameweek"]: w["squad_ids"] for w in planned_weeks}
+    firm_through = max(planned) if planned else gameweeks[0]
+    squad, weeks = None, []
+    for gw in gameweeks:
+        squad = planned.get(gw, squad)
+        if squad is None:
+            continue
+        xp_gw = {p: float((xp_by_gw.get(p) or {}).get(gw, 0.0)) for p in squad}
+        weeks.append(_week_values(gw, squad, xp_gw, pos, fh.get(gw)))
+    return weeks, firm_through
+
+
+def placer(players: pd.DataFrame, xp_by_gw: dict, gameweeks: list, chips: list,
+           budget: int, blocked: set = frozenset(), free_hits: dict = None):
+    """place(weeks) for planner.plan_around_chips: where the chips go, given
+    the squads in those weeks. The Free Hit's squads don't depend on yours, so
+    they're solved once here (or passed in) and not on every replan."""
+    pos = players.set_index("player_id")["element_type"].astype(int).to_dict()
+    if free_hits is None:
+        free_hits = free_hit_squads(players, xp_by_gw, gameweeks, budget) if "freehit" in chips else {}
+    fh = {gw: r["points"] if r else None for gw, r in free_hits.items()}
+
+    def place(weeks: list) -> list:
+        valued, _ = _value_weeks(weeks, gameweeks, xp_by_gw, pos, fh)
+        return assign(valued, chips, blocked)
+    return place
+
+
 def plan(players: pd.DataFrame, xp_by_gw: dict, gameweeks: list, chips: list,
-         scenarios: dict, budget: int, fixtures_by_gw: dict = None, names: dict = None) -> dict:
+         scenarios: dict, budget: int, fixtures_by_gw: dict = None, names: dict = None,
+         free_hits: dict = None) -> dict:
     """scenarios: {key: {"label", "weeks": [{gameweek, squad_ids}], "blocked": {gw}}}
     — the squads you'd hold week by week under each choice (with or without a
     Wildcard now). Returns the chip plan for the dashboard, with the Free Hit
     squad for the coming week ("free_hit") so it can be played, not just
-    priced."""
+    priced. free_hits: free_hit_squads' answer, if it's already been solved."""
     pos = players.set_index("player_id")["element_type"].astype(int).to_dict()
     names = names or players.set_index("player_id")["web_name"].to_dict()
-    squads = free_hit_squads(players, xp_by_gw, gameweeks, budget) if "freehit" in chips else {}
+    squads = free_hits
+    if squads is None:
+        squads = free_hit_squads(players, xp_by_gw, gameweeks, budget) if "freehit" in chips else {}
     fh = {gw: r["points"] if r else None for gw, r in squads.items()}
     fixtures_by_gw = fixtures_by_gw or {}
 
@@ -138,20 +173,11 @@ def plan(players: pd.DataFrame, xp_by_gw: dict, gameweeks: list, chips: list,
     out = {"gameweeks": gameweeks, "chips": [c for c in chips if c in PLANNED], "scenarios": [],
            "free_hit": {**first, "gameweek": gameweeks[0]} if first else None}
     for key, sc in scenarios.items():
-        planned = {w["gameweek"]: w["squad_ids"] for w in sc["weeks"]}
-        firm_through = max(planned) if planned else gameweeks[0]
-        squad = None
-        weeks = []
-        for gw in gameweeks:
-            squad = planned.get(gw, squad)
-            if squad is None:
-                continue
-            xp_gw = {p: float((xp_by_gw.get(p) or {}).get(gw, 0.0)) for p in squad}
-            w = _week_values(gw, squad, xp_gw, pos, fh.get(gw))
+        weeks, firm_through = _value_weeks(sc["weeks"], gameweeks, xp_by_gw, pos, fh)
+        for w in weeks:
             w["3xc_player"] = names.get(w["3xc_player"]) if w["3xc_player"] else None
-            w["firm"] = gw <= firm_through
-            w["fixtures"] = fixtures_by_gw.get(gw)
-            weeks.append(w)
+            w["firm"] = w["gameweek"] <= firm_through
+            w["fixtures"] = fixtures_by_gw.get(w["gameweek"])
         placed = assign(weeks, chips, sc.get("blocked", set()))
         by_gw = {w["gameweek"]: w for w in weeks}
         for p in placed:
