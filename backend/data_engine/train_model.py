@@ -587,8 +587,9 @@ def predict_points(bundle: dict, prediction_df: pd.DataFrame, flag_counts: dict 
     Availability handling: FPL's own chance_of_playing percentage now scales
     the PLAY PROBABILITY (the correct place for it in a decomposed model)
     rather than crudely multiplying final points. Hard status flags
-    (injured/suspended/unavailable) still floor the prediction, and repeat
-    fitness-flag history (injury_log) applies its caution multiplier on top.
+    (injured/suspended/unavailable) still floor the prediction. Repeat
+    fitness-flag history (injury_log) can apply a multiplier on top, but it's
+    off: config.REPEAT_FLAG_DAMPEN_FACTOR.
     A start_floor column (team_news.apply, from an "expected to start" call)
     is a minimum on P(60+) for its rows.
     """

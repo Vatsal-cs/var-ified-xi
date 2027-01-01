@@ -583,13 +583,19 @@ MIN_ROWS_PER_POSITION = 400
 # ---------------------------------------------------------------------------
 # Injury/availability dampening
 # ---------------------------------------------------------------------------
-# A player flagged as fitness-doubtful this many times or more (even if
-# currently marked "available") gets an extra caution multiplier applied
-# at PREDICTION time only — never used as a trained model feature, since
-# we don't have this history retroactively for past gameweeks and adding
-# it as a feature would create a train/predict distribution mismatch.
+# A cut for players flagged as fitness-doubtful on this many days or more
+# (injury_log.py), applied at prediction time only. OFF since January 2027: a
+# factor of 1 changes nothing.
+#
+# It was 0.85 from July 2026 and was never in a backtest. It counted days, not
+# injuries, so one knock that lasted three days cost a player 15% for the rest
+# of the season: 205 of 483 available players by GW19. Checked on the live
+# projections for GW10-18 (research/2027-01-repeat-flags): players with the cut
+# were projected 2.69 and scored 3.29 (569 player-weeks). Without it they'd
+# have been projected 3.17. Those with three or more separate injuries were
+# under-projected too, so counting injuries properly is no reason to keep it.
 REPEAT_FLAG_THRESHOLD = 3
-REPEAT_FLAG_DAMPEN_FACTOR = 0.85
+REPEAT_FLAG_DAMPEN_FACTOR = 1.0
 
 # Availability in the weeks AFTER next for injured and suspended players
 # (data_engine/horizon_availability.py): FPL's return dates where the news
