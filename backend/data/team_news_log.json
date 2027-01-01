@@ -1,188 +1,5 @@
 [
  {
-  "gameweek": 8,
-  "fetched_at": "2026-10-23T14:16:24.770137+00:00",
-  "model": "gemini-3.5-flash-lite",
-  "items": [
-   {
-    "player_id": 1,
-    "name": "David Raya Mart\u00edn",
-    "club": "Arsenal",
-    "status": "no_news",
-    "start_chance": 100,
-    "reason": "No relevant news found in headlines.",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 8,
-    "name": "Riccardo Calafiori",
-    "club": "Arsenal",
-    "status": "no_news",
-    "start_chance": 100,
-    "reason": "No relevant news found in headlines.",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 31,
-    "name": "Ezri Konsa Ngoyo",
-    "club": "Arsenal",
-    "status": "no_news",
-    "start_chance": 100,
-    "reason": "No relevant news found in headlines.",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 106,
-    "name": "Igor Thiago Nascimento Rodrigues",
-    "club": "Brentford",
-    "status": "no_news",
-    "start_chance": 100,
-    "reason": "No relevant news found in headlines.",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 109,
-    "name": "Bart Verbruggen",
-    "club": "Brighton",
-    "status": "no_news",
-    "start_chance": 100,
-    "reason": "No relevant news found in headlines.",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 40,
-    "name": "Morgan Rogers",
-    "club": "Chelsea",
-    "status": "no_news",
-    "start_chance": null,
-    "reason": "No news in the provided headlines.",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 249,
-    "name": "Thierno Barry",
-    "club": "Everton",
-    "status": "no_news",
-    "start_chance": null,
-    "reason": "No news in the provided headlines.",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 397,
-    "name": "Antoine Semenyo",
-    "club": "Man City",
-    "status": "out",
-    "start_chance": 0,
-    "reason": "Out according to Manchester City injury update return dates.",
-    "source_url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUjhyRWlyX2Q3Rl9kNGJjaGZRMVVWblVBRFZSM2k0SDNsVzZyamQyMDJDekRHbUhGOURsNk9qMnNNYVEtRWpOZ1NQdjNfX0VoZVlITDZOZnVpVlB3Y1V6Y1laUGtRbW55OTY4RTZmSGg1ODhxT1o1NnlXdFdwVXRKWHNjdERDZjdwWXFHb2hVbG5UTnpRdmdnN0hObGgwbTNKemxueGI1c1BNUWhZUVBVeERublpKTC1ycWRyeQ?oc=5",
-    "source_date": "2026-10-22",
-    "source_title": "Man City injury update: Semenyo, Nunes, O'Reilly latest return dates - London Evening Standard"
-   },
-   {
-    "player_id": 399,
-    "name": "Rayan Cherki",
-    "club": "Man City",
-    "status": "no_news",
-    "start_chance": null,
-    "reason": "Discussed by Maresca regarding his position, but no injury or fitness status given.",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 411,
-    "name": "Erling Haaland",
-    "club": "Man City",
-    "status": "expected_to_start",
-    "start_chance": 100,
-    "reason": "Enzo Maresca confirms Erling Haaland is 100 per cent available for Villa trip.",
-    "source_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPamtuOHBqejVRWWx5Q1ZwbHppdEJ6eWVCeEtHSmZDaWNlM0hiOF9zdVlvQzN6UHd2M0w3SklBYW5pNnlZUTAzR01wa09CbHBfOFZoaXl5MWRhZ3VuN1h1MW11Z21SWjE3Q3M3eGlBMFZ3N0VYQS02WGNhbTFIOEJJa2RwM09ndFNrT1pzZkhDc2JTYnlURmJEMzJ1VUJWUQ?oc=5",
-    "source_date": "2026-10-22",
-    "source_title": "Maresca says Haaland is 100% available for Villa trip - Manchester City FC"
-   },
-   {
-    "player_id": 453,
-    "name": "Harvey Barnes",
-    "club": "Newcastle",
-    "status": "no_news",
-    "start_chance": null,
-    "reason": "None",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 447,
-    "name": "Sven Botman",
-    "club": "Newcastle",
-    "status": "no_news",
-    "start_chance": null,
-    "reason": "None",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 472,
-    "name": "Murillo Costa dos Santos",
-    "club": "Nott'm Forest",
-    "status": "no_news",
-    "start_chance": null,
-    "reason": "None",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 403,
-    "name": "S\u00e1vio Moreira de Oliveira",
-    "club": "Spurs",
-    "status": "no_news",
-    "start_chance": null,
-    "reason": "None",
-    "source_url": null,
-    "source_date": null,
-    "source_title": null
-   },
-   {
-    "player_id": 544,
-    "name": "Granit Xhaka",
-    "club": "Sunderland",
-    "status": "expected_to_start",
-    "start_chance": 100,
-    "reason": "Started in the midweek fixture against Lech Poznan.",
-    "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObVNNblpUQlh5U3pTSzVSWnF4cEwxaTZVTGRwcXRqeVZRNjEzUEg3OXNEejN2YkFUM1ZtMG9mb2RhNnV2dlpXV0dIX1ZkcTU1NXZBQXI2RXdUU3NuVUJuMGdvT1duSzZpMnJrTUpDMDBJVXk5dDcwWGg4aFppVXJhOThnMTFTbDBqX2xDcExPbDg0cFlhWHNUVXlNYUEtV2NC?oc=5",
-    "source_date": "2026-10-22",
-    "source_title": "Mukiele and Xhaka both start as Le Bris makes six Sunderland changes for Lech Poznan - The Northern Echo"
-   },
-   {
-    "player_id": 533,
-    "name": "Nordi Mukiele",
-    "club": "Sunderland",
-    "status": "expected_to_start",
-    "start_chance": 100,
-    "reason": "Started in the midweek fixture against Lech Poznan.",
-    "source_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObVNNblpUQlh5U3pTSzVSWnF4cEwxaTZVTGRwcXRqeVZRNjEzUEg3OXNEejN2YkFUM1ZtMG9mb2RhNnV2dlpXV0dIX1ZkcTU1NXZBQXI2RXdUU3NuVUJuMGdvT1duSzZpMnJrTUpDMDBJVXk5dDcwWGg4aFppVXJhOThnMTFTbDBqX2xDcExPbDg0cFlhWHNUVXlNYUEtV2NC?oc=5",
-    "source_date": "2026-10-22",
-    "source_title": "Mukiele and Xhaka both start as Le Bris makes six Sunderland changes for Lech Poznan - The Northern Echo"
-   }
-  ]
- },
- {
   "gameweek": 9,
   "fetched_at": "2026-10-30T07:02:24.190589+00:00",
   "model": "gemini-3.5-flash-lite",
@@ -11121,6 +10938,333 @@
     "status": "no_news",
     "start_chance": null,
     "reason": "No recent team news or injury updates found in the headlines.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "O'Nien",
+    "source_title": null
+   }
+  ]
+ },
+ {
+  "gameweek": 19,
+  "fetched_at": "2027-01-01T01:58:15.673852+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "items": [
+   {
+    "player_id": 1,
+    "name": "David Raya Mart\u00edn",
+    "club": "Arsenal",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "Mentioned in articles without any fitness issues or rotation risk.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Raya",
+    "source_title": null
+   },
+   {
+    "player_id": 4,
+    "name": "Gabriel dos Santos Magalh\u00e3es",
+    "club": "Arsenal",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "Mentioned in context of 2026 minutes and match reports without injury.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Gabriel",
+    "source_title": null
+   },
+   {
+    "player_id": 79,
+    "name": "Francisco Evanilson de Lima Barbosa",
+    "club": "Bournemouth",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "Mentioned returning and scoring without injury concerns.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Evanilson",
+    "source_title": null
+   },
+   {
+    "player_id": 566,
+    "name": "Ant\u00f3nio Jo\u00e3o Pereira de Albuquerque Tava",
+    "club": "Bournemouth",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "Mentioned in past transfer photo headlines without current injury.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Silva",
+    "source_title": null
+   },
+   {
+    "player_id": 60,
+    "name": "James Hill",
+    "club": "Bournemouth",
+    "status": "rotation_risk",
+    "start_chance": 50,
+    "reason": "Faces assessment before Aston Villa visit following a head clash and injury.",
+    "source_url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMzFkQTFtTVlVZmc3WUVLOEprQmJnZ0dRRDJWSHlmMVBIZGhlRC1OSE92UWEtSEZJc0tnR2ZIb0hNX2ZmUnNGdGp4T0V6RzR3S3VicTVjQUJuZlNFQkZLVDNodV9oMmxNaVQ0VldQLTNfQmwyajdGUWJTdFFJTmtLSGpDbzIwMlhtMTB5dHNfVlJWZFVyWEtOOUJNOA?oc=5",
+    "source_date": "2027-01-01",
+    "known_as": "Hill",
+    "source_title": "James Hill faces assessment before Aston Villa visit - Bournemouth Echo",
+    "check": {
+     "read": "rotation_risk",
+     "verdict": "milder",
+     "status": "expected_to_start",
+     "start_chance": 75,
+     "chances": [
+      75,
+      75,
+      75
+     ],
+     "belief": "Manager Marco Rose says Hill needs assessment after a head clash in the last match, but praised his warrior spirit.",
+     "evidence": [
+      {
+       "title": "James Hill faces assessment before Aston Villa visit - Bournemouth Echo",
+       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMzFkQTFtTVlVZmc3WUVLOEprQmJnZ0dRRDJWSHlmMVBIZGhlRC1OSE92UWEtSEZJc0tnR2ZIb0hNX2ZmUnNGdGp4T0V6RzR3S3VicTVjQUJuZlNFQkZLVDNodV9oMmxNaVQ0VldQLTNfQmwyajdGUWJTdFFJTmtLSGpDbzIwMlhtMTB5dHNfVlJWZFVyWEtOOUJNOA?oc=5",
+       "source": "the call's own story",
+       "date": "2027-01-01"
+      },
+      {
+       "title": "FPL notes: Hill injury boost, Tavernier a sub + Kluivert still on pens",
+       "url": "https://www.fantasyfootballscout.co.uk/2026/12/31/fpl-notes-hill-injury-boost-tavernier-a-sub-kluivert-still-on-pens",
+       "source": "fantasyfootballscout.co.uk",
+       "date": "2026-12-31"
+      },
+      {
+       "title": "Bournemouth latest: Hill to be assessed ahead of Villa test",
+       "url": "https://www.skysports.com/football/live-blog/11661/13279286/bournemouth-transfers-latest-news-rumours-and-gossip-live-updates-goals-and-highlights",
+       "source": "skysports.com",
+       "date": "2026-12-31"
+      },
+      {
+       "title": "Bournemouth boss Marco Rose delivers James Hill injury update after nasty head clash in Crystal Palace win",
+       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQOHRDRWwwa2tmTVBfZkFWZk9WR2lTQnpnYU9GeFBYYkdLTmlkLXRBVFRrZjNiMzRSMkgtQzc5Y2txUTJtMEhxSlh2YVM1SWxpbDZiejY5cV9qb2Y0dXNUUW5GV2F4V0I3N2xuRVJkR2VINjNzTXdISlNDV05veWFrYkM0SHMyV19TMnl4QlJ0aTF0RXFfekVfbGc0X1V5M1ZianZGNjBNelZuTWlSbVNOcE54RS1HdTlVR1NtSWp4MVFPVWhpUzhvdTZwX0tTdDh2RnNWLXRWaXlQNHJqTnE2Y19B?oc=5",
+       "source": "Sports Mole",
+       "date": "2026-12-31"
+      },
+      {
+       "title": "Rose calls Hill a 'warrior' after injury - but 'can't say' if he should have seen red",
+       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPemRfTGkxdFk0M0hLbXpIV3lESktZeThZS0J0T0N0bXJvaE1abzBFMlBXOTcxcXVpWkdLN3Y2RXlPYVN3THQ0OWpTYVI2WHZ4M1hMaEljZEc5cU5IX0V4bkVLOGFIRE91NkNNUUE2M3hyZnJGZWticm1NTkMyTUlwM3RXOWpyTXBOLW5BaXI2SUlnM21oVmRpbERMdTZUeWxfbTZNQ3NmRQ?oc=5",
+       "source": "Bournemouth Echo",
+       "date": "2026-12-31"
+      }
+     ],
+     "trail": [
+      {
+       "chance": null,
+       "belief": "",
+       "unsure": "",
+       "move": "gather",
+       "detail": "everything about him",
+       "result": "12 new stories"
+      },
+      {
+       "chance": 75,
+       "belief": "Manager Marco Rose says Hill needs assessment after a head clash, but called him a warrior. Played 90 mins last match.",
+       "unsure": "",
+       "move": "search",
+       "detail": " (player)",
+       "result": "8 new stories"
+      },
+      {
+       "chance": 75,
+       "belief": "Manager Marco Rose says Hill needs assessment after a head clash in the last match, but praised his warrior spirit.",
+       "unsure": "",
+       "move": "decide",
+       "detail": "",
+       "result": ""
+      }
+     ]
+    }
+   },
+   {
+    "player_id": 109,
+    "name": "Bart Verbruggen",
+    "club": "Brighton",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "Featured in form and record-chasing articles without any fitness doubts.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Verbruggen",
+    "source_title": null
+   },
+   {
+    "player_id": 124,
+    "name": "Pascal Gro\u00df",
+    "club": "Brighton",
+    "status": "no_news",
+    "start_chance": 100,
+    "reason": "Mentioned in match analysis without injury reports.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Gro\u00df",
+    "source_title": null
+   },
+   {
+    "player_id": 40,
+    "name": "Morgan Rogers",
+    "club": "Chelsea",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No news regarding fitness or availability for this fixture.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Rogers",
+    "source_title": null
+   },
+   {
+    "player_id": 249,
+    "name": "Thierno Barry",
+    "club": "Everton",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No fitness doubts reported; general mentions without direct team news impact.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Barry",
+    "source_title": null
+   },
+   {
+    "player_id": 290,
+    "name": "Regan Slater",
+    "club": "Hull City",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "Mentioned in post-match reaction without any fitness or availability issue.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Slater",
+    "source_title": null
+   },
+   {
+    "player_id": 366,
+    "name": "Florian Wirtz",
+    "club": "Liverpool",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "Older than his last match: Liverpool team vs Aston Villa confirmed as Bradley Barcola and Florian Wirtz start - NewsB",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Wirtz",
+    "source_title": null
+   },
+   {
+    "player_id": 411,
+    "name": "Erling Haaland",
+    "club": "Man City",
+    "status": "rotation_risk",
+    "start_chance": 50,
+    "reason": "Enzo Maresca hints at an absence from the starting lineup and rest concerns.",
+    "source_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdDZGbGY4ZWw0TEEwbmlhbEJzY2VGYVFZVjBzdW5Xck9SaHVxTU9zYXp6Zjl6NE9KWVNMVlhmRm5CR1NZNFdMVzk1NkppY3ZvRlR0NGc2ellQSFoyWmpwUG5iMHZ4cVJlNTVBMXRjVkZjQkNrX1RQVWVRbEtRZHVzVVFsRFk5QkdJajdweHhqeGJ6cWN2ZWVFektZQTY2d2F6b251V3BLY3dvdmFFNjlSY9IBtgFBVV95cUxQYk5xZ2ZleUtWc1Y5WG9HcXRFZVpwV2hPRm9kWVJ4SmtVOFZZaGxwUkJJUFhZeDE5Rmg3QVl0T2xfbUNNY0p5UC1XeS14cndZMEcweExQQm50YzhxZ1Z4ZTZLaXpDakNNc0p1b2tYY2hUa3NSU2FocXNZN1pJcGJHaWlmaUZBWkpMMVJ4WGdWaUFmUHpkdnNaSzg0a0lTRTZLblhheVJXVVFxZmM2TWVpdFhPNUNWUQ?oc=5",
+    "source_date": "2026-12-30",
+    "known_as": "Haaland",
+    "source_title": "Enzo Maresca drops Erling Haaland hint amid Man City rest concerns - Manchester Evening News",
+    "check": {
+     "read": "rotation_risk",
+     "verdict": "milder",
+     "status": "expected_to_start",
+     "start_chance": 85,
+     "chances": [
+      85,
+      85,
+      85
+     ],
+     "belief": "Regular starter with no injury. Manager made general rest comments previously, but Haaland played 90 mins last match and is fully fit.",
+     "evidence": [
+      {
+       "title": "Enzo Maresca drops Erling Haaland hint amid Man City rest concerns - Manchester Evening News",
+       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdDZGbGY4ZWw0TEEwbmlhbEJzY2VGYVFZVjBzdW5Xck9SaHVxTU9zYXp6Zjl6NE9KWVNMVlhmRm5CR1NZNFdMVzk1NkppY3ZvRlR0NGc2ellQSFoyWmpwUG5iMHZ4cVJlNTVBMXRjVkZjQkNrX1RQVWVRbEtRZHVzVVFsRFk5QkdJajdweHhqeGJ6cWN2ZWVFektZQTY2d2F6b251V3BLY3dvdmFFNjlSY9IBtgFBVV95cUxQYk5xZ2ZleUtWc1Y5WG9HcXRFZVpwV2hPRm9kWVJ4SmtVOFZZaGxwUkJJUFhZeDE5Rmg3QVl0T2xfbUNNY0p5UC1XeS14cndZMEcweExQQm50YzhxZ1Z4ZTZLaXpDakNNc0p1b2tYY2hUa3NSU2FocXNZN1pJcGJHaWlmaUZBWkpMMVJ4WGdWaUFmUHpkdnNaSzg0a0lTRTZLblhheVJXVVFxZmM2TWVpdFhPNUNWUQ?oc=5",
+       "source": "the call's own story",
+       "date": "2026-12-30"
+      },
+      {
+       "title": "Erling Haaland Absence from Man City Starting Line-Up Incoming Insists Enzo Maresca",
+       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdUlYcUtRcmRIX0lUSUdxTHNzWnJFd3lKcy1jY2w3ZmQ1UHdIN0dyTGUzRXJIUHQ1a0NiSW15dGh4d2N2b0Z1bWcwTHFySVFiZXNzTjlqMTFyYkpwVEdvc01EVEdJUW5YaThWS0pLMDBnV0JXWFFlRHA4UkYyUWhIM2tTTmsxV0JpUFFxcm9wWEY?oc=5",
+       "source": "Yahoo Sports",
+       "date": "2026-12-30"
+      },
+      {
+       "title": "Man City reveal Erling Haaland latest after Enzo Maresca update",
+       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVHdtNzYzb0RUTkgxcXB3QjQydEFwU3hDNlhjUDdjaHFib2hrSC16R0ZCOHU2NERvX0U0aXVHdDdPUUlSVnFEWjl4aEFVNVhrdkl5TWxvRG5rV1NaRlJJNFFxekhVeXdvU0ZxcERycXU2UzlOd3FtTDNXZHpUT1NOTTR5UHl3S0szRjE2ZHhwX0F1cGVT?oc=5",
+       "source": "London Evening Standard",
+       "date": "2026-12-30"
+      }
+     ],
+     "trail": [
+      {
+       "chance": null,
+       "belief": "",
+       "unsure": "",
+       "move": "gather",
+       "detail": "everything about him",
+       "result": "12 new stories"
+      },
+      {
+       "chance": 85,
+       "belief": "Regular starter with no official injury. Manager hints about rest and rotation, but he has started every recent match.",
+       "unsure": "",
+       "move": "search",
+       "detail": " (player)",
+       "result": "8 new stories"
+      },
+      {
+       "chance": 85,
+       "belief": "Regular starter with no injury. Manager made general rest comments previously, but Haaland played 90 mins last match and is fully fit.",
+       "unsure": "",
+       "move": "decide",
+       "detail": "",
+       "result": ""
+      }
+     ]
+    }
+   },
+   {
+    "player_id": 453,
+    "name": "Harvey Barnes",
+    "club": "Newcastle",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "The headline doesn't say he'll start: Barnes hits 8 in 8 games but Newcastle concede twice in 13 minutes to draw with Forest - \u61c2",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Barnes",
+    "source_title": null
+   },
+   {
+    "player_id": 533,
+    "name": "Nordi Mukiele",
+    "club": "Sunderland",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No relevant news found in headlines.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Mukiele",
+    "source_title": null
+   },
+   {
+    "player_id": 534,
+    "name": "Trai Hume",
+    "club": "Sunderland",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No relevant news found in headlines.",
+    "source_url": null,
+    "source_date": null,
+    "known_as": "Hume",
+    "source_title": null
+   },
+   {
+    "player_id": 539,
+    "name": "Luke O'Nien",
+    "club": "Sunderland",
+    "status": "no_news",
+    "start_chance": null,
+    "reason": "No relevant news found in headlines.",
     "source_url": null,
     "source_date": null,
     "known_as": "O'Nien",
