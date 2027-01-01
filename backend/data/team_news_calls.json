@@ -1365,91 +1365,98 @@
    "name": "David Raya Martín",
    "club": "Arsenal",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 100,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "4": {
    "name": "Gabriel dos Santos Magalhães",
    "club": "Arsenal",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 100,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "79": {
    "name": "Francisco Evanilson de Lima Barbosa",
    "club": "Bournemouth",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 100,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "566": {
    "name": "António João Pereira de Albuquerque Tava",
    "club": "Bournemouth",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 100,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "60": {
    "name": "James Hill",
    "club": "Bournemouth",
-   "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "status": "rotation_risk",
+   "chance": 50,
+   "at": "2027-01-01T16:37:15.294636+00:00",
+   "read": "rotation_risk",
+   "agent": {
+    "verdict": "milder",
+    "status": "expected_to_start",
+    "start_chance": 75,
+    "belief": "Manager Marco Rose called Hill a warrior after his head clash and is assessing him ahead of the Aston Villa match."
+   }
   },
   "109": {
    "name": "Bart Verbruggen",
    "club": "Brighton",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 100,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "124": {
    "name": "Pascal Groß",
    "club": "Brighton",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 100,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "40": {
    "name": "Morgan Rogers",
    "club": "Chelsea",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 50,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "249": {
    "name": "Thierno Barry",
    "club": "Everton",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 50,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "290": {
    "name": "Regan Slater",
    "club": "Hull City",
    "status": "no_news",
-   "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "chance": 50,
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "366": {
    "name": "Florian Wirtz",
    "club": "Liverpool",
    "status": "no_news",
    "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "411": {
    "name": "Erling Haaland",
    "club": "Man City",
    "status": "rotation_risk",
    "chance": 50,
-   "at": "2027-01-01T13:37:43.331774+00:00",
+   "at": "2027-01-01T16:37:15.294636+00:00",
    "read": "rotation_risk",
    "agent": {
     "verdict": "milder",
     "status": "expected_to_start",
-    "start_chance": 85,
-    "belief": "Haaland played 90 minutes on 29 Dec. Recent stories are about Beckham gifts, and Maresca's earlier rotation hint has no new updates. Regular starter."
+    "start_chance": 79,
+    "belief": "Manager Enzo Maresca hinted at squad rotation given fixture congestion, but Haaland has no injury flag and started every recent game."
    }
   },
   "453": {
@@ -1457,28 +1464,28 @@
    "club": "Newcastle",
    "status": "no_news",
    "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "533": {
    "name": "Nordi Mukiele",
    "club": "Sunderland",
    "status": "no_news",
    "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "534": {
    "name": "Trai Hume",
    "club": "Sunderland",
    "status": "no_news",
    "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "at": "2027-01-01T16:37:15.294636+00:00"
   },
   "539": {
    "name": "Luke O'Nien",
    "club": "Sunderland",
    "status": "no_news",
    "chance": null,
-   "at": "2027-01-01T13:37:43.331774+00:00"
+   "at": "2027-01-01T16:37:15.294636+00:00"
   }
  }
 }
