@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd
 
-from data_engine import chip_planner, entry_data, planner, transfer_optimizer
+from data_engine import chip_planner, chip_sim, entry_data, planner, transfer_optimizer
 
 GWS = [19, 20]
 STARTER, SPARE = 90, 91             # two signings: only one free transfer
@@ -131,6 +131,47 @@ class PlanningAround(unittest.TestCase):
         planner.plan_around_chips(
             solve, lambda weeks: [{"chip": "3xc", "gameweek": len(calls), "value": 1.0}])
         self.assertEqual(len(calls), 1 + planner.CHIP_REPLANS)
+
+
+class AChipMustStandOut(unittest.TestCase):
+    """chip_planner.assign's bar: clearly above a normal week, or expiring."""
+
+    def _weeks(self, values, chip="bboost"):
+        return [{"gameweek": 20 + k, chip: v} for k, v in enumerate(values)]
+
+    def _played(self, values, bar=1.5):
+        return chip_planner.assign(self._weeks(values), ["bboost"], bar=bar)[0]["gameweek"]
+
+    def test_a_slightly_better_week_is_not_enough(self):
+        values = [12, 10, 10, 10, 9]
+        self.assertEqual(self._played(values, bar=None), 20)
+        self.assertEqual(self._played(values), 24)                # saved to its last week
+
+    def test_a_clearly_better_week_is(self):
+        self.assertEqual(self._played([10, 10, 16, 10, 9]), 22)
+
+    def test_the_last_week_is_use_it_or_lose_it(self):
+        self.assertEqual(self._played([10]), 20)
+
+    def test_every_chip_still_gets_a_week(self):
+        weeks = [{"gameweek": g, "3xc": 7.0, "bboost": 10.0, "freehit": 5.0} for g in range(20, 30)]
+        placed = chip_planner.assign(weeks, ["3xc", "bboost", "freehit"], bar=1.5)
+        self.assertEqual(sorted(p["gameweek"] for p in placed), [27, 28, 29])
+
+
+class TheCalendarIsHidden(unittest.TestCase):
+    def test_only_later_doubles_and_blanks_go(self):
+        players = pd.DataFrame({"player_id": [1, 2], "team": [7, 8]})
+        #            club 7 doubles in 21 and 29 and blanks in 30; club 8 plays once a week
+        matches = {(c, g): 1 for c in (7, 8) for g in range(20, 31)}
+        matches[7, 21] = matches[7, 29] = 2
+        del matches[7, 30]
+        xp = {1: {g: 4.0 * matches.get((7, g), 0) for g in range(20, 30)},
+              2: {g: 3.0 for g in range(20, 31)}}
+        seen = chip_sim.hide_calendar(xp, players, matches, 20, 30, visible=4)
+        self.assertEqual(seen[1][21], 8.0)                        # near enough to be known
+        self.assertEqual((seen[1][29], seen[1][30]), (4.0, 4.0))
+        self.assertEqual(seen[2], xp[2])
 
 
 if __name__ == "__main__":

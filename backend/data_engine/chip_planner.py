@@ -27,6 +27,7 @@ Two honest limits, shown on the dashboard rather than hidden:
 
 import itertools
 import logging
+import statistics
 
 import pandas as pd
 
@@ -102,18 +103,31 @@ def free_hit_points(players: pd.DataFrame, xp_by_gw: dict, gameweeks: list, budg
             for gw, r in free_hit_squads(players, xp_by_gw, gameweeks, budget).items()}
 
 
-def assign(weeks: list, chips: list, blocked: set = frozenset()) -> list:
+def assign(weeks: list, chips: list, blocked: set = frozenset(), bar: float = None) -> list:
     """Best placement of the chips in different weeks: every placement tried
     (a handful of chips over at most ~19 weeks is a few thousand). With fewer
     weeks left than chips, the best of them fill the weeks there are; the
-    rest can't be played before their deadline."""
+    rest can't be played before their deadline.
+
+    bar: a chip may only go in a week worth at least this many times its normal
+    week (the median over the weeks left), or in the last weeks before the
+    deadline, one per chip held, where it's used or lost. None allows any week."""
     chips = [c for c in chips if c in PLANNED]
     gws = [w["gameweek"] for w in weeks if w["gameweek"] not in blocked]
     val = {(w["gameweek"], c): (w.get(c) or 0.0) for w in weeks for c in chips}
     n = min(len(chips), len(gws))
+    if bar and gws:
+        last = set(sorted(gws)[-len(chips):]) if chips else set()
+        normal = {c: statistics.median(val[(g, c)] for g in gws) for c in chips}
+        allowed = {(g, c) for g in gws for c in chips
+                   if g in last or val[(g, c)] >= bar * normal[c]}
+    else:
+        allowed = set(val)
     best, best_chips, best_total = (), (), -1.0
     for playing in itertools.combinations(chips, n):
         for combo in itertools.permutations(gws, n):
+            if not allowed.issuperset(zip(combo, playing)):
+                continue
             total = sum(val[(gw, c)] for gw, c in zip(combo, playing))
             if total > best_total:
                 best, best_chips, best_total = combo, playing, total
@@ -138,7 +152,8 @@ def _value_weeks(planned_weeks: list, gameweeks: list, xp_by_gw: dict, pos: dict
 
 
 def placer(players: pd.DataFrame, xp_by_gw: dict, gameweeks: list, chips: list,
-           budget: int, blocked: set = frozenset(), free_hits: dict = None):
+           budget: int, blocked: set = frozenset(), free_hits: dict = None,
+           bar: float = None):
     """place(weeks) for planner.plan_around_chips: where the chips go, given
     the squads in those weeks. The Free Hit's squads don't depend on yours, so
     they're solved once here (or passed in) and not on every replan."""
@@ -149,7 +164,7 @@ def placer(players: pd.DataFrame, xp_by_gw: dict, gameweeks: list, chips: list,
 
     def place(weeks: list) -> list:
         valued, _ = _value_weeks(weeks, gameweeks, xp_by_gw, pos, fh)
-        return assign(valued, chips, blocked)
+        return assign(valued, chips, blocked, bar or config.CHIP_BAR)
     return place
 
 
@@ -178,7 +193,7 @@ def plan(players: pd.DataFrame, xp_by_gw: dict, gameweeks: list, chips: list,
             w["3xc_player"] = names.get(w["3xc_player"]) if w["3xc_player"] else None
             w["firm"] = w["gameweek"] <= firm_through
             w["fixtures"] = fixtures_by_gw.get(w["gameweek"])
-        placed = assign(weeks, chips, sc.get("blocked", set()))
+        placed = assign(weeks, chips, sc.get("blocked", set()), config.CHIP_BAR)
         by_gw = {w["gameweek"]: w for w in weeks}
         for p in placed:
             w = by_gw[p["gameweek"]]

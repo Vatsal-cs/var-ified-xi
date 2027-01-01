@@ -167,6 +167,11 @@ class Policy:
     # transfers first, then the chips placed on those squads. "with": both
     # planned together (planner.plan_around_chips). None plays no chips.
     chips: str = None
+    # How many weeks ahead the chip planner can see doubles and blanks
+    # (chip_sim.hide_calendar). None shows it the whole season's.
+    chip_calendar: int = None
+    # chip_planner.assign's bar: a chip's week must clearly beat a normal one.
+    chip_bar: float = None
 
 
 POLICIES = {
@@ -190,6 +195,15 @@ POLICIES = {
         production=True,
         chips="with",
     ),
+    **{f"{base}_cal{suffix}": Policy(
+        name=f"{base}_cal{suffix}",
+        description=f"{base}, later doubles and blanks hidden until 4 weeks ahead{extra} "
+                    "(research/2027-01-chip-bar)",
+        production=True, chips=order, chip_calendar=4, chip_bar=bar)
+       for base, order in (("production_chips", "after"), ("production_plan_chips", "with"))
+       for suffix, bar, extra in (
+           ("", None, ""),
+           ("_bar", 1.5, ", a chip only in a week worth 1.5 normal ones or before it expires"))},
     "production_e4": Policy(
         name="production_e4",
         description="the shipping procedure, with return dates and return curves for "
@@ -865,6 +879,7 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
     view_rules = sorted({p.horizon_availability for p in policies}
                         | {c.horizon_availability for _, c in branches})
     ledger = chip_sim.ChipLedger(rounds, chip_sim.fixture_counts(season_df)) if chips else None
+    matches = chip_sim.club_matches(season_df)
     new_half = {gws[0] for gws in chip_sim.halves(rounds)}      # when a fresh set of chips arrives
 
     for gw in rounds:
@@ -909,25 +924,29 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
         # Projections out to this half's chip deadline, and the best one-week
         # squad each week: shared, because neither depends on the squad held.
         @functools.lru_cache(maxsize=None)
-        def chip_projections(rule):
+        def chip_projections(rule, calendar):
             horizon = chip_sim.deadline_for(gw, last_gw) - gw + 1
             long = build_horizon_predictions(bundle, history, season_df, gw, horizon,
                                              legacy_prices=legacy_prices, horizon_rule=rule)
             xp = chip_sim.xp_by_gw(long)
-            return chip_sim.players_at(season_df, gw, xp), xp, list(range(gw, gw + horizon))
+            who = chip_sim.players_at(season_df, gw, xp)
+            if calendar is not None:
+                xp = chip_sim.hide_calendar(xp, who, matches, gw, gw + horizon - 1, calendar)
+            return who, xp, list(range(gw, gw + horizon))
 
         @functools.lru_cache(maxsize=None)
-        def free_hits(rule, budget):
-            return chip_planner.free_hit_squads(*chip_projections(rule), budget)
+        def free_hits(rule, calendar, budget):
+            return chip_planner.free_hit_squads(*chip_projections(rule, calendar), budget)
 
         def chip_placer(st, pol):
             if not pol.chips or not st.chips_held or gw < chip_sim.FIRST_CHIP_GW:
                 return None
             budget = sum(st.sell_prices(prices).values()) + st.bank
             return chip_planner.placer(
-                *chip_projections(pol.horizon_availability), st.chips_held, budget,
-                free_hits=(free_hits(pol.horizon_availability, budget)
-                           if "freehit" in st.chips_held else {}))
+                *chip_projections(pol.horizon_availability, pol.chip_calendar), st.chips_held, budget,
+                free_hits=(free_hits(pol.horizon_availability, pol.chip_calendar, budget)
+                           if "freehit" in st.chips_held else {}),
+                bar=pol.chip_bar)
 
         def decide(st, pol, avail):
             key = _decision_key(pol, st, avail)
@@ -1010,7 +1029,7 @@ def simulate(season_df: pd.DataFrame, policies: list, prior_seasons_df=None,
             chip_points = 0
             if chip:
                 half = 0 if gw <= chip_sim.FIRST_HALF_DEADLINE else 1
-                fh = (free_hits(policy.horizon_availability, chip_budget).get(gw)
+                fh = (free_hits(policy.horizon_availability, policy.chip_calendar, chip_budget).get(gw)
                       if chip == "freehit" else None)
                 ids = list(dict.fromkeys(list(state.squad) + (fh["squad_ids"] if fh else [])))
                 chip_points = chip_sim.realised_gains(

@@ -638,6 +638,11 @@ BENCH_WEIGHT = 0.12
 # bench counting in full. Off until it passes its test
 # (research/2027-01-chip-aware-plan).
 PLAN_AROUND_CHIPS = False
+# Play a chip only in a week worth at least this many times a normal one, or
+# when it would otherwise expire (chip_planner.assign). None plays it in the
+# best-looking week, however little that stands out. Off until it passes its
+# test (research/2027-01-chip-bar).
+CHIP_BAR = None
 CAPTAIN_MULTIPLIER = 1.0  # extra points added on top of base (captain scores 2x total)
 
 # How heavily squad membership is rewarded for its whole-horizon value on top
