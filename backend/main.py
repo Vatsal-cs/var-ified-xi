@@ -945,10 +945,10 @@ def _placer(chips: dict, blocked: set = frozenset()):
 def _chip_plan(bootstrap, fixtures, upcoming_gw, d, locked: dict = None) -> dict | None:
     """Every chip you hold placed in its best week up to its deadline, with and
     without a Wildcard now (data_engine/chip_planner.py)."""
-    chips = d["chips"]
-    if not chips:
+    held = d["chips"]
+    if not held:
         return None
-    gameweeks = chips["gameweeks"]
+    gameweeks = held["gameweeks"]
     scenarios = {"free": {"label": "Without the Wildcard", "weeks": d["plan"]["weeks"]}}
     if locked:
         scenarios = {"free": {"label": f"Your {CHIP_NAMES.get(locked['chip'], locked['chip'])} team",
@@ -960,10 +960,10 @@ def _chip_plan(bootstrap, fixtures, upcoming_gw, d, locked: dict = None) -> dict
     n_teams = len(bootstrap["teams"])
     fixtures_by_gw = {gw: {"doubles": sum(1 for n in counts.get(gw, {}).values() if n >= 2),
                            "blanks": n_teams - len(counts.get(gw, {}))} for gw in gameweeks}
-    out = chip_planner.plan(chips["players"], chips["xp"], gameweeks, chips["held"], scenarios,
-                            budget=chips["budget"], fixtures_by_gw=fixtures_by_gw,
-                            free_hits=chips["free_hits"])
-    out["deadline_gw"] = chips["deadline"]
+    out = chip_planner.plan(held["players"], held["xp"], gameweeks, held["held"], scenarios,
+                            budget=held["budget"], fixtures_by_gw=fixtures_by_gw,
+                            free_hits=held["free_hits"])
+    out["deadline_gw"] = held["deadline"]
     return out
 
 

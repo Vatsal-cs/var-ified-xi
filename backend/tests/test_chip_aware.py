@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd
 
+import main
 from data_engine import chip_planner, chip_sim, entry_data, planner, transfer_optimizer
 
 GWS = [19, 20]
@@ -154,6 +155,21 @@ class PlanningAround(unittest.TestCase):
         planner.plan_around_chips(
             solve, lambda weeks: [{"chip": "3xc", "gameweek": len(calls), "value": 1.0}])
         self.assertEqual(len(calls), 1 + planner.CHIP_REPLANS)
+
+
+class TheChipSection(unittest.TestCase):
+    """main._chip_plan: what the dashboard and the reminder email show. It's
+    skipped rather than fatal when it breaks, so only a test would notice."""
+
+    def test_it_is_built_from_the_plan(self):
+        df = _pool()
+        d = {"chips": {"players": df, "xp": _xp(df), "gameweeks": GWS, "held": ["bboost"], "budget": 750,
+                       "free_hits": {}, "deadline": 20},
+             "plan": _plan({19: "bboost"}), "wildcard_plan": None}
+        fixtures = [{"event": g, "team_h": h, "team_a": h + 1} for g in GWS for h in range(1, 20, 2)]
+        out = main._chip_plan({"teams": [{"id": k} for k in range(1, 21)]}, fixtures, 19, d)
+        self.assertEqual([(p["chip"], p["gameweek"]) for p in out["scenarios"][0]["plan"]], [("bboost", 19)])
+        self.assertEqual(out["deadline_gw"], 20)
 
 
 class AChipMustStandOut(unittest.TestCase):
