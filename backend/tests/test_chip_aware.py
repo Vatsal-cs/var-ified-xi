@@ -84,6 +84,29 @@ class ChipsInsideTheSolver(unittest.TestCase):
             self.assertEqual(a["score"], a["predicted_points"])
 
 
+class FourFromOneClub(unittest.TestCase):
+    """A real-life transfer can leave you with four players from one club. FPL
+    lets you keep them until your next transfer."""
+
+    def _plan(self, **kw):
+        df = _pool()
+        df.loc[df["player_id"].isin([3, 8, 9, 13]), "team"] = 3
+        weeks = transfer_optimizer.plan_transfers(df, _team(), _xp(df), GWS, max_total_hits=0, **kw)["weeks"]
+        club = df.set_index("player_id")["team"]
+        return weeks, [sum(club[p] == 3 for p in w["squad_ids"]) for w in weeks]
+
+    def test_a_free_hit_week_can_keep_them(self):
+        weeks, from_club = self._plan(chips={19: "freehit"})
+        self.assertEqual(weeks[0]["transfer_count"], 0)
+        self.assertEqual(from_club, [4, 3])                       # sorted out by the next transfer
+
+    def test_so_can_a_squad_already_set_by_a_wildcard(self):
+        self.assertEqual(self._plan(locked_first_week=True)[1], [4, 3])
+
+    def test_a_normal_week_goes_back_to_three(self):
+        self.assertEqual(self._plan()[1], [3, 3])
+
+
 class PlanningAround(unittest.TestCase):
     def _run(self, held, gameweeks=GWS, xp=None):
         df = _pool()
